@@ -40,6 +40,14 @@ jobs:
             sed -i 's|<manifest xmlns:android="http://schemas.android.com/apk/res/android">|&\n    <uses-permission android:name="android.permission.INTERNET"/>|' $M
           sed -i 's|android:label="quibo"|android:label="Quibo"|' $M
 
+      # Chiave di debug fissa: senza, ogni build avrebbe una firma diversa
+      # e Android rifiuterebbe gli aggiornamenti ("App non installata").
+      # Il build release del template Flutter firma con la chiave di debug.
+      - name: Chiave di firma fissa
+        run: |
+          mkdir -p ~/.android
+          cp keys/debug.keystore ~/.android/debug.keystore
+
       - name: Analisi statica
         run: flutter analyze --no-fatal-infos
 

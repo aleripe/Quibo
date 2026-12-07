@@ -1,0 +1,24 @@
+name: quibo
+description: Party game offline per giocare tra amici allo stesso tavolo.
+publish_to: none
+version: 0.3.0+3
+
+environment:
+  sdk: '>=3.8.0 <4.0.0'
+
+# Le dipendenze (material_ui, qr_flutter, mobile_scanner) le aggiunge
+# `flutter pub add` nel workflow, così prendono sempre l'ultima versione.
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  fonts:
+    - family: Fredoka
+      fonts:
+        - asset: assets/fonts/Fredoka-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Fredoka-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Fredoka-Bold.ttf
+          weight: 700

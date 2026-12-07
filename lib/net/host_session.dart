@@ -4,28 +4,29 @@ import 'dart:io';
 import 'dart:math';
 
 import '../game/game_session.dart';
+import '../game/generators.dart';
 import '../game/modes.dart';
-import '../game/questions.dart';
+import '../game/scoring.dart';
 
-/// Il telefono host: tiene il server WebSocket ed è l'arbitro della partita.
-/// Gioca anche lui, come giocatore con id 'host'.
+/// Il telefono host: tiene il server WebSocket, genera le sfide e assegna i punti.
+/// Gioca anche lui, come giocatore con id 'host'. Nessun limite di giocatori.
 class HostSession extends GameSession {
-  HostSession(String hostName) {
+  HostSession(String hostName, String avatar) {
     myId = 'host';
-    players = [Player('host', hostName)];
+    players = [Player('host', hostName, avatar)];
+    rounds = presets['Classica']!();
   }
 
   static const port = 4040;
-  static const questionTime = Duration(seconds: 15);
-  static const revealTime = Duration(seconds: 4);
-  static const roundLength = 8;
+  static const introTime = Duration(milliseconds: 3500);
+  static const leaderboardTime = Duration(seconds: 6);
+  static const maxPerRound = 15;
 
   HttpServer? _server;
   final Map<String, WebSocket> _sockets = {};
-  final Map<String, int> _pending = {};
-  final Map<String, Duration> _answerTimes = {};
-  List<Question> _round = [];
-  DateTime? _questionStart;
+  final GenContext _gen = GenContext(Random());
+  final Map<String, Object> _answers = {};
+  final Map<String, int> _elapsed = {};
   Timer? _timer;
   int _nextId = 1;
 
@@ -47,6 +48,54 @@ class HostSession extends GameSession {
     notifyListeners();
   }
 
+  // ---------------------------------------------------------------- composizione
+
+  void _lobbyChanged() {
+    _broadcastLobby();
+    notifyListeners();
+  }
+
+  void addRound(GameMode m) {
+    if (phase != Phase.lobby) return;
+    rounds.add(RoundSpec(m, 3));
+    _lobbyChanged();
+  }
+
+  void removeRound(int i) {
+    if (phase != Phase.lobby || i < 0 || i >= rounds.length) return;
+    rounds.removeAt(i);
+    _lobbyChanged();
+  }
+
+  void moveRound(int from, int to) {
+    if (phase != Phase.lobby) return;
+    if (to > from) to--; // convenzione di ReorderableListView
+    rounds.insert(to, rounds.removeAt(from));
+    _lobbyChanged();
+  }
+
+  void setCount(int i, int count) {
+    if (phase != Phase.lobby || i < 0 || i >= rounds.length) return;
+    rounds[i].count = count.clamp(1, maxPerRound);
+    _lobbyChanged();
+  }
+
+  void applyPreset(String name) {
+    final p = presets[name];
+    if (phase != Phase.lobby || p == null) return;
+    rounds = p();
+    _lobbyChanged();
+  }
+
+  void randomRounds() {
+    if (phase != Phase.lobby) return;
+    final modes = List.of(GameMode.values)..shuffle(_gen.rng);
+    rounds = [for (final m in modes.take(5)) RoundSpec(m, 2 + _gen.rng.nextInt(3))];
+    _lobbyChanged();
+  }
+
+  // ---------------------------------------------------------------- rete
+
   Future<void> _handleRequest(HttpRequest req) async {
     if (!WebSocketTransformer.isUpgradeRequest(req)) {
       req.response.statusCode = HttpStatus.notFound;
@@ -54,7 +103,6 @@ class HostSession extends GameSession {
       return;
     }
     if (phase != Phase.lobby) {
-      // Prototipo: niente ingressi a partita iniziata.
       req.response.statusCode = HttpStatus.conflict;
       await req.response.close();
       return;
@@ -73,13 +121,13 @@ class HostSession extends GameSession {
             final newId = 'p${_nextId++}';
             id = newId;
             _sockets[newId] = ws;
-            players.add(Player(newId, _cleanName(msg['name'])));
+            final av = msg['avatar'];
+            players.add(Player(newId, _cleanName(msg['name']), av is String && av.length <= 16 ? av : '🙂'));
             _send(ws, {'t': 'welcome', 'id': newId});
-            _broadcastPlayers();
-            notifyListeners();
+            _lobbyChanged();
           case 'answer':
             final pid = id;
-            if (pid != null) _registerAnswer(pid, msg['i'], msg['c']);
+            if (pid != null) _register(pid, msg['seq'], msg['a']);
         }
       },
       onDone: () => _onLeave(id),
@@ -96,59 +144,68 @@ class HostSession extends GameSession {
     } else {
       playerById(id)?.connected = false;
     }
-    _broadcastPlayers();
-    notifyListeners();
+    _lobbyChanged();
     if (phase == Phase.question) _maybeRevealEarly();
   }
 
-  void setMode(GameMode m) {
-    if (phase != Phase.lobby || m == mode) return;
-    mode = m;
-    _broadcastPlayers();
-    notifyListeners();
-  }
+  // ---------------------------------------------------------------- partita
 
   void startGame() {
-    if (phase != Phase.lobby) return;
-    _round = (List.of(mode.questions)..shuffle()).take(roundLength).toList();
-    totalQuestions = _round.length;
-    _broadcast({'t': 'start', 'total': totalQuestions, 'mode': mode.name});
-    _nextQuestion(0);
+    if (phase != Phase.lobby || rounds.isEmpty) return;
+    for (final p in players) {
+      p.score = 0;
+    }
+    roundIndex = 0;
+    _broadcast({'t': 'start', 'rounds': [for (final r in rounds) r.toJson()]});
+    _startRound();
   }
 
-  void _nextQuestion(int i) {
-    if (i >= _round.length) {
+  void _startRound() {
+    if (roundIndex >= rounds.length) {
       _finish();
       return;
     }
-    questionIndex = i;
-    question = _round[i];
-    myAnswer = null;
-    correctAnswer = null;
-    answered = {};
-    answers = {};
-    _pending.clear();
-    _answerTimes.clear();
-    _questionStart = DateTime.now();
-    questionDuration = questionTime;
-    deadline = _questionStart!.add(questionTime);
-    seed = Random().nextInt(1 << 30);
-    phase = Phase.question;
-    // Si manda la durata, non l'orario: gli orologi dei telefoni non sono allineati.
-    // Il seed fa scoprire a tutti le stesse tessere dell'immagine.
-    _broadcast({'t': 'question', 'i': i, 'qid': question!.id, 'ms': questionTime.inMilliseconds, 'seed': seed});
+    indexInRound = 0;
+    challenge = null;
+    reveal = null;
+    snapshotScores();
+    phase = Phase.roundIntro;
+    _broadcast({'t': 'round', 'r': roundIndex, 'players': _playersJson()});
     notifyListeners();
-    _timer?.cancel();
-    // Piccolo margine per le risposte arrivate all'ultimo istante.
-    _timer = Timer(questionTime + const Duration(milliseconds: 600), _reveal);
+    _schedule(introTime, _nextChallenge);
   }
 
-  void _registerAnswer(String pid, Object? i, Object? c) {
-    if (phase != Phase.question || i != questionIndex || c is! int) return;
-    if (_pending.containsKey(pid)) return;
-    if (c < 0 || c >= question!.options.length) return;
-    _pending[pid] = c;
-    _answerTimes[pid] = DateTime.now().difference(_questionStart!);
+  void _nextChallenge() {
+    final round = rounds[roundIndex];
+    if (indexInRound >= round.count) {
+      _endRound();
+      return;
+    }
+    _gen.players = [for (final p in players) if (p.connected) (p.id, p.name)];
+    final c = generateChallenge(round.mode, _gen);
+    challenge = c;
+    seq++;
+    _answers.clear();
+    _elapsed.clear();
+    answered = {};
+    myAnswer = null;
+    reveal = null;
+    questionStart = DateTime.now();
+    phase = Phase.question;
+    _broadcast({'t': 'q', 'seq': seq, 'r': roundIndex, 'i': indexInRound, 'c': c.toPublicJson()});
+    notifyListeners();
+    // Piccolo margine per le risposte arrivate all'ultimo istante.
+    _schedule(Duration(milliseconds: c.timeMs + 700), _reveal);
+  }
+
+  void _register(String pid, Object? s, Object? a) {
+    final c = challenge;
+    if (phase != Phase.question || c == null || s != seq || _answers.containsKey(pid)) return;
+    final v = c.validate(a);
+    if (v == null) return;
+    final now = DateTime.now().difference(questionStart!).inMilliseconds;
+    _answers[pid] = v;
+    _elapsed[pid] = max(0, now - c.showMs);
     answered.add(pid);
     _broadcast({'t': 'answered', 'id': pid});
     notifyListeners();
@@ -157,55 +214,81 @@ class HostSession extends GameSession {
 
   void _maybeRevealEarly() {
     final active = players.where((p) => p.connected).length;
-    if (_pending.length >= active) {
-      _timer?.cancel();
-      _reveal();
-    }
+    if (_answers.length >= active) _reveal();
   }
 
   @override
-  void answer(int choice) {
+  void submit(Object answer) {
     if (phase != Phase.question || myAnswer != null) return;
-    myAnswer = choice;
-    _registerAnswer(myId!, questionIndex, choice);
+    myAnswer = answer;
+    _register(myId!, seq, answer);
+    notifyListeners();
   }
 
   void _reveal() {
-    if (phase != Phase.question) return;
-    final q = question!;
-    final totalMs = questionTime.inMilliseconds;
-    for (final e in _pending.entries) {
-      if (e.value != q.correct) continue;
-      final ms = _answerTimes[e.key]!.inMilliseconds;
-      final bonus = (500 * (1 - ms / totalMs)).clamp(0, 500).round();
-      playerById(e.key)?.score += 500 + bonus;
-    }
-    correctAnswer = q.correct;
-    answers = Map.of(_pending);
-    deadline = null;
+    final c = challenge;
+    if (phase != Phase.question || c == null) return;
+    _timer?.cancel();
+    final rv = scoreChallenge(c, _answers, _elapsed);
+    rv.points.forEach((id, pts) => playerById(id)?.score += pts);
+    reveal = rv;
     phase = Phase.reveal;
-    _broadcast({
-      't': 'reveal',
-      'i': questionIndex,
-      'correct': q.correct,
-      'answers': answers,
-      'players': [for (final p in players) p.toJson()],
-    });
+    _broadcast({'t': 'reveal', 'seq': seq, 'rv': rv.toJson(), 'players': _playersJson()});
     notifyListeners();
-    _timer = Timer(revealTime, () => _nextQuestion(questionIndex! + 1));
+    indexInRound++;
+    final wait = switch (c.kind) {
+      AnswerKind.vote || AnswerKind.players || AnswerKind.number || AnswerKind.order => 6500,
+      AnswerKind.reaction => 4500,
+      AnswerKind.choice => c.note == null ? 3500 : 5500,
+    };
+    _schedule(Duration(milliseconds: wait), _nextChallenge);
+  }
+
+  void _endRound() {
+    roundIndex++;
+    if (roundIndex >= rounds.length) {
+      _finish();
+      return;
+    }
+    phase = Phase.leaderboard;
+    _broadcast({'t': 'board', 'r': roundIndex, 'players': _playersJson()});
+    notifyListeners();
+    _schedule(leaderboardTime, _startRound);
   }
 
   void _finish() {
     phase = Phase.finished;
-    deadline = null;
-    _broadcast({'t': 'end', 'players': [for (final p in players) p.toJson()]});
+    challenge = null;
+    _broadcast({'t': 'end', 'players': _playersJson()});
     notifyListeners();
   }
 
-  void _broadcastPlayers() => _broadcast({
-        't': 'players',
-        'mode': mode.name,
-        'players': [for (final p in players) p.toJson()],
+  /// Dopo la classifica finale: si torna nella sala con gli stessi giocatori.
+  void backToLobby() {
+    if (phase != Phase.finished) return;
+    for (final p in players) {
+      p.score = 0;
+    }
+    players.removeWhere((p) => !p.connected);
+    phase = Phase.lobby;
+    challenge = null;
+    reveal = null;
+    _lobbyChanged();
+  }
+
+  void _schedule(Duration d, void Function() f) {
+    _timer?.cancel();
+    _timer = Timer(d, f);
+  }
+
+  // ---------------------------------------------------------------- utilità
+
+  List<Map<String, Object?>> _playersJson() => [for (final p in players) p.toJson()];
+
+  void _broadcastLobby() => _broadcast({
+        't': 'lobby',
+        'players': _playersJson(),
+        'rounds': [for (final r in rounds) r.toJson()],
       });
 
   void _broadcast(Map<String, Object?> msg) {
@@ -230,7 +313,7 @@ class HostSession extends GameSession {
   String _cleanName(Object? raw) {
     final s = (raw is String ? raw : '').trim();
     if (s.isEmpty) return 'Giocatore $_nextId';
-    return s.length > 20 ? s.substring(0, 20) : s;
+    return s.length > 16 ? s.substring(0, 16) : s;
   }
 
   @override

@@ -1,8 +1,14 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/home_screen.dart';
+import 'ui/theme.dart';
 
-void main() => runApp(const QuiboApp());
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  runApp(const QuiboApp());
+}
 
 class QuiboApp extends StatelessWidget {
   const QuiboApp({super.key});
@@ -11,8 +17,10 @@ class QuiboApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Quibo',
-      theme: ThemeData(colorSchemeSeed: Colors.deepOrange),
-      darkTheme: ThemeData(colorSchemeSeed: Colors.deepOrange, brightness: Brightness.dark),
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(),
+      // Lo sfondo animato sta sotto a tutte le schermate.
+      builder: (context, child) => GameBackground(child: child ?? const SizedBox()),
       home: const HomeScreen(),
     );
   }

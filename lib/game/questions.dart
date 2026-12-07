@@ -1,6 +1,4 @@
-import 'flags.dart';
-
-/// Domande incluse nell'app: in rete viaggia solo l'id.
+/// Domanda a risposta multipla della banca del Quiz.
 class Question {
   const Question({
     required this.id,
@@ -58,11 +56,25 @@ const questionBank = <Question>[
   Question(id: 'geo_strait', text: "Quale stretto separa l'Europa dall'Africa?", options: ['Bosforo', 'Messina', 'Dardanelli', 'Gibilterra'], correct: 3),
   Question(id: 'geo_pop', text: 'Qual è il paese più popoloso del mondo?', options: ['Cina', 'India', 'Stati Uniti', 'Indonesia'], correct: 1),
   Question(id: 'geo_states', text: 'Quale continente ha più stati?', options: ['Asia', 'Europa', 'Africa', 'Sud America'], correct: 2),
+  Question(id: 'sci_planet', text: 'Qual è il pianeta più grande del sistema solare?', options: ['Saturno', 'Giove', 'Nettuno', 'Urano'], correct: 1),
+  Question(id: 'sci_red', text: 'Quale pianeta è chiamato "pianeta rosso"?', options: ['Venere', 'Mercurio', 'Marte', 'Giove'], correct: 2),
+  Question(id: 'sci_gas', text: 'Quale gas assorbono le piante dall\'aria?', options: ['Anidride carbonica', 'Ossigeno', 'Azoto', 'Elio'], correct: 0),
+  Question(id: 'sci_au', text: 'Qual è il simbolo chimico dell\'oro?', options: ['Ag', 'Or', 'Go', 'Au'], correct: 3),
+  Question(id: 'sci_bones', text: 'Quante ossa ha il corpo umano adulto?', options: ['106', '206', '306', '156'], correct: 1),
+  Question(id: 'sci_light', text: 'Cosa viaggia più veloce?', options: ['Il suono', 'Un jet supersonico', 'La luce', 'Un fulmine globulare'], correct: 2),
+  Question(id: 'sci_water', text: 'A quanti gradi Celsius bolle l\'acqua al livello del mare?', options: ['100', '90', '120', '80'], correct: 0),
+  Question(id: 'sci_mammal', text: 'Qual è il mammifero più grande?', options: ['Elefante africano', 'Squalo balena', 'Giraffa', 'Balenottera azzurra'], correct: 3),
+  Question(id: 'his_moon', text: 'Chi è stato il primo uomo a camminare sulla Luna?', options: ['Buzz Aldrin', 'Neil Armstrong', 'Jurij Gagarin', 'Michael Collins'], correct: 1),
+  Question(id: 'his_america', text: 'In che anno Colombo arrivò in America?', options: ['1492', '1500', '1453', '1517'], correct: 0),
+  Question(id: 'his_unity', text: 'In che anno è stato proclamato il Regno d\'Italia?', options: ['1848', '1870', '1861', '1918'], correct: 2),
+  Question(id: 'his_wall', text: 'In che anno è caduto il muro di Berlino?', options: ['1991', '1985', '1979', '1989'], correct: 3),
+  Question(id: 'art_gioconda', text: 'Chi ha dipinto la Gioconda?', options: ['Michelangelo', 'Leonardo da Vinci', 'Raffaello', 'Caravaggio'], correct: 1),
+  Question(id: 'art_dante', text: 'Chi ha scritto la Divina Commedia?', options: ['Dante Alighieri', 'Francesco Petrarca', 'Giovanni Boccaccio', 'Alessandro Manzoni'], correct: 0),
+  Question(id: 'art_sistina', text: 'Chi ha affrescato la volta della Cappella Sistina?', options: ['Giotto', 'Botticelli', 'Michelangelo', 'Tiziano'], correct: 2),
+  Question(id: 'mus_verdi', text: 'Chi ha composto l\'Aida?', options: ['Giacomo Puccini', 'Gioachino Rossini', 'Vincenzo Bellini', 'Giuseppe Verdi'], correct: 3),
+  Question(id: 'misc_olymp', text: 'Ogni quanti anni si svolgono le Olimpiadi estive?', options: ['2', '4', '5', '3'], correct: 1),
+  Question(id: 'misc_chess', text: 'Quante caselle ha una scacchiera?', options: ['64', '81', '49', '100'], correct: 0),
+  Question(id: 'misc_rainbow', text: 'Quanti colori si contano tradizionalmente nell\'arcobaleno?', options: ['5', '6', '7', '8'], correct: 2),
+  Question(id: 'misc_hexagon', text: 'Quanti lati ha un esagono?', options: ['5', '8', '7', '6'], correct: 3),
 ];
 
-Question? questionById(String id) {
-  for (final q in [...questionBank, ...flagQuestions]) {
-    if (q.id == id) return q;
-  }
-  return null;
-}

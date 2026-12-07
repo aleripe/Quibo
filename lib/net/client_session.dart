@@ -1,10 +1,9 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import '../game/challenge.dart';
 import '../game/game_session.dart';
 import '../game/modes.dart';
-import '../game/questions.dart';
 
 /// Un giocatore collegato all'host: invia risposte, riceve lo stato.
 class ClientSession extends GameSession {
@@ -16,12 +15,12 @@ class ClientSession extends GameSession {
   @override
   bool get isHost => false;
 
-  static Future<ClientSession> connect(String url, String name) async {
+  static Future<ClientSession> connect(String url, String name, String avatar) async {
     final ws = await WebSocket.connect(url).timeout(const Duration(seconds: 6));
     ws.pingInterval = const Duration(seconds: 5);
     final s = ClientSession._(ws);
     ws.listen(s._onMessage, onDone: s._onDone, onError: (_) => s._onDone(), cancelOnError: true);
-    ws.add(jsonEncode({'t': 'join', 'name': name}));
+    ws.add(jsonEncode({'t': 'join', 'name': name, 'avatar': avatar}));
     return s;
   }
 
@@ -37,59 +36,73 @@ class ClientSession extends GameSession {
     switch (msg['t']) {
       case 'welcome':
         myId = msg['id'] as String;
-      case 'players':
+      case 'lobby':
+        if (phase == Phase.finished) phase = Phase.lobby;
         players = _parsePlayers(msg['players']);
-        mode = GameMode.byName(msg['mode']);
+        rounds = _parseRounds(msg['rounds']);
       case 'start':
-        totalQuestions = msg['total'] as int;
-        mode = GameMode.byName(msg['mode']);
-      case 'question':
-        final q = questionById(msg['qid'] as String);
-        if (q == null) {
-          error = "Domanda sconosciuta: l'host ha una versione diversa dell'app.";
+        rounds = _parseRounds(msg['rounds']);
+      case 'round':
+        roundIndex = msg['r'] as int;
+        indexInRound = 0;
+        players = _parsePlayers(msg['players']);
+        challenge = null;
+        reveal = null;
+        snapshotScores();
+        phase = Phase.roundIntro;
+      case 'q':
+        final c = Challenge.fromPublicJson(msg['c']);
+        if (c == null) {
+          error = "Sfida sconosciuta: l'host ha una versione più nuova dell'app.";
+          return;
         }
-        question = q;
-        questionIndex = msg['i'] as int;
-        questionDuration = Duration(milliseconds: msg['ms'] as int);
-        deadline = DateTime.now().add(questionDuration);
-        seed = msg['seed'] as int? ?? 0;
+        seq = msg['seq'] as int;
+        roundIndex = msg['r'] as int;
+        indexInRound = msg['i'] as int;
+        challenge = c;
+        questionStart = DateTime.now();
         myAnswer = null;
-        correctAnswer = null;
         answered = {};
-        answers = {};
+        reveal = null;
         phase = Phase.question;
       case 'answered':
         answered.add(msg['id'] as String);
       case 'reveal':
-        correctAnswer = msg['correct'] as int;
-        answers = (msg['answers'] as Map<String, dynamic>).map((k, v) => MapEntry(k, v as int));
+        if (msg['seq'] != seq) return;
+        reveal = Reveal.fromJson(msg['rv'] as Map<String, dynamic>);
         players = _parsePlayers(msg['players']);
-        deadline = null;
         phase = Phase.reveal;
+      case 'board':
+        roundIndex = msg['r'] as int;
+        players = _parsePlayers(msg['players']);
+        phase = Phase.leaderboard;
       case 'end':
         players = _parsePlayers(msg['players']);
-        deadline = null;
+        challenge = null;
         phase = Phase.finished;
     }
     notifyListeners();
   }
 
   List<Player> _parsePlayers(Object? raw) => [
-        for (final p in raw as List) Player.fromJson(p as Map<String, dynamic>),
+        for (final p in (raw as List? ?? const [])) Player.fromJson(p as Map<String, dynamic>),
+      ];
+
+  List<RoundSpec> _parseRounds(Object? raw) => [
+        for (final r in (raw as List? ?? const [])) ?RoundSpec.fromJson(r),
       ];
 
   void _onDone() {
     if (_closing || phase == Phase.finished) return;
     phase = Phase.disconnected;
-    deadline = null;
     notifyListeners();
   }
 
   @override
-  void answer(int choice) {
-    if (phase != Phase.question || myAnswer != null || question == null) return;
-    myAnswer = choice;
-    _ws.add(jsonEncode({'t': 'answer', 'i': questionIndex, 'c': choice}));
+  void submit(Object answer) {
+    if (phase != Phase.question || myAnswer != null || challenge == null) return;
+    myAnswer = answer;
+    _ws.add(jsonEncode({'t': 'answer', 'seq': seq, 'a': answer}));
     notifyListeners();
   }
 

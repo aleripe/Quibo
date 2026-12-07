@@ -45,7 +45,7 @@ Challenge generateChallenge(GameMode mode, GenContext g) => switch (mode) {
       GameMode.higherLower => _higherLower(g),
       GameMode.order => _order(g),
       GameMode.intruder => _intruder(g),
-      GameMode.emoji => _emoji(g),
+      GameMode.rebus => _emoji(g),
       GameMode.anagram => _anagram(g),
       GameMode.reaction => _reaction(g),
       GameMode.stroop => _stroop(g),
@@ -146,7 +146,7 @@ Challenge _emoji(GenContext g) {
   final others = [for (final r in rebusBank) if (r.$3 == kind && r.$2 != solution) r.$2]..shuffle(g.rng);
   final (opts, ans) = g.shuffle([solution, ...others.take(3)], 0);
   return Challenge(
-    mode: GameMode.emoji,
+    mode: GameMode.rebus,
     prompt: switch (kind) {
       RebusKind.proverb => 'Quale proverbio è?',
       RebusKind.place => 'Quale luogo è?',

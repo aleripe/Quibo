@@ -69,7 +69,6 @@ class HostSession extends GameSession {
 
   void moveRound(int from, int to) {
     if (phase != Phase.lobby) return;
-    if (to > from) to--; // convenzione di ReorderableListView
     rounds.insert(to, rounds.removeAt(from));
     _lobbyChanged();
   }

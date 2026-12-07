@@ -30,7 +30,7 @@ jobs:
           flutter --version
           flutter create --org com.aleripe --project-name quibo --platforms android,ios .
           rm -rf test
-          flutter pub add material_ui qr_flutter mobile_scanner
+          flutter pub add material_ui qr_flutter mobile_scanner dev:flutter_lints
 
       - name: Configura Android
         run: |

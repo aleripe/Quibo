@@ -668,7 +668,7 @@ class _RevealFooter extends StatelessWidget {
         if (showNote)
           GlassCard(
             padding: const EdgeInsets.all(12),
-            child: Text(note!, textAlign: TextAlign.center, style: const TextStyle(fontSize: 15)),
+            child: Text(note, textAlign: TextAlign.center, style: const TextStyle(fontSize: 15)),
           ),
         if (showNote) const SizedBox(height: 10),
         Center(

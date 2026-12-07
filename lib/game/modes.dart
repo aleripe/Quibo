@@ -39,7 +39,7 @@ enum GameMode {
       'Metti in ordine quattro elementi: per data, grandezza o popolazione.'),
   intruder('L\'intruso', '🕵️', Color(0xFF8D6E63), AnswerKind.choice, ModeFamily.knowledge,
       'Quattro elementi, uno non c\'entra. Trovalo!'),
-  emoji('Emoji rebus', '🧩', Color(0xFFFF4081), AnswerKind.choice, ModeFamily.knowledge,
+  rebus('Emoji rebus', '🧩', Color(0xFFFF4081), AnswerKind.choice, ModeFamily.knowledge,
       'Proverbi, città e parole nascosti dietro una fila di emoji.'),
   anagram('Anagramma', '🔤', Color(0xFF5C6BC0), AnswerKind.choice, ModeFamily.knowledge,
       'Le lettere sono mescolate: quale parola si nasconde?'),
@@ -123,7 +123,7 @@ final Map<String, List<RoundSpec> Function()> presets = {
         RoundSpec(GameMode.mostLikely, 3),
         RoundSpec(GameMode.reaction, 3),
         RoundSpec(GameMode.minority, 3),
-        RoundSpec(GameMode.emoji, 3),
+        RoundSpec(GameMode.rebus, 3),
       ],
   'Sprint': () => [
         RoundSpec(GameMode.stroop, 4),

@@ -186,7 +186,7 @@ class _LobbyViewState extends State<LobbyView> {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           buildDefaultDragHandles: false,
-          onReorder: host.moveRound,
+          onReorderItem: host.moveRound,
           proxyDecorator: (child, _, _) => Material(color: Colors.transparent, child: child),
           children: [
             for (final (i, r) in host.rounds.indexed)

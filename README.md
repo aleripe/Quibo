@@ -1,14 +1,16 @@
-# Tavolo: prototipo di quiz offline
+# Quibo: party game offline
 
 Un telefono fa da host (server WebSocket sulla porta 4040) e gli altri entrano scansionando il suo QR code. Internet non serve: basta che i telefoni siano sulla stessa rete locale, per esempio sull'hotspot dell'host.
 
 ## Setup
 
+Ad ogni push su `main`, GitHub Actions compila l'APK Android e lo pubblica tra le **Releases** del repository. Da lì lo scarichi direttamente dal telefono.
+
+In locale, dalla cartella del repository:
+
 ```sh
-flutter create tavolo
-cd tavolo
+flutter create --org com.aleripe --project-name quibo --platforms android,ios .
 flutter pub add material_ui qr_flutter mobile_scanner
-# poi sostituisci la cartella lib/ con quella di questo pacchetto
 ```
 
 ### Android: `android/app/src/main/AndroidManifest.xml`

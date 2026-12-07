@@ -2,15 +2,15 @@ import 'package:material_ui/material_ui.dart';
 
 import 'screens/home_screen.dart';
 
-void main() => runApp(const TavoloApp());
+void main() => runApp(const QuiboApp());
 
-class TavoloApp extends StatelessWidget {
-  const TavoloApp({super.key});
+class QuiboApp extends StatelessWidget {
+  const QuiboApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Tavolo',
+      title: 'Quibo',
       theme: ThemeData(colorSchemeSeed: Colors.deepOrange),
       darkTheme: ThemeData(colorSchemeSeed: Colors.deepOrange, brightness: Brightness.dark),
       home: const HomeScreen(),

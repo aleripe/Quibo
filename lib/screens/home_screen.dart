@@ -56,7 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Tavolo', textAlign: TextAlign.center, style: Theme.of(context).textTheme.displayMedium),
+              Text('Quibo', textAlign: TextAlign.center, style: Theme.of(context).textTheme.displayMedium),
               const SizedBox(height: 8),
               const Text('Quiz tra amici, senza internet', textAlign: TextAlign.center),
               const SizedBox(height: 40),

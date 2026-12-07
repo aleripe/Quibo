@@ -23,7 +23,6 @@ const _w = Color(0xFFFFFFFF);
 const _k = Color(0xFF000000);
 const _red = Color(0xFFD52B1E);
 const _green = Color(0xFF009246);
-const _blue = Color(0xFF0039A6);
 const _yellow = Color(0xFFFCD116);
 const _gold = Color(0xFFFFCE00);
 const _orange = Color(0xFFFF883E);

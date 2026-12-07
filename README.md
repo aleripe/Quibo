@@ -40,29 +40,37 @@ Alla prima partita iOS chiede il permesso "Rete locale": va accettato su tutti g
 
 ## Modalità
 
-L'host sceglie la modalità nella lobby e gli altri la vedono aggiornata in tempo reale.
+L'host compone la partita nella lobby: sceglie i round (modalità + numero di sfide), li riordina trascinandoli oppure usa una partita pronta (Veloce, Classica, Party, Sprint, A caso). Tutte le modalità si giocano in contemporanea, quindi non c'è un limite di giocatori.
 
-- **Quiz**: 38 domande su capitali e geografia.
-- **Bandiere**: 36 bandiere disegnate in codice, coperte da una griglia 6×4 di tessere che si scoprono col passare del tempo (fino all'80%). Tutti i telefoni scoprono le stesse tessere grazie al `seed` mandato dall'host. Le alternative di risposta sono scelte tra bandiere dello stesso tipo, così la domanda non è banale.
+| Famiglia | Modalità | Come si risponde | Ispirazione |
+|---|---|---|---|
+| Cultura | Quiz, Bandiere (tessere), Vero o falso, L'intruso, Emoji rebus, Anagramma | Scelta multipla, bonus velocità | Kahoot, Trivial |
+| Cultura | Il più vicino | Numero: classifica per distanza | Wits & Wagers |
+| Cultura | Più o meno | Scelta tra due, con i valori alla rivelazione | Higher or Lower |
+| Cultura | In ordine | Si toccano 4 elementi in sequenza | Timeline |
+| Velocità | Riflessi | Tocco al verde, tempo misurato sul telefono | Reaction time |
+| Velocità | Colore traditore | Scelta del colore dell'inchiostro | Effetto Stroop |
+| Velocità | Calcolo lampo, Conta veloce, Memoria | Scelta multipla dopo una fase "guarda" | Brain training |
+| Party | Gregge, Pecora nera | Voto: vince la maggioranza / la minoranza | Herd Mentality |
+| Party | Chi è più probabile | Voto su un giocatore | Most likely to |
 
-Per aggiungere una modalità servono un valore in `game/modes.dart` e una lista di domande.
+Le sfide le **genera l'host** e le manda intere (senza soluzione), quindi i contenuti possono essere dinamici: calcoli, griglie, sequenze, colori. Contenuti in `game/content/`, generatori in `game/generators.dart`, punteggi in `game/scoring.dart`.
+
+Per aggiungere una modalità: un valore in `GameMode`, un generatore e, se serve un nuovo tipo di risposta, un `AnswerKind` con il suo widget in `screens/challenge_view.dart`.
 
 ## Struttura
 
-- `game/modes.dart`: l'elenco delle modalità.
-- `game/flags.dart`: le bandiere, il loro disegno (`FlagPainter`) e le domande generate.
-- `screens/tile_reveal.dart`: la copertura a tessere, riusabile per qualsiasi immagine.
-- `game/questions.dart`: le domande stanno nell'app, in rete passa solo l'id.
-- `game/game_session.dart`: lo stato osservato dalla UI, uguale per host e client.
-- `net/host_session.dart`: server, timer e punteggi. L'host è l'unico arbitro.
-- `net/client_session.dart`: manda le risposte e riceve lo stato.
-- `screens/`: home, ingresso (QR o IP a mano), schermata partita.
+- `game/`: modalità, sfide, generatori, punteggi, stato condiviso della partita.
+- `net/`: server (host) e client WebSocket.
+- `screens/`: home, ingresso, lobby con composizione, sfida, classifiche e podio.
+- `ui/`: tema, sfondo animato, bottoni, timer, coriandoli, tessere.
+- `assets/fonts/`: Fredoka (licenza SIL OFL, vedi `OFL-Fredoka.txt`).
 
 ## Protocollo (JSON su WebSocket)
 
 | Direzione | Messaggio |
 |---|---|
-| client → host | `join {name}`, `answer {i, c}` |
-| host → client | `welcome {id}`, `players {mode, players}`, `start {total, mode}`, `question {i, qid, ms, seed}`, `answered {id}`, `reveal {i, correct, answers, players}`, `end {players}` |
+| client → host | `join {name, avatar}`, `answer {seq, a}` |
+| host → client | `welcome {id}`, `lobby {players, rounds}`, `start {rounds}`, `round {r, players}`, `q {seq, r, i, c}`, `answered {id}`, `reveal {seq, rv, players}`, `board {r, players}`, `end {players}` |
 
-L'host manda la **durata** della domanda e non l'orario di scadenza, perché gli orologi dei telefoni non sono allineati. Punteggio: 500 punti per la risposta giusta più un bonus fino a 500 in base alla velocità, misurata all'arrivo sull'host.
+I timer partono quando la sfida arriva su ciascun telefono, e i tempi di reazione si misurano in locale: la latenza della rete non penalizza nessuno.

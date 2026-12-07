@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import 'modes.dart';
 import 'questions.dart';
 
 enum Phase { lobby, question, reveal, finished, disconnected }
@@ -28,8 +29,10 @@ abstract class GameSession extends ChangeNotifier {
   Phase phase = Phase.lobby;
   List<Player> players = [];
   String? myId;
+  GameMode mode = GameMode.quiz;
 
   int totalQuestions = 0;
+  int seed = 0;
   int? questionIndex;
   Question? question;
   DateTime? deadline;

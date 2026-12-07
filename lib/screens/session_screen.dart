@@ -3,8 +3,11 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../game/flags.dart';
 import '../game/game_session.dart';
+import '../game/modes.dart';
 import '../net/host_session.dart';
+import 'tile_reveal.dart';
 
 /// Schermata unica della partita: mostra la vista giusta in base alla fase.
 /// È proprietaria della sessione e la chiude quando si esce.
@@ -95,6 +98,19 @@ class _LobbyViewState extends State<_LobbyView> {
             padding: EdgeInsets.symmetric(vertical: 24),
             child: Text("Sei dentro! Aspetta che l'host faccia partire il gioco.", textAlign: TextAlign.center),
           ),
+        if (host != null)
+          SegmentedButton<GameMode>(
+            segments: [
+              for (final m in GameMode.values) ButtonSegment(value: m, label: Text(m.label)),
+            ],
+            selected: {s.mode},
+            onSelectionChanged: (sel) => host.setMode(sel.first),
+          ),
+        if (host == null) Text('Modalità: ${s.mode.label}', textAlign: TextAlign.center),
+        Padding(
+          padding: const EdgeInsets.only(top: 4, bottom: 12),
+          child: Text(s.mode.description, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
+        ),
         Text('Giocatori (${s.players.length})', style: Theme.of(context).textTheme.titleMedium),
         Expanded(
           child: ListView(
@@ -194,7 +210,24 @@ class _QuestionView extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         const Spacer(),
-        Text(q.text, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
+        if (flagById(q.flagId ?? '') case final flag?) ...[
+          // Flexible: sui telefoni piccoli la bandiera si rimpicciolisce invece di sforare.
+          Flexible(
+            flex: 8,
+            child: Center(
+              child: TileReveal(
+                seed: s.seed,
+                // Si parte con poche tessere e ci si ferma all'80%: chi aspetta troppo
+                // vede di più ma prende meno bonus.
+                progress: reveal ? 1 : 0.08 + 0.72 * (1 - progress),
+                child: CustomPaint(painter: FlagPainter(flag)),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(q.text, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+        ] else
+          Text(q.text, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
         const Spacer(),
         for (var i = 0; i < q.options.length; i++)
           Padding(

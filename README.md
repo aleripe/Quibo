@@ -36,8 +36,20 @@ Alla prima partita iOS chiede il permesso "Rete locale": va accettato su tutti g
 2. **Poi con l'hotspot**: l'host attiva l'hotspot, gli altri si collegano a quella rete e il QR code mostra l'IP dell'hotspot (di solito `192.168.x.x` su Android e `172.20.10.1` su iPhone). Se compaiono più indirizzi, scegli quello giusto con i chip sotto il QR.
 3. Con "Inizia da solo (test)" provi il flusso anche con un solo telefono.
 
+## Modalità
+
+L'host sceglie la modalità nella lobby e gli altri la vedono aggiornata in tempo reale.
+
+- **Quiz**: 38 domande su capitali e geografia.
+- **Bandiere**: 36 bandiere disegnate in codice, coperte da una griglia 6×4 di tessere che si scoprono col passare del tempo (fino all'80%). Tutti i telefoni scoprono le stesse tessere grazie al `seed` mandato dall'host. Le alternative di risposta sono scelte tra bandiere dello stesso tipo, così la domanda non è banale.
+
+Per aggiungere una modalità servono un valore in `game/modes.dart` e una lista di domande.
+
 ## Struttura
 
+- `game/modes.dart`: l'elenco delle modalità.
+- `game/flags.dart`: le bandiere, il loro disegno (`FlagPainter`) e le domande generate.
+- `screens/tile_reveal.dart`: la copertura a tessere, riusabile per qualsiasi immagine.
 - `game/questions.dart`: le domande stanno nell'app, in rete passa solo l'id.
 - `game/game_session.dart`: lo stato osservato dalla UI, uguale per host e client.
 - `net/host_session.dart`: server, timer e punteggi. L'host è l'unico arbitro.
@@ -49,6 +61,6 @@ Alla prima partita iOS chiede il permesso "Rete locale": va accettato su tutti g
 | Direzione | Messaggio |
 |---|---|
 | client → host | `join {name}`, `answer {i, c}` |
-| host → client | `welcome {id}`, `players {players}`, `start {total}`, `question {i, qid, ms}`, `answered {id}`, `reveal {i, correct, answers, players}`, `end {players}` |
+| host → client | `welcome {id}`, `players {mode, players}`, `start {total, mode}`, `question {i, qid, ms, seed}`, `answered {id}`, `reveal {i, correct, answers, players}`, `end {players}` |
 
 L'host manda la **durata** della domanda e non l'orario di scadenza, perché gli orologi dei telefoni non sono allineati. Punteggio: 500 punti per la risposta giusta più un bonus fino a 500 in base alla velocità, misurata all'arrivo sull'host.

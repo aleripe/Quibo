@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import '../game/game_session.dart';
+import '../game/modes.dart';
 import '../game/questions.dart';
 
 /// Un giocatore collegato all'host: invia risposte, riceve lo stato.
@@ -38,8 +39,10 @@ class ClientSession extends GameSession {
         myId = msg['id'] as String;
       case 'players':
         players = _parsePlayers(msg['players']);
+        mode = GameMode.byName(msg['mode']);
       case 'start':
         totalQuestions = msg['total'] as int;
+        mode = GameMode.byName(msg['mode']);
       case 'question':
         final q = questionById(msg['qid'] as String);
         if (q == null) {
@@ -49,6 +52,7 @@ class ClientSession extends GameSession {
         questionIndex = msg['i'] as int;
         questionDuration = Duration(milliseconds: msg['ms'] as int);
         deadline = DateTime.now().add(questionDuration);
+        seed = msg['seed'] as int? ?? 0;
         myAnswer = null;
         correctAnswer = null;
         answered = {};

@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import '../game/game_session.dart';
+import '../game/modes.dart';
 import '../game/questions.dart';
 
 /// Il telefono host: tiene il server WebSocket ed è l'arbitro della partita.
@@ -99,11 +101,18 @@ class HostSession extends GameSession {
     if (phase == Phase.question) _maybeRevealEarly();
   }
 
+  void setMode(GameMode m) {
+    if (phase != Phase.lobby || m == mode) return;
+    mode = m;
+    _broadcastPlayers();
+    notifyListeners();
+  }
+
   void startGame() {
     if (phase != Phase.lobby) return;
-    _round = (List.of(questionBank)..shuffle()).take(roundLength).toList();
+    _round = (List.of(mode.questions)..shuffle()).take(roundLength).toList();
     totalQuestions = _round.length;
-    _broadcast({'t': 'start', 'total': totalQuestions});
+    _broadcast({'t': 'start', 'total': totalQuestions, 'mode': mode.name});
     _nextQuestion(0);
   }
 
@@ -123,9 +132,11 @@ class HostSession extends GameSession {
     _questionStart = DateTime.now();
     questionDuration = questionTime;
     deadline = _questionStart!.add(questionTime);
+    seed = Random().nextInt(1 << 30);
     phase = Phase.question;
     // Si manda la durata, non l'orario: gli orologi dei telefoni non sono allineati.
-    _broadcast({'t': 'question', 'i': i, 'qid': question!.id, 'ms': questionTime.inMilliseconds});
+    // Il seed fa scoprire a tutti le stesse tessere dell'immagine.
+    _broadcast({'t': 'question', 'i': i, 'qid': question!.id, 'ms': questionTime.inMilliseconds, 'seed': seed});
     notifyListeners();
     _timer?.cancel();
     // Piccolo margine per le risposte arrivate all'ultimo istante.
@@ -191,8 +202,11 @@ class HostSession extends GameSession {
     notifyListeners();
   }
 
-  void _broadcastPlayers() =>
-      _broadcast({'t': 'players', 'players': [for (final p in players) p.toJson()]});
+  void _broadcastPlayers() => _broadcast({
+        't': 'players',
+        'mode': mode.name,
+        'players': [for (final p in players) p.toJson()],
+      });
 
   void _broadcast(Map<String, Object?> msg) {
     final s = jsonEncode(msg);

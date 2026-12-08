@@ -34,6 +34,14 @@ extension GameModeText on GameMode {
         GameMode.bluff => tr.mode_bluff,
         GameMode.impostor => tr.mode_impostor,
         GameMode.wager => tr.mode_wager,
+        GameMode.diamant => tr.mode_diamant,
+        GameMode.doubleOrNothing => tr.mode_doubleOrNothing,
+        GameMode.deal => tr.mode_deal,
+        GameMode.hotPotato => tr.mode_hotPotato,
+        GameMode.lastStanding => tr.mode_lastStanding,
+        GameMode.battleship => tr.mode_battleship,
+        GameMode.merchant => tr.mode_merchant,
+        GameMode.conquest => tr.mode_conquest,
       };
 
   String get desc => switch (this) {
@@ -62,10 +70,19 @@ extension GameModeText on GameMode {
         GameMode.bluff => tr.modeDesc_bluff,
         GameMode.impostor => tr.modeDesc_impostor,
         GameMode.wager => tr.modeDesc_wager,
+        GameMode.diamant => tr.modeDesc_diamant,
+        GameMode.doubleOrNothing => tr.modeDesc_doubleOrNothing,
+        GameMode.deal => tr.modeDesc_deal,
+        GameMode.hotPotato => tr.modeDesc_hotPotato,
+        GameMode.lastStanding => tr.modeDesc_lastStanding,
+        GameMode.battleship => tr.modeDesc_battleship,
+        GameMode.merchant => tr.modeDesc_merchant,
+        GameMode.conquest => tr.modeDesc_conquest,
       };
 }
 
 String familyText(ModeFamily f) => switch (f) {
+      ModeFamily.games => tr.family_games,
       ModeFamily.knowledge => tr.family_knowledge,
       ModeFamily.geography => tr.family_geography,
       ModeFamily.words => tr.family_words,
@@ -81,4 +98,14 @@ String presetText(String id) => switch (id) {
       'puzzles' => tr.preset_puzzles,
       'evening' => tr.preset_evening,
       _ => id,
+    };
+
+/// Lunghezza di un round come si legge nella lobby e nell'annuncio.
+String roundLength(RoundSpec r) => switch (r.mode) {
+      GameMode.diamant => tr.len_diamant('${r.count}'),
+      GameMode.doubleOrNothing => tr.len_double('${r.count}'),
+      GameMode.hotPotato => tr.len_potato('${r.count}'),
+      GameMode.conquest => tr.len_questions('${r.count}'),
+      final m when m.fixedLength => tr.len_single,
+      _ => tr.nChallenges('${r.count}'),
     };

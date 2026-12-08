@@ -175,6 +175,8 @@ class ChallengeView extends StatelessWidget {
           return StageVote(s: s, title: tr.impostorVote, disabled: myIdx);
         }
         return SecretCard(s: s);
+      case AnswerKind.live:
+        return const SizedBox.shrink();
     }
   }
 }

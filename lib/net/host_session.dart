@@ -10,6 +10,8 @@ import '../game/challenge.dart';
 import '../game/content/pack.dart';
 import '../game/scoring.dart';
 import '../game/text_match.dart';
+import '../game/live/live_game.dart';
+import '../game/live/registry.dart';
 
 /// Il telefono host: tiene il server WebSocket, genera le sfide e assegna i punti.
 /// Gioca anche lui, come giocatore con id 'host'. Nessun limite di giocatori.
@@ -81,7 +83,7 @@ class HostSession extends GameSession {
 
   void addRound(GameMode m) {
     if (phase != Phase.lobby || !pack.availableModes.contains(m)) return;
-    rounds.add(RoundSpec(m, 3));
+    rounds.add(RoundSpec(m, m.defaultCount));
     _lobbyChanged();
   }
 
@@ -99,7 +101,8 @@ class HostSession extends GameSession {
 
   void setCount(int i, int count) {
     if (phase != Phase.lobby || i < 0 || i >= rounds.length) return;
-    rounds[i].count = count.clamp(1, maxPerRound);
+    final (lo, _, hi) = rounds[i].mode.countRange;
+    rounds[i].count = count.clamp(lo, hi);
     _lobbyChanged();
   }
 
@@ -113,7 +116,7 @@ class HostSession extends GameSession {
   void randomRounds() {
     if (phase != Phase.lobby) return;
     final modes = List.of(pack.availableModes)..shuffle(_gen.rng);
-    rounds = [for (final m in modes.take(5)) RoundSpec(m, 2 + _gen.rng.nextInt(3))];
+    rounds = [for (final m in modes.take(5)) RoundSpec(m, m.isLive ? m.defaultCount : 2 + _gen.rng.nextInt(3))];
     _lobbyChanged();
   }
 
@@ -151,6 +154,10 @@ class HostSession extends GameSession {
           case 'answer':
             final pid = id;
             if (pid != null) _register(pid, msg['seq'], msg['a']);
+          case 'act':
+            final pid = id;
+            final a = msg['a'];
+            if (pid != null && phase == Phase.live && msg['seq'] == seq && a is Map<String, dynamic>) _live?.act(pid, a);
         }
       },
       onDone: () => _onLeave(id),
@@ -169,6 +176,7 @@ class HostSession extends GameSession {
     }
     _lobbyChanged();
     if (phase == Phase.question) _maybeEndEarly();
+    if (phase == Phase.live) _live?.playerLeft(id);
   }
 
   // ---------------------------------------------------------------- partita
@@ -195,7 +203,65 @@ class HostSession extends GameSession {
     phase = Phase.roundIntro;
     _broadcast({'t': 'round', 'r': roundIndex, 'players': _playersJson()});
     notifyListeners();
-    _schedule(introTime, _nextChallenge);
+    _schedule(introTime, rounds[roundIndex].mode.isLive ? _startLive : _nextChallenge);
+  }
+
+  // ---------------------------------------------------------------- giochi lunghi
+
+  LiveGame? _live;
+  final Map<String, Timer> _liveTimers = {};
+
+  void _startLive() {
+    final mode = rounds[roundIndex].mode;
+    seq++;
+    final game = createLiveGame(mode, _HostLiveContext(this, rounds[roundIndex].count));
+    if (game == null) {
+      _endRound();
+      return;
+    }
+    _live = game;
+    phase = Phase.live;
+    game.start();
+  }
+
+  void _pushLive() {
+    final game = _live;
+    if (game == null) return;
+    final pub = game.publicJson();
+    setLive(pub, game.privateState(myId!));
+    final players = _playersJson();
+    for (final e in _sockets.entries) {
+      _send(e.value, {'t': 'live', 'seq': seq, 'r': roundIndex, 'players': players, 's': pub, 'p': game.privateState(e.key)});
+    }
+    notifyListeners();
+  }
+
+  void _liveFinished(Map<String, int> points) {
+    points.forEach((id, pts) => playerById(id)?.score += pts);
+    _pushLive();
+    _schedule(const Duration(seconds: 8), () {
+      _stopLive();
+      _endRound();
+    });
+  }
+
+  void _stopLive() {
+    for (final t in _liveTimers.values) {
+      t.cancel();
+    }
+    _liveTimers.clear();
+    _live = null;
+  }
+
+  Challenge _liveQuestion() {
+    final modes = [for (final m in liveQuestionModes) if (pack.availableModes.contains(m)) m];
+    _gen.players = [for (final p in players) if (p.connected) (p.id, p.name)];
+    return generateChallenge(modes[_gen.rng.nextInt(modes.length)], _gen);
+  }
+
+  @override
+  void act(Map<String, Object?> action) {
+    if (phase == Phase.live) _live?.act(myId!, Map<String, dynamic>.of(action));
   }
 
   void _nextChallenge() {
@@ -433,7 +499,7 @@ class HostSession extends GameSession {
       AnswerKind.choice => c.note == null ? 3500 : 5500,
       AnswerKind.text => 4500,
       AnswerKind.map || AnswerKind.number || AnswerKind.order || AnswerKind.puzzle => 7000,
-      AnswerKind.categories || AnswerKind.bluff || AnswerKind.wager || AnswerKind.impostor => 9000,
+      AnswerKind.categories || AnswerKind.bluff || AnswerKind.wager || AnswerKind.impostor || AnswerKind.live => 9000,
     };
     _schedule(Duration(milliseconds: wait), _nextChallenge);
   }
@@ -467,6 +533,7 @@ class HostSession extends GameSession {
     phase = Phase.lobby;
     challenge = null;
     reveal = null;
+    _stopLive();
     _lobbyChanged();
   }
 
@@ -514,12 +581,56 @@ class HostSession extends GameSession {
   @override
   Future<void> close() async {
     _timer?.cancel();
+    _stopLive();
     for (final ws in _sockets.values) {
       await ws.close();
     }
     _sockets.clear();
     await _server?.close(force: true);
   }
+}
+
+/// Il contesto che l'host offre a un gioco lungo.
+class _HostLiveContext implements LiveContext {
+  _HostLiveContext(this.host, this.count);
+
+  final HostSession host;
+
+  @override
+  final int count;
+
+  @override
+  late final List<LivePlayer> players = [for (final p in host.players) LivePlayer(p.id, p.name)];
+
+  @override
+  Random get rng => host._gen.rng;
+
+  @override
+  ContentPack get pack => host.pack;
+
+  @override
+  bool connected(String id) => host.playerById(id)?.connected ?? false;
+
+  @override
+  Challenge question() => host._liveQuestion();
+
+  @override
+  void update() => host._pushLive();
+
+  @override
+  void after(String key, Duration d, void Function() f) {
+    host._liveTimers.remove(key)?.cancel();
+    host._liveTimers[key] = Timer(d, () {
+      host._liveTimers.remove(key);
+      if (host.phase == Phase.live) f();
+    });
+  }
+
+  @override
+  void cancel(String key) => host._liveTimers.remove(key)?.cancel();
+
+  @override
+  void finish(Map<String, int> points) => host._liveFinished(points);
 }
 
 /// Gli IPv4 locali, con interfacce hotspot/Wi-Fi prima e rete cellulare esclusa.

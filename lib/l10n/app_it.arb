@@ -467,5 +467,55 @@
   "mode_impostor": "Impostore",
   "modeDesc_impostor": "Tutti hanno la stessa parola tranne uno. Descrivetela a voce a turno, poi votate l'impostore. Da 3 giocatori.",
   "mode_wager": "Scommessa",
-  "modeDesc_wager": "Rispondi con un numero, poi scommetti su chi ci è andato più vicino: si vince anche senza sapere la risposta."
+  "modeDesc_wager": "Rispondi con un numero, poi scommetti su chi ci è andato più vicino: si vince anche senza sapere la risposta.",
+  "family_games": "Giochi",
+  "mode_diamant": "Rischia o scappa",
+  "modeDesc_diamant": "Esplorate la grotta carta dopo carta: a ogni passo scegli in segreto se restare o tornare al campo col bottino. Alla seconda trappola uguale chi è dentro perde tutto.",
+  "mode_doubleOrNothing": "Lascia o raddoppia",
+  "modeDesc_doubleOrNothing": "Ogni risposta giusta raddoppia il gruzzolo. Dopo ogni domanda: incassi o rischi ancora? Se sbagli perdi tutto.",
+  "mode_deal": "Affari tuoi",
+  "modeDesc_deal": "Scegli il tuo pacco tra 12 e apri gli altri. Dopo ogni giro il dottore fa un'offerta a tutti: accetti o continui? Alla fine puoi anche cambiare pacco.",
+  "mode_hotPotato": "Patata bollente",
+  "modeDesc_hotPotato": "Una bomba con la miccia nascosta salta da un telefono all'altro: rispondi giusto per lanciarla a qualcun altro. Se ti scoppia in mano, perdi.",
+  "mode_lastStanding": "Ultimo in piedi",
+  "modeDesc_lastStanding": "Quiz a eliminazione: chi sbaglia è fuori. Ma gli eliminati possono sabotare chi è ancora in gioco!",
+  "mode_battleship": "Battaglia navale",
+  "modeDesc_battleship": "Un solo mare per tutti: nascondi le tue navi e spara insieme agli altri a ogni turno. Ci sono anche i pirati. Da 2 giocatori.",
+  "mode_merchant": "Mercante in fiera",
+  "modeDesc_merchant": "Compra le carte all'asta, poi incrocia le dita: l'estrazione elimina le carte una a una e chi tiene le ultime vince il piatto. Da 2 giocatori.",
+  "mode_conquest": "Conquista",
+  "modeDesc_conquest": "Il mondo diviso in 27 regioni: chi risponde giusto conquista una regione, anche rubandola a chi è stato più lento. Vince chi possiede più mondo.",
+  "len_diamant": "{n} spedizioni",
+  "@len_diamant": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "len_double": "fino a {n} domande",
+  "@len_double": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "len_potato": "{n} bombe",
+  "@len_potato": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "len_questions": "{n} domande",
+  "@len_questions": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "len_single": "una partita"
 }

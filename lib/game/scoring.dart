@@ -186,6 +186,9 @@ Reveal scoreChallenge(
       }
       extra = {'options': s.options, 'best': s.correct.toList()};
 
+    case AnswerKind.live:
+      break;
+
     case AnswerKind.impostor:
       final s = stage2!;
       final impostor = c.answer as String;

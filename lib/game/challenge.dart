@@ -117,6 +117,8 @@ class Challenge {
         return [for (final s in a) s is String ? (s.trim().length > 30 ? s.trim().substring(0, 30) : s.trim()) : ''];
       case AnswerKind.impostor:
         return a == true ? true : null; // "pronto a votare"
+      case AnswerKind.live:
+        return null; // i giochi lunghi non passano dalle sfide
     }
   }
 }

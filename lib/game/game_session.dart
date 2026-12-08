@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'challenge.dart';
 import 'modes.dart';
 
-enum Phase { lobby, roundIntro, question, review, reveal, leaderboard, finished, disconnected }
+enum Phase { lobby, roundIntro, question, review, reveal, live, leaderboard, finished, disconnected }
 
 /// Avatar tra cui scegliere nella home.
 const avatars = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐧', '🐯', '🐵', '🐨', '🦖', '🐝', '🦉', '🐬', '🐲', '🤖'];
@@ -74,10 +74,38 @@ abstract class GameSession extends ChangeNotifier {
 
   String? error;
 
+  /// Gioco lungo in corso: stato pubblico e parte riservata a questo telefono.
+  Map<String, dynamic> liveState = {};
+  Map<String, dynamic> livePrivate = {};
+  DateTime? liveDeadline;
+
+  /// Durata totale della fase a tempo in corso, per l'anello del conto alla rovescia.
+  int liveTotalMs = 0;
+
   bool get isHost;
 
   /// Invia la propria risposta alla sfida in corso.
   void submit(Object answer);
+
+  /// Invia un'azione al gioco lungo in corso.
+  void act(Map<String, Object?> action);
+
+  void setLive(Map<String, dynamic> state, Map<String, dynamic>? private) {
+    liveState = state;
+    livePrivate = private ?? {};
+    final dl = state['dl'];
+    if (dl is int) {
+      final d = DateTime.now().add(Duration(milliseconds: dl));
+      // Stessa scadenza di prima (aggiornamento a metà fase): il totale non cambia.
+      if (liveDeadline == null || d.difference(liveDeadline!).inMilliseconds.abs() > 400) liveTotalMs = dl;
+      liveDeadline = d;
+    } else {
+      liveDeadline = null;
+    }
+  }
+
+  int get liveMsLeft => liveDeadline == null ? 0 : max(0, liveDeadline!.difference(DateTime.now()).inMilliseconds);
+  double get liveFraction => liveTotalMs <= 0 ? 0 : (liveMsLeft / liveTotalMs).clamp(0.0, 1.0);
   Future<void> close();
 
   RoundSpec? get currentRound => roundIndex < rounds.length ? rounds[roundIndex] : null;

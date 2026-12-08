@@ -1,7 +1,7 @@
 name: quibo
 description: Party game offline per giocare tra amici allo stesso tavolo.
 publish_to: none
-version: 0.5.0+6
+version: 0.6.0+7
 
 environment:
   sdk: '>=3.8.0 <4.0.0'
@@ -10,6 +10,10 @@ environment:
 # `flutter pub add` nel workflow, così prendono sempre l'ultima versione.
 dependencies:
   flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
     sdk: flutter
 
 flutter:

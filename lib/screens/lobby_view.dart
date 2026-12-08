@@ -26,8 +26,8 @@ class _LobbyViewState extends State<LobbyView> {
   Widget build(BuildContext context) {
     final s = widget.s;
     final host = s is HostSession ? s : null;
-    final totalChallenges = s.rounds.fold<int>(0, (a, r) => a + r.count);
-    final minutes = (totalChallenges * 17 / 60).ceil();
+    final totalChallenges = s.rounds.fold<int>(0, (a, r) => a + (r.mode.isLive ? 0 : r.count));
+    final minutes = (s.rounds.fold<int>(0, (a, r) => a + r.count * r.mode.secondsPerUnit) / 60).ceil();
 
     return Column(
       children: [
@@ -287,19 +287,19 @@ class _RoundTile extends StatelessWidget {
               children: [
                 Text(m.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                 Text(
-                  editable ? familyText(m.family) + (m.minPlayers > 1 ? ' · ${tr.fromPlayers('${m.minPlayers}')}' : '') : tr.nChallenges('${round.count}'),
+                  editable ? familyText(m.family) + (m.minPlayers > 1 ? ' · ${tr.fromPlayers('${m.minPlayers}')}' : '') : roundLength(round),
                   style: const TextStyle(color: Q.textDim, fontSize: 13),
                 ),
               ],
             ),
           ),
-          if (editable) ...[
-            _circleBtn(Icons.remove_rounded, round.count > 1 ? onMinus : null),
+          if (editable && !m.fixedLength) ...[
+            _circleBtn(Icons.remove_rounded, round.count > m.countRange.$1 ? onMinus : null),
             SizedBox(
               width: 30,
               child: Text('${round.count}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
             ),
-            _circleBtn(Icons.add_rounded, round.count < HostSession.maxPerRound ? onPlus : null),
+            _circleBtn(Icons.add_rounded, round.count < m.countRange.$3 ? onPlus : null),
             IconButton(onPressed: onDelete, icon: const Icon(Icons.close_rounded, color: Q.textDim)),
           ],
         ],

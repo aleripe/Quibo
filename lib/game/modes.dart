@@ -32,9 +32,12 @@ enum AnswerKind {
 
   /// Impostore: parola segreta, discussione a voce, poi voto.
   impostor,
+
+  /// Gioco lungo: un round intero è una partita con il suo stato (lib/game/live).
+  live,
 }
 
-enum ModeFamily { knowledge, geography, words, puzzles, social }
+enum ModeFamily { games, knowledge, geography, words, puzzles, social }
 
 /// Le modalità di gioco. Ogni round della partita è una modalità ripetuta N volte.
 enum GameMode {
@@ -87,7 +90,15 @@ enum GameMode {
   impostor('Impostore', '🥸', Color(0xFF263238), AnswerKind.impostor, ModeFamily.social,
       'Tutti hanno la stessa parola tranne uno. Descrivetela a voce a turno, poi votate l\'impostore. Da 3 giocatori.'),
   wager('Scommessa', '💰', Color(0xFFFFB300), AnswerKind.wager, ModeFamily.social,
-      'Rispondi con un numero, poi scommetti su chi ci è andato più vicino: si vince anche senza sapere la risposta.');
+      'Rispondi con un numero, poi scommetti su chi ci è andato più vicino: si vince anche senza sapere la risposta.'),
+  diamant('Rischia o scappa', '💎', Color(0xFF00897B), AnswerKind.live, ModeFamily.games, ''),
+  doubleOrNothing('Lascia o raddoppia', '🎰', Color(0xFFE65100), AnswerKind.live, ModeFamily.games, ''),
+  deal('Affari tuoi', '📦', Color(0xFFC62828), AnswerKind.live, ModeFamily.games, ''),
+  hotPotato('Patata bollente', '💣', Color(0xFFD84315), AnswerKind.live, ModeFamily.games, ''),
+  lastStanding('Ultimo in piedi', '👑', Color(0xFF6A1B9A), AnswerKind.live, ModeFamily.games, ''),
+  battleship('Battaglia navale', '🚢', Color(0xFF1565C0), AnswerKind.live, ModeFamily.games, ''),
+  merchant('Mercante in fiera', '🐓', Color(0xFFAD1457), AnswerKind.live, ModeFamily.games, ''),
+  conquest('Conquista', '⚔️', Color(0xFF2E7D32), AnswerKind.live, ModeFamily.games, '');
 
   const GameMode(this.label, this.emoji, this.color, this.kind, this.family, this.description);
 
@@ -98,10 +109,39 @@ enum GameMode {
   final ModeFamily family;
   final String description;
 
-  int get minPlayers => switch (kind) {
-        AnswerKind.impostor => 3,
-        AnswerKind.bluff || AnswerKind.wager => 2,
+  int get minPlayers => switch (this) {
+        GameMode.impostor => 3,
+        GameMode.bluff || GameMode.wager || GameMode.hotPotato || GameMode.battleship || GameMode.merchant => 2,
         _ => 1,
+      };
+
+  bool get isLive => kind == AnswerKind.live;
+
+  /// Lunghezza di un round: sfide, oppure spedizioni/bombe/domande per i giochi lunghi.
+  /// I giochi con min == max hanno una durata fissa e nella lobby non si regolano.
+  (int, int, int) get countRange => switch (this) {
+        GameMode.diamant => (1, 3, 5),
+        GameMode.doubleOrNothing => (3, 6, 10),
+        GameMode.hotPotato => (1, 3, 6),
+        GameMode.conquest => (4, 8, 15),
+        GameMode.deal || GameMode.lastStanding || GameMode.battleship || GameMode.merchant => (1, 1, 1),
+        _ => (1, 3, 15),
+      };
+
+  int get defaultCount => countRange.$2;
+  bool get fixedLength => countRange.$1 == countRange.$3;
+
+  /// Durata stimata di un'unità di [count], in secondi, per la stima nella lobby.
+  int get secondsPerUnit => switch (this) {
+        GameMode.diamant => 150,
+        GameMode.doubleOrNothing => 30,
+        GameMode.deal => 240,
+        GameMode.hotPotato => 60,
+        GameMode.lastStanding => 240,
+        GameMode.battleship => 300,
+        GameMode.merchant => 300,
+        GameMode.conquest => 30,
+        _ => 17,
       };
 
   static GameMode? byName(Object? name) {

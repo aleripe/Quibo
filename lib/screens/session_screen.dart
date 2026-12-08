@@ -7,6 +7,7 @@ import '../net/host_session.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'challenge_view.dart';
+import 'live/live_view.dart';
 import 'lobby_view.dart';
 import 'standings_views.dart';
 import '../l10n/l10n.dart';
@@ -32,7 +33,7 @@ class _SessionScreenState extends State<SessionScreen> {
     super.initState();
     // Ridisegna timer, tessere che si scoprono e fasi "guarda e ricorda".
     _ticker = Timer.periodic(const Duration(milliseconds: 100), (_) {
-      if (s.phase == Phase.question && mounted) setState(() {});
+      if ((s.phase == Phase.question || s.phase == Phase.live) && mounted) setState(() {});
     });
   }
 
@@ -70,7 +71,7 @@ class _SessionScreenState extends State<SessionScreen> {
       listenable: s,
       builder: (context, _) {
         final mode = s.currentRound?.mode;
-        final inGame = s.phase == Phase.question || s.phase == Phase.reveal || s.phase == Phase.review || s.phase == Phase.roundIntro;
+        final inGame = s.phase == Phase.question || s.phase == Phase.reveal || s.phase == Phase.review || s.phase == Phase.roundIntro || s.phase == Phase.live;
         return PopScope(
           canPop: _canLeaveFreely,
           onPopInvokedWithResult: (didPop, _) {
@@ -107,6 +108,7 @@ class _SessionScreenState extends State<SessionScreen> {
   String get _viewKey => switch (s.phase) {
         Phase.question || Phase.reveal || Phase.review => 'c${s.seq}',
         Phase.roundIntro => 'r${s.roundIndex}',
+        Phase.live => 'live${s.seq}',
         _ => s.phase.name,
       };
 
@@ -114,6 +116,7 @@ class _SessionScreenState extends State<SessionScreen> {
         Phase.lobby => LobbyView(s),
         Phase.roundIntro => RoundIntroView(s),
         Phase.question || Phase.reveal || Phase.review => ChallengeView(s),
+        Phase.live => LiveView(s),
         Phase.leaderboard => LeaderboardView(s),
         Phase.finished => PodiumView(s, onExit: () => Navigator.of(context).pop()),
         Phase.disconnected => DisconnectedView(onExit: () => Navigator.of(context).pop()),
@@ -217,7 +220,7 @@ class RoundIntroView extends StatelessWidget {
           const SizedBox(height: 12),
           Text(m.desc, textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, color: Q.textDim)),
           const SizedBox(height: 20),
-          Text(tr.nChallenges('${round.count}'), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Q.yellow)),
+          Text(roundLength(round), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Q.yellow)),
         ],
       ),
     );

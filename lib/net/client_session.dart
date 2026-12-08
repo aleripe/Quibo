@@ -95,6 +95,12 @@ class ClientSession extends GameSession {
         roundIndex = msg['r'] as int;
         players = _parsePlayers(msg['players']);
         phase = Phase.leaderboard;
+      case 'live':
+        seq = msg['seq'] as int;
+        roundIndex = msg['r'] as int;
+        players = _parsePlayers(msg['players']);
+        setLive((msg['s'] as Map).cast<String, dynamic>(), (msg['p'] as Map?)?.cast<String, dynamic>());
+        phase = Phase.live;
       case 'end':
         players = _parsePlayers(msg['players']);
         challenge = null;
@@ -123,6 +129,12 @@ class ClientSession extends GameSession {
     myAnswer = answer;
     _ws.add(jsonEncode({'t': 'answer', 'seq': seq, 'a': answer}));
     notifyListeners();
+  }
+
+  @override
+  void act(Map<String, Object?> action) {
+    if (phase != Phase.live) return;
+    _ws.add(jsonEncode({'t': 'act', 'seq': seq, 'a': action}));
   }
 
   @override

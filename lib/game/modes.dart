@@ -34,7 +34,7 @@ enum AnswerKind {
   impostor,
 }
 
-enum ModeFamily { knowledge, geography, words, social }
+enum ModeFamily { knowledge, geography, words, puzzles, social }
 
 /// Le modalità di gioco. Ogni round della partita è una modalità ripetuta N volte.
 enum GameMode {
@@ -68,12 +68,16 @@ enum GameMode {
       'Le lettere sono mescolate: ricomponi la parola toccandole nell\'ordine giusto.'),
   whoAmI('Chi sono?', '🎭', Color(0xFFD81B60), AnswerKind.text, ModeFamily.words,
       'Personaggi, luoghi e opere da indovinare con cinque indizi, dal più difficile al più facile. Prima rispondi, più punti.'),
-  connections('Connessioni', '🧩', Color(0xFFF4511E), AnswerKind.puzzle, ModeFamily.words,
+  connections('Connessioni', '🔗', Color(0xFFF4511E), AnswerKind.puzzle, ModeFamily.words,
       '16 parole da dividere in 4 gruppi di 4. Hai 4 errori a disposizione: vince chi finisce prima.'),
   categories('Nomi, cose, città', '✍️', Color(0xFF6D4C41), AnswerKind.categories, ModeFamily.words,
       'Esce una lettera: una parola per ogni categoria. Le risposte uguali valgono metà.'),
   wordle('Parola segreta', '🟩', Color(0xFF2E7D32), AnswerKind.puzzle, ModeFamily.words,
       'Indovina la parola di 5 lettere in 6 tentativi. Verde: lettera giusta al posto giusto, giallo: al posto sbagliato.'),
+  memory('Memory', '🎴', Color(0xFF8E24AA), AnswerKind.puzzle, ModeFamily.puzzles,
+      'Gira le carte due alla volta e ritrova tutte le coppie. Vince chi usa meno mosse.'),
+  jigsaw('Puzzle', '🧩', Color(0xFF00ACC1), AnswerKind.puzzle, ModeFamily.puzzles,
+      "Un'immagine tagliata a tessere e mescolata: tocca due tessere per scambiarle e ricomponila."),
   bluff('Bluff', '🃏', Color(0xFFC2185B), AnswerKind.bluff, ModeFamily.social,
       'Inventa una risposta falsa ma credibile, poi trova quella vera tra tutte. Punti per chi indovina e per chi inganna.'),
   impostor('Impostore', '🥸', Color(0xFF263238), AnswerKind.impostor, ModeFamily.social,
@@ -108,6 +112,7 @@ String familyLabel(ModeFamily f) => switch (f) {
       ModeFamily.knowledge => 'Cultura',
       ModeFamily.geography => 'Geografia',
       ModeFamily.words => 'Deduzione e parole',
+      ModeFamily.puzzles => 'Rompicapo',
       ModeFamily.social => 'Sociali',
     };
 
@@ -157,6 +162,12 @@ final Map<String, List<RoundSpec> Function()> presets = {
         RoundSpec(GameMode.anagram, 4),
         RoundSpec(GameMode.order, 3),
         RoundSpec(GameMode.intruder, 3),
+      ],
+  'Rompicapo': () => [
+        RoundSpec(GameMode.memory, 2),
+        RoundSpec(GameMode.jigsaw, 2),
+        RoundSpec(GameMode.connections, 1),
+        RoundSpec(GameMode.wordle, 1),
       ],
   'Serata': () => [
         RoundSpec(GameMode.bluff, 3),

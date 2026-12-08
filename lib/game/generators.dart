@@ -66,6 +66,8 @@ Challenge generateChallenge(GameMode mode, GenContext g) => switch (mode) {
       GameMode.connections => _connections(g),
       GameMode.categories => _categories(g),
       GameMode.wordle => _wordle(g),
+      GameMode.memory => _memory(g),
+      GameMode.jigsaw => _jigsaw(g),
       GameMode.bluff => _bluff(g),
       GameMode.impostor => _impostor(g),
       GameMode.wager => _estimate(g, GameMode.wager),
@@ -376,6 +378,47 @@ Challenge _wordle(GenContext g) {
     visual: {'type': 'wordle', 'word': word},
     answer: word,
     timeMs: 240000,
+  );
+}
+
+// ------------------------------------------------------------------ rompicapo
+
+/// Temi delle carte del Memory: emoji ben distinguibili tra loro.
+const _memoryThemes = <List<String>>[
+  ['🐶', '🐱', '🦊', '🐻', '🐼', '🐸', '🐵', '🦁', '🐷', '🐮', '🐔', '🐧', '🦉', '🐙', '🦄', '🐝'],
+  ['🍎', '🍌', '🍇', '🍓', '🍋', '🥝', '🍑', '🍒', '🍍', '🥥', '🍉', '🥑', '🌽', '🥕', '🍆', '🍄'],
+  ['⚽', '🏀', '🏈', '⚾', '🎾', '🏐', '🏉', '🎱', '🏓', '🏸', '🥊', '⛳', '🎳', '🏒', '🛹', '🎯'],
+  ['🚗', '🚕', '🚌', '🚑', '🚒', '🚜', '🚲', '🛵', '🚂', '✈️', '🚀', '🚁', '⛵', '🚢', '🛸', '🚤'],
+  ['🍕', '🍔', '🍟', '🌭', '🍿', '🥐', '🥨', '🧀', '🍣', '🍩', '🍪', '🎂', '🍦', '🍫', '🍝', '🥞'],
+  ['☀️', '🌙', '⭐', '⚡', '❄️', '🔥', '🌈', '☔', '🌊', '🌵', '🌻', '🍁', '🌴', '🌋', '⛄', '🌪️'],
+  ['🎸', '🎹', '🎺', '🎻', '🥁', '🎷', '🎤', '🎧', '📷', '💡', '🔑', '⏰', '📚', '✏️', '🎁', '🧸'],
+];
+
+Challenge _memory(GenContext g) {
+  final theme = _memoryThemes[g.rng.nextInt(_memoryThemes.length)];
+  // Alternanza di difficoltà: 8 o 10 coppie.
+  final pairs = g.rng.nextBool() ? 8 : 10;
+  final picks = (List.of(theme)..shuffle(g.rng)).take(pairs).toList();
+  final cards = [...picks, ...picks]..shuffle(g.rng);
+  return Challenge(
+    mode: GameMode.memory,
+    prompt: 'Trova tutte le coppie',
+    visual: {'type': 'memory', 'cards': cards, 'cols': 4},
+    timeMs: pairs == 8 ? 120000 : 150000,
+  );
+}
+
+Challenge _jigsaw(GenContext g) {
+  final n = g.rng.nextInt(3) == 0 ? 4 : 3;
+  final order = List.generate(n * n, (i) => i);
+  do {
+    order.shuffle(g.rng);
+  } while ([for (var i = 0; i < order.length; i++) order[i] == i].where((x) => x).length > n - 1);
+  return Challenge(
+    mode: GameMode.jigsaw,
+    prompt: 'Ricomponi l\'immagine',
+    visual: {'type': 'jigsaw', 'n': n, 'order': order, 'seed': g.rng.nextInt(1 << 30)},
+    timeMs: n == 3 ? 120000 : 180000,
   );
 }
 

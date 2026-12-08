@@ -401,14 +401,18 @@ class PuzzleResults extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final rv = s.reveal!;
-    final wordle = c.visual?['type'] == 'wordle';
+    final type = c.visual?['type'];
+    final wordle = type == 'wordle';
     final entries = rv.answers.entries.toList()..sort((a, b) => (rv.points[b.key] ?? 0).compareTo(rv.points[a.key] ?? 0));
     String label(Map m) {
       final secs = ((m['ms'] as int? ?? 0) / 1000).round();
-      if (m['ok'] == true) {
-        return wordle ? 'In ${m['steps']} tentativi · ${secs}s' : 'Risolto con ${m['steps']} errori · ${secs}s';
-      }
-      return wordle ? 'Non trovata' : '${m['progress']} gruppi su 4';
+      final ok = m['ok'] == true;
+      return switch (type) {
+        'wordle' => ok ? 'In ${m['steps']} tentativi · ${secs}s' : 'Non trovata',
+        'memory' => ok ? 'In ${m['steps']} mosse · ${secs}s' : 'Non finito',
+        'jigsaw' => ok ? 'In ${m['steps']} scambi · ${secs}s' : 'Non finito',
+        _ => ok ? 'Risolto con ${m['steps']} errori · ${secs}s' : '${m['progress']} gruppi su 4',
+      };
     }
 
     return Column(
@@ -427,6 +431,348 @@ class PuzzleResults extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+// ================================================================== Memory
+
+class MemoryGame extends StatefulWidget {
+  const MemoryGame({super.key, required this.s, required this.c});
+
+  final GameSession s;
+  final Challenge c;
+
+  @override
+  State<MemoryGame> createState() => _MemoryGameState();
+}
+
+class _MemoryGameState extends State<MemoryGame> with AutoSubmit {
+  late final List<String> _cards = [for (final x in (widget.c.visual?['cards'] as List? ?? const [])) x.toString()];
+  late final int _cols = widget.c.visual?['cols'] as int? ?? 4;
+  final Set<int> _matched = {};
+  final List<int> _open = [];
+  int _moves = 0;
+  bool _busy = false;
+
+  @override
+  GameSession get session => widget.s;
+
+  @override
+  void initState() {
+    super.initState();
+    armAutoSubmit();
+  }
+
+  @override
+  void onDeadline() => widget.s.submit({
+        'ok': false,
+        'steps': _moves,
+        'ms': widget.s.elapsedMs,
+        // Progressi in quarti (0-3), come gli altri rompicapo.
+        'progress': (_matched.length * 4 ~/ max(1, _cards.length)).clamp(0, 3),
+      });
+
+  Future<void> _tap(int i) async {
+    if (_busy || _matched.contains(i) || _open.contains(i) || widget.s.myAnswer != null) return;
+    HapticFeedback.selectionClick();
+    setState(() => _open.add(i));
+    if (_open.length < 2) return;
+    _moves++;
+    final a = _open[0], b = _open[1];
+    if (_cards[a] == _cards[b]) {
+      HapticFeedback.mediumImpact();
+      setState(() {
+        _matched.addAll([a, b]);
+        _open.clear();
+      });
+      if (_matched.length == _cards.length) {
+        widget.s.submit({'ok': true, 'steps': _moves, 'ms': widget.s.elapsedMs, 'progress': 4});
+      }
+    } else {
+      _busy = true;
+      await Future<void>.delayed(const Duration(milliseconds: 750));
+      if (!mounted) return;
+      setState(() {
+        _open.clear();
+        _busy = false;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = (_cards.length / _cols).ceil();
+    final done = widget.s.myAnswer != null;
+    return Column(
+      children: [
+        Text('Mosse: $_moves · Coppie: ${_matched.length ~/ 2}/${_cards.length ~/ 2}',
+            style: const TextStyle(fontWeight: FontWeight.w700, color: Q.textDim)),
+        const SizedBox(height: 8),
+        Expanded(
+          child: Center(
+            child: AspectRatio(
+              aspectRatio: _cols / rows,
+              child: GridView.count(
+                crossAxisCount: _cols,
+                mainAxisSpacing: 8,
+                crossAxisSpacing: 8,
+                physics: const NeverScrollableScrollPhysics(),
+                children: [for (var i = 0; i < _cards.length; i++) _card(i)],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        if (done)
+          Text(_matched.length == _cards.length ? 'Fatto in $_moves mosse! Aspettiamo gli altri…' : 'Aspettiamo gli altri…',
+              style: const TextStyle(color: Q.textDim)),
+      ],
+    );
+  }
+
+  Widget _card(int i) {
+    final faceUp = _matched.contains(i) || _open.contains(i);
+    return GestureDetector(
+      onTap: () => _tap(i),
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: faceUp ? 1 : 0),
+        duration: const Duration(milliseconds: 220),
+        builder: (context, t, _) {
+          // Effetto "giro della carta": si stringe fino a metà, poi mostra l'altra faccia.
+          final showFace = t >= 0.5;
+          return Transform(
+            alignment: Alignment.center,
+            transform: Matrix4.diagonal3Values((1 - 2 * t).abs().clamp(0.05, 1.0), 1.0, 1.0),
+            child: Container(
+              decoration: BoxDecoration(
+                color: showFace ? (_matched.contains(i) ? const Color(0xFFB9F6CA) : Colors.white) : Q.pink,
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: [BoxShadow(color: showFace ? const Color(0x55000000) : Q.darker(Q.pink), offset: const Offset(0, 4))],
+              ),
+              alignment: Alignment.center,
+              child: showFace
+                  ? FittedBox(child: Padding(padding: const EdgeInsets.all(6), child: Text(_cards[i], style: const TextStyle(fontSize: 40))))
+                  : const Icon(Icons.question_mark_rounded, color: Colors.white70, size: 28),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+// ================================================================== Puzzle
+
+/// Immagine astratta generata da un seme: uguale su tutti i telefoni, diversa in ogni punto
+/// (sfumature in due direzioni + forme), così ogni tessera è riconoscibile.
+class _ArtPainter extends CustomPainter {
+  _ArtPainter(this.seed);
+
+  final int seed;
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final r = Random(seed);
+    final palette = (List.of(Q.answerColors)..addAll(const [Q.pink, Q.cyan, Q.yellow, Color(0xFF7B2CBF)]))..shuffle(r);
+    final rect = Offset.zero & s;
+    canvas.drawRect(rect, Paint()..shader = LinearGradient(colors: [palette[0], palette[1]]).createShader(rect));
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Colors.white.withValues(alpha: 0.35), Colors.black.withValues(alpha: 0.35)],
+        ).createShader(rect),
+    );
+    final p = Paint();
+    for (var k = 0; k < 14; k++) {
+      p.color = palette[2 + r.nextInt(palette.length - 2)].withValues(alpha: 0.75);
+      final c = Offset(r.nextDouble() * s.width, r.nextDouble() * s.height);
+      final size = s.shortestSide * (0.08 + r.nextDouble() * 0.25);
+      switch (r.nextInt(3)) {
+        case 0:
+          canvas.drawCircle(c, size, p);
+        case 1:
+          canvas.save();
+          canvas.translate(c.dx, c.dy);
+          canvas.rotate(r.nextDouble() * pi);
+          canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: size * 2, height: size * 0.8), Radius.circular(size * 0.2)), p);
+          canvas.restore();
+        default:
+          final path = Path()
+            ..moveTo(c.dx, c.dy - size)
+            ..lineTo(c.dx + size, c.dy + size * 0.8)
+            ..lineTo(c.dx - size, c.dy + size * 0.8)
+            ..close();
+          canvas.drawPath(path, p);
+      }
+    }
+    // Una griglia sottile di puntini rende diversi anche i tratti di colore uniforme.
+    final dot = Paint()..color = Colors.white.withValues(alpha: 0.25);
+    for (var x = 0.0; x < s.width; x += s.width / 9) {
+      for (var y = 0.0; y < s.height; y += s.height / 9) {
+        canvas.drawCircle(Offset(x + s.width / 18, y + s.height / 18), 1.5 + (x + y) / (s.width + s.height) * 3, dot);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_ArtPainter old) => old.seed != seed;
+}
+
+class JigsawGame extends StatefulWidget {
+  const JigsawGame({super.key, required this.s, required this.c});
+
+  final GameSession s;
+  final Challenge c;
+
+  @override
+  State<JigsawGame> createState() => _JigsawGameState();
+}
+
+class _JigsawGameState extends State<JigsawGame> with AutoSubmit {
+  late final int _n = widget.c.visual?['n'] as int? ?? 3;
+  late final int _seed = widget.c.visual?['seed'] as int? ?? 1;
+
+  /// _order[cella] = tessera che c'è in quella cella.
+  late final List<int> _order = [for (final x in (widget.c.visual?['order'] as List? ?? const [])) x as int];
+  int? _selected;
+  int _moves = 0;
+  bool _peek = false;
+
+  @override
+  GameSession get session => widget.s;
+
+  @override
+  void initState() {
+    super.initState();
+    armAutoSubmit();
+  }
+
+  int get _inPlace => [for (var i = 0; i < _order.length; i++) _order[i] == i].where((x) => x).length;
+
+  @override
+  void onDeadline() => widget.s.submit({
+        'ok': false,
+        'steps': _moves,
+        'ms': widget.s.elapsedMs,
+        'progress': (_inPlace * 4 ~/ max(1, _order.length)).clamp(0, 3),
+      });
+
+  void _tap(int cell) {
+    if (widget.s.myAnswer != null) return;
+    HapticFeedback.selectionClick();
+    setState(() {
+      final sel = _selected;
+      if (sel == null) {
+        _selected = cell;
+      } else if (sel == cell) {
+        _selected = null;
+      } else {
+        final t = _order[sel];
+        _order[sel] = _order[cell];
+        _order[cell] = t;
+        _selected = null;
+        _moves++;
+      }
+    });
+    if (_inPlace == _order.length) {
+      HapticFeedback.mediumImpact();
+      widget.s.submit({'ok': true, 'steps': _moves, 'ms': widget.s.elapsedMs, 'progress': 4});
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final done = widget.s.myAnswer != null;
+    return Column(
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text('Scambi: $_moves · Al posto giusto: $_inPlace/${_order.length}',
+                  style: const TextStyle(fontWeight: FontWeight.w700, color: Q.textDim)),
+            ),
+            GestureDetector(
+              onTapDown: (_) => setState(() => _peek = true),
+              onTapUp: (_) => setState(() => _peek = false),
+              onTapCancel: () => setState(() => _peek = false),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(color: Q.card, borderRadius: BorderRadius.circular(20)),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [Icon(Icons.visibility_rounded, size: 18, color: Colors.white), SizedBox(width: 6), Text('Tieni premuto')],
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Expanded(
+          child: Center(
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: _peek || done && _inPlace == _order.length
+                    ? CustomPaint(painter: _ArtPainter(_seed), size: Size.infinite)
+                    : LayoutBuilder(
+                        builder: (context, box) {
+                          final cell = box.maxWidth / _n;
+                          return Stack(
+                            children: [
+                              for (var i = 0; i < _order.length; i++)
+                                AnimatedPositioned(
+                                  key: ValueKey(_order[i]),
+                                  duration: const Duration(milliseconds: 180),
+                                  left: (i % _n) * cell,
+                                  top: (i ~/ _n) * cell,
+                                  width: cell,
+                                  height: cell,
+                                  child: GestureDetector(onTap: () => _tap(i), child: _tile(_order[i], cell, i == _selected)),
+                                ),
+                            ],
+                          );
+                        },
+                      ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        if (done)
+          Text(_inPlace == _order.length ? 'Ricomposto in $_moves scambi! Aspettiamo gli altri…' : 'Aspettiamo gli altri…',
+              style: const TextStyle(color: Q.textDim))
+        else
+          const Text('Tocca due tessere per scambiarle', style: TextStyle(color: Q.textDim)),
+      ],
+    );
+  }
+
+  /// Ritaglio della tessera [tile] dall'immagine intera.
+  Widget _tile(int tile, double cell, bool selected) {
+    final full = cell * _n;
+    return Container(
+      margin: const EdgeInsets.all(1),
+      foregroundDecoration: BoxDecoration(
+        border: Border.all(color: selected ? Q.yellow : const Color(0x33FFFFFF), width: selected ? 4 : 1),
+      ),
+      child: ClipRect(
+        child: OverflowBox(
+          alignment: Alignment.topLeft,
+          minWidth: full,
+          maxWidth: full,
+          minHeight: full,
+          maxHeight: full,
+          child: Transform.translate(
+            offset: Offset(-(tile % _n) * cell, -(tile ~/ _n) * cell),
+            child: CustomPaint(painter: _ArtPainter(_seed), size: Size(full, full)),
+          ),
+        ),
+      ),
     );
   }
 }

@@ -142,9 +142,12 @@ class ChallengeView extends StatelessWidget {
         return revealed ? MapReveal(s: s, c: c) : MapPicker(key: ValueKey(s.seq), s: s, c: c);
       case AnswerKind.puzzle:
         if (revealed) return PuzzleResults(s: s, c: c);
-        return c.visual?['type'] == 'wordle'
-            ? WordleGame(key: ValueKey(s.seq), s: s, c: c)
-            : ConnectionsGame(key: ValueKey(s.seq), s: s, c: c);
+        return switch (c.visual?['type']) {
+          'wordle' => WordleGame(key: ValueKey(s.seq), s: s, c: c),
+          'memory' => MemoryGame(key: ValueKey(s.seq), s: s, c: c),
+          'jigsaw' => JigsawGame(key: ValueKey(s.seq), s: s, c: c),
+          _ => ConnectionsGame(key: ValueKey(s.seq), s: s, c: c),
+        };
       case AnswerKind.categories:
         return revealed ? CategoriesResults(s: s, c: c) : CategoriesForm(key: ValueKey(s.seq), s: s, c: c);
       case AnswerKind.bluff:

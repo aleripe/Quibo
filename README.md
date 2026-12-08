@@ -62,6 +62,22 @@ L'host compone la partita nella lobby: sceglie i round (modalità + numero di sf
 
 Le sfide le **genera l'host** e le manda intere (senza soluzione, tranne i rompicapo); le modalità sociali hanno una seconda fase (voto o scommessa) e l'Impostore riceve la parola in un messaggio privato.
 
+## Giochi lunghi
+
+Un round di un gioco lungo è una partita intera con il suo stato, non una serie di sfide (`lib/game/live/`).
+L'host esegue il gioco (`LiveGame`), i telefoni mandano azioni (`act`) e ricevono lo stato pubblico più la propria parte segreta (`live`).
+
+- **Rischia o scappa** (da *Diamant*): a ogni carta si sceglie in segreto se restare nella grotta o tornare al campo.
+- **Lascia o raddoppia**: ogni risposta giusta raddoppia il gruzzolo; si incassa o si rischia.
+- **Affari tuoi**: 12 pacchi per giocatore, offerte del dottore a ogni giro, cambio finale.
+- **Patata bollente**: bomba a miccia nascosta; si lancia solo rispondendo giusto.
+- **Ultimo in piedi**: quiz a eliminazione; gli eliminati sabotano (nebbia, mescola, minuscolo).
+- **Battaglia navale**: un mare condiviso, colpi simultanei, navi pirata.
+- **Mercante in fiera**: asta a buste chiuse, estrazione, vendita al banco, premi.
+- **Conquista**: 27 regioni del mondo (`assets/geo/map_regions.json`, generata da `tool/regions.js`).
+
+`test/live_games_test.dart` simula ogni gioco con giocatori che fanno mosse a caso e controlla che arrivi sempre alla fine; gira in CI prima della build.
+
 ## Lingue
 
 - **Interfaccia**: segue la lingua del telefono. I testi stanno in `lib/l10n/app_<lingua>.arb` (template: `app_it.arb`); per una nuova lingua basta aggiungere il file ARB.

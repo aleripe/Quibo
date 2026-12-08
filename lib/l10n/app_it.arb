@@ -1010,5 +1010,6 @@
   "reg_as_east": "Giappone e Corea",
   "reg_as_se": "Sud-est asiatico",
   "reg_oc_ind": "Indonesia e Pacifico",
-  "reg_oc_aus": "Australia e Nuova Zelanda"
+  "reg_oc_aus": "Australia e Nuova Zelanda",
+  "preset_games": "Giochi"
 }

@@ -47,7 +47,7 @@ class HostSession extends GameSession {
   Future<void> start() async {
     pack = await ContentPack.load(contentLang);
     _gen = GenContext(Random(), pack);
-    rounds = _available(presets.values.first());
+    rounds = _available(presets['classic']!());
     _server = await HttpServer.bind(InternetAddress.anyIPv4, port, shared: true);
     _server!.listen(_handleRequest);
     addresses = await localAddresses();
@@ -77,7 +77,7 @@ class HostSession extends GameSession {
       ..pack = pack
       ..resetUsed();
     rounds = _available(rounds);
-    if (rounds.isEmpty) rounds = _available(presets.values.first());
+    if (rounds.isEmpty) rounds = _available(presets['classic']!());
     _lobbyChanged();
   }
 

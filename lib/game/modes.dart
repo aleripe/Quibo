@@ -172,6 +172,12 @@ class RoundSpec {
 
 /// Partite pronte, per chi non vuole comporre.
 final Map<String, List<RoundSpec> Function()> presets = {
+  'games': () => [
+        RoundSpec(GameMode.diamant, 2),
+        RoundSpec(GameMode.conquest, 8),
+        RoundSpec(GameMode.hotPotato, 2),
+        RoundSpec(GameMode.doubleOrNothing, 6),
+      ],
   'classic': () => [
         RoundSpec(GameMode.quiz, 4),
         RoundSpec(GameMode.flags, 3),

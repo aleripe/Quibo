@@ -91,6 +91,7 @@ String familyText(ModeFamily f) => switch (f) {
     };
 
 String presetText(String id) => switch (id) {
+      'games' => tr.preset_games,
       'classic' => tr.preset_classic,
       'world' => tr.preset_world,
       'italy' => tr.preset_italy,

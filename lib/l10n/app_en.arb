@@ -341,5 +341,6 @@
   "reg_as_east": "Japan and Korea",
   "reg_as_se": "Southeast Asia",
   "reg_oc_ind": "Indonesia and the Pacific",
-  "reg_oc_aus": "Australia and New Zealand"
+  "reg_oc_aus": "Australia and New Zealand",
+  "preset_games": "Games"
 }

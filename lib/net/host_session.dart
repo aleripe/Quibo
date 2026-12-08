@@ -7,16 +7,17 @@ import '../game/game_session.dart';
 import '../game/generators.dart';
 import '../game/modes.dart';
 import '../game/challenge.dart';
+import '../game/content/pack.dart';
 import '../game/scoring.dart';
 import '../game/text_match.dart';
 
 /// Il telefono host: tiene il server WebSocket, genera le sfide e assegna i punti.
 /// Gioca anche lui, come giocatore con id 'host'. Nessun limite di giocatori.
 class HostSession extends GameSession {
-  HostSession(String hostName, String avatar) {
+  HostSession(String hostName, String avatar, {String lang = 'it'}) {
     myId = 'host';
     players = [Player('host', hostName, avatar)];
-    rounds = presets['Classica']!();
+    contentLang = contentLanguages.containsKey(lang) ? lang : 'it';
   }
 
   static const port = 4040;
@@ -26,7 +27,10 @@ class HostSession extends GameSession {
 
   HttpServer? _server;
   final Map<String, WebSocket> _sockets = {};
-  final GenContext _gen = GenContext(Random());
+  late final GenContext _gen;
+
+  /// Contenuti nella lingua scelta per la partita.
+  late ContentPack pack;
   final Map<String, Object> _answers = {};
   final Map<String, int> _elapsed = {};
   Timer? _timer;
@@ -39,6 +43,9 @@ class HostSession extends GameSession {
   bool get isHost => true;
 
   Future<void> start() async {
+    pack = await ContentPack.load(contentLang);
+    _gen = GenContext(Random(), pack);
+    rounds = _available(presets.values.first());
     _server = await HttpServer.bind(InternetAddress.anyIPv4, port, shared: true);
     _server!.listen(_handleRequest);
     addresses = await localAddresses();
@@ -57,8 +64,23 @@ class HostSession extends GameSession {
     notifyListeners();
   }
 
+  List<RoundSpec> _available(List<RoundSpec> r) => [for (final x in r) if (pack.availableModes.contains(x.mode)) x];
+
+  /// Cambia la lingua dei contenuti: le modalità che non esistono in quella lingua escono dalla scaletta.
+  Future<void> setLanguage(String lang) async {
+    if (phase != Phase.lobby || lang == contentLang || !contentLanguages.containsKey(lang)) return;
+    pack = await ContentPack.load(lang);
+    contentLang = lang;
+    _gen
+      ..pack = pack
+      ..resetUsed();
+    rounds = _available(rounds);
+    if (rounds.isEmpty) rounds = _available(presets.values.first());
+    _lobbyChanged();
+  }
+
   void addRound(GameMode m) {
-    if (phase != Phase.lobby) return;
+    if (phase != Phase.lobby || !pack.availableModes.contains(m)) return;
     rounds.add(RoundSpec(m, 3));
     _lobbyChanged();
   }
@@ -84,13 +106,13 @@ class HostSession extends GameSession {
   void applyPreset(String name) {
     final p = presets[name];
     if (phase != Phase.lobby || p == null) return;
-    rounds = p();
+    rounds = _available(p());
     _lobbyChanged();
   }
 
   void randomRounds() {
     if (phase != Phase.lobby) return;
-    final modes = List.of(GameMode.values)..shuffle(_gen.rng);
+    final modes = List.of(pack.availableModes)..shuffle(_gen.rng);
     rounds = [for (final m in modes.take(5)) RoundSpec(m, 2 + _gen.rng.nextInt(3))];
     _lobbyChanged();
   }
@@ -346,7 +368,7 @@ class HostSession extends GameSession {
     return Stage2(
       options: [
         for (final v in values)
-          '${_fmtNum(v)}${c.unit == null ? '' : ' ${c.unit}'} · ${byValue[v]!.map((id) => playerById(id)?.name ?? '?').join(', ')}',
+          '${pack.fmtNum(v)}${c.unit == null ? '' : ' ${c.unit}'} · ${byValue[v]!.map((id) => playerById(id)?.name ?? '?').join(', ')}',
       ],
       authors: [for (final v in values) byValue[v]!],
       correct: {for (var i = 0; i < values.length; i++) if ((values[i] - target).abs() == best) i},
@@ -459,6 +481,7 @@ class HostSession extends GameSession {
 
   void _broadcastLobby() => _broadcast({
         't': 'lobby',
+        'lang': contentLang,
         'players': _playersJson(),
         'rounds': [for (final r in rounds) r.toJson()],
       });
@@ -486,17 +509,6 @@ class HostSession extends GameSession {
     final s = (raw is String ? raw : '').trim();
     if (s.isEmpty) return 'Giocatore $_nextId';
     return s.length > 16 ? s.substring(0, 16) : s;
-  }
-
-  String _fmtNum(num v) {
-    if (v != v.roundToDouble()) return v.toString().replaceAll('.', ',');
-    final s = v.round().abs().toString();
-    final b = StringBuffer(v < 0 ? '-' : '');
-    for (var i = 0; i < s.length; i++) {
-      if (i > 0 && (s.length - i) % 3 == 0) b.write('.');
-      b.write(s[i]);
-    }
-    return b.toString();
   }
 
   @override

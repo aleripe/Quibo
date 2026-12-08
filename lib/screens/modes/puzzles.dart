@@ -195,11 +195,14 @@ class _ConnectionsGameState extends State<ConnectionsGame> with AutoSubmit {
 
 /// Dizionario per validare i tentativi (caricato una volta).
 abstract final class Dictionary {
-  static Future<Set<String>>? _words;
+  static final Map<String, Future<Set<String>>> _words = {};
 
-  static Future<Set<String>> words() => _words ??= rootBundle
-      .loadString('assets/words/it5.txt')
-      .then((t) => t.split('\n').map((w) => w.trim().toUpperCase()).where((w) => w.length == 5).toSet());
+  static Future<Set<String>> words(String lang) => _words.putIfAbsent(
+        lang,
+        () => rootBundle
+            .loadString('assets/content/$lang/words5.txt')
+            .then((t) => t.split('\n').map((w) => w.trim().toUpperCase()).where((w) => w.length == 5).toSet()),
+      );
 }
 
 enum _Hit { none, miss, present, exact }
@@ -255,7 +258,7 @@ class _WordleGameState extends State<WordleGame> with AutoSubmit {
   @override
   void initState() {
     super.initState();
-    Dictionary.words().then((d) {
+    Dictionary.words(widget.c.visual?['lang'] as String? ?? 'it').then((d) {
       if (mounted) setState(() => _dict = d);
     });
     armAutoSubmit();

@@ -38,6 +38,7 @@ class ClientSession extends GameSession {
         myId = msg['id'] as String;
       case 'lobby':
         if (phase == Phase.finished) phase = Phase.lobby;
+        contentLang = msg['lang'] as String? ?? contentLang;
         players = _parsePlayers(msg['players']);
         rounds = _parseRounds(msg['rounds']);
       case 'start':

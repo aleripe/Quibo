@@ -2,16 +2,14 @@ import 'dart:math';
 
 enum Cont { africa, antarctica, asia, europe, northAmerica, oceania, southAmerica }
 
+/// Dati di un paese indipendenti dalla lingua (i nomi sono nel pacchetto di contenuti).
 class Country {
   const Country(
     this.code,
-    this.name,
     this.cont, {
     this.pop = 0,
     this.area = 0,
-    this.capital,
-    this.capitalAliases = const [],
-    this.aliases = const [],
+    this.hasCapital = false,
     this.lat = 0,
     this.lon = 0,
     this.flag = true,
@@ -20,31 +18,25 @@ class Country {
 
   /// Codice ISO 3166-1 alpha-2 (maiuscolo).
   final String code;
-  final String name;
   final Cont cont;
 
   /// Popolazione in milioni e superficie in km² (solo stati sovrani).
   final num pop;
   final num area;
-  final String? capital;
-  final List<String> capitalAliases;
-  final List<String> aliases;
+  final bool hasCapital;
 
   /// Coordinate della capitale.
   final double lat;
   final double lon;
   final bool flag;
   final bool sovereign;
-
-  String get flagAsset => 'assets/flags/${code.toLowerCase()}.svg';
-  List<String> get acceptedNames => [name, ...aliases];
-  List<String> get acceptedCapitals => capital == null ? const [] : [capital!, ...capitalAliases];
 }
 
 class City {
-  const City(this.name, this.country, this.lat, this.lon, this.pop, this.scope);
+  const City(this.key, this.country, this.lat, this.lon, this.pop, this.scope);
 
-  final String name;
+  /// Chiave stabile ("IT|Roma") per trovare il nome nella lingua scelta.
+  final String key;
   final String country;
   final double lat;
   final double lon;

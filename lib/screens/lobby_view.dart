@@ -222,7 +222,7 @@ class _LobbyViewState extends State<LobbyView> {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (context) => const _ModePicker(),
+      builder: (context) => _ModePicker(available: host.pack.availableModes),
     );
     if (mode != null) host.addRound(mode);
   }
@@ -295,7 +295,9 @@ class _RoundTile extends StatelessWidget {
 }
 
 class _ModePicker extends StatelessWidget {
-  const _ModePicker();
+  const _ModePicker({required this.available});
+
+  final Set<GameMode> available;
 
   @override
   Widget build(BuildContext context) {
@@ -313,7 +315,7 @@ class _ModePicker extends StatelessWidget {
               padding: const EdgeInsets.only(top: 16, bottom: 8),
               child: Text(familyLabel(f).toUpperCase(), style: const TextStyle(color: Q.textDim, letterSpacing: 1.5, fontWeight: FontWeight.w700)),
             ),
-            for (final m in GameMode.values.where((m) => m.family == f))
+            for (final m in GameMode.values.where((m) => m.family == f && available.contains(m)))
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: InkWell(

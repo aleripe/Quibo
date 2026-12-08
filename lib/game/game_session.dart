@@ -36,6 +36,9 @@ abstract class GameSession extends ChangeNotifier {
   List<Player> players = [];
   String? myId;
 
+  /// Lingua dei contenuti scelta dall'host (l'interfaccia segue invece la lingua del telefono).
+  String contentLang = 'it';
+
   /// La scaletta della partita.
   List<RoundSpec> rounds = [];
   int roundIndex = 0;

@@ -35,6 +35,7 @@ for c in sorted(flag_codes):
 # ------------------------------------------------------------------ paesi
 CONT = {'AF': 'Cont.africa', 'AN': 'Cont.antarctica', 'AS': 'Cont.asia', 'EU': 'Cont.europe', 'NA': 'Cont.northAmerica', 'OC': 'Cont.oceania', 'SA': 'Cont.southAmerica'}
 lines = []
+names_it = {}
 for code, r in sorted(base.items(), key=lambda kv: kv[1]['it']):
     if code not in S and code not in flag_codes:
         continue
@@ -42,19 +43,20 @@ for code, r in sorted(base.items(), key=lambda kv: kv[1]['it']):
     cont = CONT.get(r['cont'] or '', 'Cont.antarctica')
     if code in ('RU', 'TR'):
         cont = 'Cont.europe' if code == 'RU' else 'Cont.asia'
+    names_it[code] = {'n': name, 'al': S[code][4] if code in S else [], 'cap': S[code][2] if code in S else None,
+                      'capAl': S[code][3] if code in S else []}
     if code in S:
         pop, area, cap, cap_alias, aliases = S[code]
         lat, lon = r.get('lat'), r.get('lon')
-        cap_s = dq(cap) if cap else 'null'
-        lines.append(f"  Country({dq(code)}, {dq(name)}, {cont!s}, pop: {pop}, area: {area}, capital: {cap_s}, "
-                     f"capitalAliases: [{', '.join(dq(a) for a in cap_alias)}], aliases: [{', '.join(dq(a) for a in aliases)}], "
+        lines.append(f"  Country({dq(code)}, {cont!s}, pop: {pop}, area: {area}, hasCapital: {str(cap is not None).lower()}, "
                      f"lat: {lat or 0}, lon: {lon or 0}, flag: {str(code in flag_codes).lower()}),")
     else:
-        lines.append(f"  Country({dq(code)}, {dq(name)}, {cont}, sovereign: false, flag: true),")
+        lines.append(f"  Country({dq(code)}, {cont}, sovereign: false, flag: true),")
 
 shape_codes = sorted(json.load(open('/tmp/geo/out/geo/shapes.json')).keys())
 countries_dart = f"""// GENERATO da tool/gen_geo.py: non modificare a mano.
-// Nomi: i18n-iso-countries (MIT). Coordinate capitali: GeoNames (CC BY 4.0).
+// Dati indipendenti dalla lingua; i nomi sono in assets/content/<lingua>/geo.json.
+// Coordinate capitali: GeoNames (CC BY 4.0).
 // Popolazione (milioni, ~2024) e superficie (km²): valori arrotondati curati a mano.
 import 'geo_types.dart';
 
@@ -66,6 +68,35 @@ const countries = <Country>[
 const shapeCodes = <String>{{{', '.join(dq(c) for c in shape_codes)}}};
 """
 open(os.path.join(ROOT, 'lib/game/content/countries.dart'), 'w').write(countries_dart)
+
+# ------------------------------------------------------------------ inglese
+from text_norm import norm
+en_all = json.load(open('/tmp/geo/en_names.json'))  # codice -> [nomi inglesi]
+EN_NAME = {'US': 'United States', 'RU': 'Russia', 'GB': 'United Kingdom', 'KR': 'South Korea', 'SY': 'Syria', 'LA': 'Laos',
+           'MD': 'Moldova', 'CZ': 'Czechia', 'MK': 'North Macedonia', 'FM': 'Micronesia', 'VA': 'Vatican City', 'TW': 'Taiwan',
+           'IR': 'Iran', 'TZ': 'Tanzania', 'CD': 'DR Congo', 'CG': 'Congo', 'PS': 'Palestine', 'GM': 'Gambia',
+           'CI': 'Ivory Coast', 'VN': 'Vietnam', 'BN': 'Brunei', 'BO': 'Bolivia', 'VE': 'Venezuela', 'KP': 'North Korea'}
+
+def capital_en(code):
+    from countries_en import CAP_EN
+    cap_it = S[code][2]
+    accepted = {norm(x) for x in [cap_it, *S[code][3]]}
+    en = CAP_EN.get(code)
+    return en if en and norm(en) in accepted else cap_it
+
+en_countries = {}
+for code in names_it:
+    cands = [n for n in en_all.get(code, []) if ',' not in n]
+    name = EN_NAME.get(code) or (cands[0] if cands else base[code].get('en') or names_it[code]['n'])
+    entry = {'n': name, 'al': [n for n in en_all.get(code, []) if n != name] + names_it[code]['al']}
+    if code in S and S[code][2]:
+        cap = capital_en(code)
+        entry['cap'] = cap
+        entry['capAl'] = [x for x in [S[code][2], *S[code][3]] if x != cap]
+    else:
+        entry['cap'] = None
+        entry['capAl'] = []
+    en_countries[code] = entry
 
 # ------------------------------------------------------------------ città
 def find(gname, cc):
@@ -99,12 +130,12 @@ IT_ADD = ['Aosta', 'Campobasso', 'Isernia', "L'Aquila", 'Teramo', 'Chieti', 'Mac
 out_c = []  # (nome, cc, lat, lon, pop, scope)
 seen = {}
 
-def add(name, row, scope):
+def add(name, row, scope, en=None):
     key = (name, row[1])
     if key in seen:
         seen[key][5] |= scope
         return
-    rec = [name, row[1], row[2], row[3], row[4], scope]
+    rec = [name, row[1], row[2], row[3], row[4], scope, en or row[0]]
     seen[key] = rec
     out_c.append(rec)
 
@@ -175,7 +206,7 @@ for code, (pop, area, cap, cap_alias, aliases) in S.items():
     if not cap or not r or r.get('lat') is None:
         continue
     scope = 4 | (2 if (r['cont'] == 'EU' or code in ('RU', 'CY')) else 0) | (1 if code in ('VA', 'SM') else 0)
-    add(cap, (cap, code, round(r['lat'], 3), round(r['lon'], 3), 0), scope)
+    add(cap, (cap, code, round(r['lat'], 3), round(r['lon'], 3), 0), scope, en=capital_en(code))
 
 # Popolazione delle capitali dalla tabella GeoNames, quando c'è.
 for rec in out_c:
@@ -184,7 +215,23 @@ for rec in out_c:
         r = find(gn, rec[1]) if gn else None
         rec[4] = r[4] if r else 0
 
-city_lines = [f"  City({dq(n)}, {dq(c)}, {lat}, {lon}, {pop}, {scope})," for n, c, lat, lon, pop, scope in out_c]
+# ------------------------------------------------------------------ nomi per lingua
+EN_CITY = {'Genève': 'Geneva', 'Köln': 'Cologne', 'Nürnberg': 'Nuremberg', 'Zürich': 'Zurich', 'Thessaloníki': 'Thessaloniki',
+           'İzmir': 'Izmir', 'Göteborg': 'Gothenburg', 'Frankfurt am Main': 'Frankfurt', 'Sevilla': 'Seville',
+           'Palma': 'Palma de Mallorca', 'Antwerpen': 'Antwerp', 'New York City': 'New York', 'Bengaluru': 'Bangalore',
+           'Kolkata': 'Kolkata', 'Ho Chi Minh City': 'Ho Chi Minh City', 'Denpasar': 'Bali (Denpasar)', 'Montréal': 'Montreal',
+           'São Paulo': 'São Paulo', 'Saint Petersburg': 'Saint Petersburg', 'Kraków': 'Krakow', 'Gdańsk': 'Gdansk',
+           'Wrocław': 'Wroclaw', 'Tromsø': 'Tromso', 'Malmö': 'Malmo', 'Cancún': 'Cancun', 'Málaga': 'Malaga'}
+names = {
+    'it': {'countries': names_it, 'cities': {f'{c}|{n}': n for n, c, *_ in out_c}},
+    'en': {'countries': en_countries, 'cities': {f'{c}|{n}': EN_CITY.get(en, en) for n, c, lat, lon, pop, scope, en in out_c}},
+}
+for lang, data in names.items():
+    d = os.path.join(ROOT, 'assets/content', lang)
+    os.makedirs(d, exist_ok=True)
+    json.dump(data, open(os.path.join(d, 'geo.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
+city_lines = [f"  City({dq(c + '|' + n)}, {dq(c)}, {lat}, {lon}, {pop}, {scope})," for n, c, lat, lon, pop, scope, en in out_c]
 cities_dart = f"""// GENERATO da tool/gen_geo.py: non modificare a mano.
 // Coordinate e popolazione: GeoNames (CC BY 4.0), via all-the-cities.
 import 'geo_types.dart';

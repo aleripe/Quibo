@@ -4,22 +4,21 @@ import 'challenge.dart';
 import 'content/cities.dart';
 import 'content/countries.dart';
 import 'content/datasets.dart';
-import 'content/facts.dart';
-import 'content/facts_more.dart';
 import 'content/geo_types.dart';
-import 'content/quiz_more.dart';
-import 'content/truefalse_more.dart';
-import 'content/whoami_more.dart';
-import 'content/words.dart';
-import 'content/words_more.dart';
+import 'content/pack.dart';
 import 'modes.dart';
-import 'questions.dart';
 
 /// Stato del generatore per una partita: evita di ripetere i contenuti.
 class GenContext {
-  GenContext(this.rng);
+  GenContext(this.rng, this.pack);
 
   final Random rng;
+
+  /// Contenuti nella lingua scelta dall'host.
+  ContentPack pack;
+
+  /// Da chiamare quando si cambia lingua: i contenuti già usati non valgono più.
+  void resetUsed() => _used.clear();
 
   /// Giocatori collegati (id, nome).
   List<(String, String)> players = [];
@@ -77,86 +76,28 @@ Challenge generateChallenge(GameMode mode, GenContext g) => switch (mode) {
 
 // ------------------------------------------------------------------ cultura
 
-final List<(String, List<String>, int)> _quizAll = [
-  for (final q in questionBank) (q.text, q.options, q.correct),
-  ...quizMore,
-];
-
 Challenge _quiz(GenContext g) {
-  final (text, options, correct) = g.pickFrom('quiz', _quizAll);
+  final (text, options, correct) = g.pickFrom('quiz', g.pack.quiz);
   final (opts, ans) = g.shuffle(options, correct);
   return Challenge(mode: GameMode.quiz, prompt: text, options: opts, answer: ans);
 }
 
-final _tfAll = [...trueFalseBank, ...trueFalseMore];
-
 Challenge _trueFalse(GenContext g) {
-  final (text, isTrue, note) = g.pickFrom('tf', _tfAll);
+  final (text, isTrue, note) = g.pickFrom('tf', g.pack.trueFalse);
   return Challenge(
     mode: GameMode.trueFalse,
     prompt: text,
-    options: const ['Vero', 'Falso'],
+    options: [g.pack.s('tf_true'), g.pack.s('tf_false')],
     answer: isTrue ? 0 : 1,
-    note: note,
+    note: note.isEmpty ? null : note,
     timeMs: 9000,
   );
 }
 
-final _estimateAll = [...estimateBank, ...estimateMore];
-
 Challenge _estimate(GenContext g, GameMode mode) {
-  final (text, value, unit) = g.pickFrom('est', _estimateAll);
+  final (text, value, unit) = g.pickFrom('est', g.pack.estimate);
   return Challenge(mode: mode, prompt: text, answer: value, unit: unit, timeMs: 20000, stage2TimeMs: 20000);
 }
-
-/// Dataset generati da paesi e città, più quelli scritti a mano.
-final List<Dataset> _allDatasets = [
-  ...datasets,
-  Dataset(
-    id: 'pop',
-    higherPrompt: 'Quale paese ha più abitanti?',
-    orderPrompt: 'Dal più popoloso al meno popoloso',
-    unit: 'milioni',
-    items: [for (final c in countries) if (c.sovereign && c.pop >= 1) (c.name, c.pop)],
-    minRatio: 1.3,
-    format: millionsLabel,
-  ),
-  Dataset(
-    id: 'area',
-    higherPrompt: 'Quale paese è più grande?',
-    orderPrompt: 'Dal più grande al più piccolo',
-    unit: 'km²',
-    items: [for (final c in countries) if (c.sovereign && c.area >= 20000) (c.name, c.area)],
-    minRatio: 1.3,
-  ),
-  Dataset(
-    id: 'north',
-    higherPrompt: 'Quale città è più a nord?',
-    orderPrompt: 'Dalla più a nord alla più a sud',
-    unit: '°',
-    items: [for (final c in cities) if (c.scope & 6 != 0) (c.name, c.lat)],
-    minDiff: 0.8,
-    format: latitudeLabel,
-  ),
-  Dataset(
-    id: 'north_it',
-    higherPrompt: 'Quale città italiana è più a nord?',
-    orderPrompt: 'Dalla più a nord alla più a sud',
-    unit: '°',
-    items: [for (final c in cities) if (c.scope & 1 != 0) (c.name, c.lat)],
-    minDiff: 0.4,
-    format: latitudeLabel,
-  ),
-  Dataset(
-    id: 'east',
-    higherPrompt: 'Quale città è più a est?',
-    orderPrompt: 'Da est a ovest',
-    unit: '°',
-    items: [for (final c in cities) if (c.scope & 2 != 0) (c.name, c.lon)],
-    minDiff: 1.0,
-    format: (v) => '${v.abs().toStringAsFixed(1).replaceAll('.', ',')}° ${v >= 0 ? 'E' : 'O'}',
-  ),
-];
 
 /// Sceglie [k] elementi del dataset tutti "abbastanza diversi" tra loro.
 List<(String, num)> _distinctSample(Dataset d, int k, Random rng) {
@@ -172,7 +113,7 @@ List<(String, num)> _distinctSample(Dataset d, int k, Random rng) {
 }
 
 Challenge _higherLower(GenContext g) {
-  final d = _allDatasets[g.rng.nextInt(_allDatasets.length)];
+  final d = g.pack.datasets[g.rng.nextInt(g.pack.datasets.length)];
   final pair = _distinctSample(d, 2, g.rng);
   final a = pair[0];
   final b = pair[1];
@@ -181,13 +122,13 @@ Challenge _higherLower(GenContext g) {
     prompt: d.higherPrompt,
     options: [a.$1, b.$1],
     answer: a.$2 > b.$2 ? 0 : 1,
-    note: '${a.$1}: ${d.show(a.$2)} · ${b.$1}: ${d.show(b.$2)}',
+    note: '${a.$1}: ${d.show(a.$2, g.pack)} · ${b.$1}: ${d.show(b.$2, g.pack)}',
     timeMs: 9000,
   );
 }
 
 Challenge _order(GenContext g) {
-  final d = _allDatasets[g.rng.nextInt(_allDatasets.length)];
+  final d = g.pack.datasets[g.rng.nextInt(g.pack.datasets.length)];
   final items = _distinctSample(d, 4, g.rng)..shuffle(g.rng);
   final solution = List.generate(items.length, (i) => i)..sort((x, y) => items[y].$2.compareTo(items[x].$2));
   return Challenge(
@@ -195,23 +136,21 @@ Challenge _order(GenContext g) {
     prompt: d.orderPrompt,
     options: [for (final it in items) it.$1],
     answer: solution,
-    note: [for (final i in solution) '${items[i].$1}: ${d.show(items[i].$2)}'].join('\n'),
+    note: [for (final i in solution) '${items[i].$1}: ${d.show(items[i].$2, g.pack)}'].join('\n'),
     timeMs: 25000,
   );
 }
 
-final _intruderAll = [...intruderBank, ...intruderMore];
-
 Challenge _intruder(GenContext g) {
-  final (opts, odd, note) = g.pickFrom('odd', _intruderAll);
+  final (opts, odd, note) = g.pickFrom('odd', g.pack.intruder);
   final (shuffled, ans) = g.shuffle(opts, odd);
-  return Challenge(mode: GameMode.intruder, prompt: 'Chi è l\'intruso?', options: shuffled, answer: ans, note: note);
+  return Challenge(mode: GameMode.intruder, prompt: g.pack.s('intruder_prompt'), options: shuffled, answer: ans, note: note);
 }
 
 // ------------------------------------------------------------------ geografia
 
 final List<Country> _flagCountries = [for (final c in countries) if (c.flag) c];
-final List<Country> _capitalCountries = [for (final c in countries) if (c.sovereign && c.capital != null) c];
+final List<Country> _capitalCountries = [for (final c in countries) if (c.sovereign && c.hasCapital) c];
 final List<Country> _shapeCountries = [
   for (final c in countries) if (c.sovereign && c.area >= 15000 && shapeCodes.contains(c.code)) c,
 ];
@@ -221,11 +160,11 @@ Challenge _flags(GenContext g) {
   // Distrattori dallo stesso continente: così non basta riconoscere la zona del mondo.
   final same = [for (final o in _flagCountries) if (o.cont == c.cont && o.code != c.code) o]..shuffle(g.rng);
   final rest = [for (final o in _flagCountries) if (o.cont != c.cont) o]..shuffle(g.rng);
-  final distractors = [...same, ...rest].take(3).map((o) => o.name).toList();
-  final (opts, ans) = g.shuffle([c.name, ...distractors], 0);
+  final distractors = [...same, ...rest].take(3).map((o) => g.pack.countryName(o.code)).toList();
+  final (opts, ans) = g.shuffle([g.pack.countryName(c.code), ...distractors], 0);
   return Challenge(
     mode: GameMode.flags,
-    prompt: 'Di quale paese è questa bandiera?',
+    prompt: g.pack.s('flag_prompt'),
     options: opts,
     answer: ans,
     visual: {'type': 'flag', 'code': c.code},
@@ -234,22 +173,23 @@ Challenge _flags(GenContext g) {
 
 Challenge _capitals(GenContext g) {
   final c = g.pickFrom('capitals', _capitalCountries);
+  final n = g.pack.country(c.code)!;
   if (g.rng.nextDouble() < 0.7) {
     return Challenge(
       mode: GameMode.capitals,
-      prompt: 'Qual è la capitale?',
-      visual: {'type': 'place', 'text': c.name, 'flag': c.code},
-      accepted: c.acceptedCapitals,
-      answer: c.capital,
+      prompt: g.pack.s('capital_of'),
+      visual: {'type': 'place', 'text': n.name, 'flag': c.code},
+      accepted: n.acceptedCapitals,
+      answer: n.capital,
       timeMs: 20000,
     );
   }
   return Challenge(
     mode: GameMode.capitals,
-    prompt: 'Di quale paese è la capitale?',
-    visual: {'type': 'place', 'text': c.capital},
-    accepted: c.acceptedNames,
-    answer: c.name,
+    prompt: g.pack.s('capital_whose'),
+    visual: {'type': 'place', 'text': n.capital},
+    accepted: n.acceptedNames,
+    answer: n.name,
     timeMs: 20000,
   );
 }
@@ -259,27 +199,28 @@ final Map<int, List<City>> _citiesByScope = {
 };
 
 Challenge _where(GenContext g, GameMode mode, int bit, String region) {
-  final list = _citiesByScope[bit]!;
-  final c = g.pickFrom('where$bit', list);
-  final country = bit == 1 ? null : countries.where((k) => k.code == c.country).firstOrNull?.name;
+  final c = g.pickFrom('where$bit', _citiesByScope[bit]!);
+  final name = g.pack.cityName(c);
+  final country = bit == 1 ? null : g.pack.countryName(c.country);
   return Challenge(
     mode: mode,
-    prompt: 'Dov\'è ${c.name}?',
+    prompt: g.pack.s('where', {'city': name}),
     visual: {'type': 'map', 'region': region, if (country != null && bit == 4) 'hint': country},
     answer: [c.lat, c.lon],
-    note: country == null ? c.name : '${c.name} · $country',
+    note: country == null ? name : '$name · $country',
     timeMs: bit == 4 ? 25000 : 20000,
   );
 }
 
 Challenge _shapes(GenContext g) {
   final c = g.pickFrom('shapes', _shapeCountries);
+  final n = g.pack.country(c.code)!;
   return Challenge(
     mode: GameMode.shapes,
-    prompt: 'Che paese è?',
+    prompt: g.pack.s('shape_prompt'),
     visual: {'type': 'shape', 'code': c.code},
-    accepted: c.acceptedNames,
-    answer: c.name,
+    accepted: n.acceptedNames,
+    answer: n.name,
     timeMs: 25000,
   );
 }
@@ -294,23 +235,20 @@ Challenge _distance(GenContext g) {
     a = pool[g.rng.nextInt(pool.length)];
     b = pool[g.rng.nextInt(pool.length)];
     km = haversineKm(a.lat, a.lon, b.lat, b.lon);
-  } while (km < minKm || a.name == b.name);
-  final rounded = (km / 10).round() * 10;
+  } while (km < minKm || a.key == b.key);
   return Challenge(
     mode: GameMode.distance,
-    prompt: 'Quanti km in linea d\'aria tra ${a.name} e ${b.name}?',
-    answer: rounded,
-    unit: 'km',
+    prompt: g.pack.s('distance', {'a': g.pack.cityName(a), 'b': g.pack.cityName(b)}),
+    answer: (km / 10).round() * 10,
+    unit: g.pack.s('km'),
     timeMs: 20000,
   );
 }
 
 // ------------------------------------------------------------------ parole e deduzione
 
-final _anagramAll = {...anagramWords, ...anagramMore}.toList();
-
 Challenge _anagram(GenContext g) {
-  final word = g.pickFrom('anagram', _anagramAll);
+  final word = g.pickFrom('anagram', g.pack.anagram);
   final letters = word.split('');
   var scrambled = word;
   for (var t = 0; t < 30 && scrambled == word; t++) {
@@ -319,7 +257,7 @@ Challenge _anagram(GenContext g) {
   }
   return Challenge(
     mode: GameMode.anagram,
-    prompt: 'Ricomponi la parola',
+    prompt: g.pack.s('anagram_prompt'),
     visual: {'type': 'letters', 'text': scrambled},
     accepted: [word],
     answer: word,
@@ -327,14 +265,12 @@ Challenge _anagram(GenContext g) {
   );
 }
 
-final _whoAll = [...whoAmIBank, ...whoAmIMore];
-
 Challenge _whoAmI(GenContext g) {
-  final (answer, aliases, clues) = g.pickFrom('who', _whoAll);
+  final (answer, aliases, clues) = g.pickFrom('who', g.pack.whoAmI);
   const clueMs = 7000;
   return Challenge(
     mode: GameMode.whoAmI,
-    prompt: 'Chi sono?',
+    prompt: g.pack.s('whoami_prompt'),
     visual: {'type': 'clues', 'clues': clues, 'clueMs': clueMs},
     accepted: [answer, ...aliases],
     answer: answer,
@@ -342,13 +278,11 @@ Challenge _whoAmI(GenContext g) {
   );
 }
 
-final _connAll = [...connectionsBank, ...connectionsMore];
-
 Challenge _connections(GenContext g) {
-  final groups = g.pickFrom('conn', _connAll);
+  final groups = g.pickFrom('conn', g.pack.connections);
   return Challenge(
     mode: GameMode.connections,
-    prompt: 'Trova i 4 gruppi',
+    prompt: g.pack.s('conn_prompt'),
     visual: {
       'type': 'connections',
       'seed': g.rng.nextInt(1 << 30),
@@ -359,25 +293,23 @@ Challenge _connections(GenContext g) {
 }
 
 Challenge _categories(GenContext g) {
-  final letter = categoryLetters[g.rng.nextInt(categoryLetters.length)];
-  final cats = ([...categoryBank, ...categoryMore]..shuffle(g.rng)).take(5).toList();
+  final letter = g.pack.letters[g.rng.nextInt(g.pack.letters.length)];
+  final cats = (List.of(g.pack.categories)..shuffle(g.rng)).take(5).toList();
   return Challenge(
     mode: GameMode.categories,
-    prompt: 'Lettera $letter',
+    prompt: g.pack.s('categories_prompt', {'letter': letter}),
     options: cats,
     visual: {'type': 'letter', 'letter': letter},
     timeMs: 90000,
   );
 }
 
-final _wordleAll = {...wordleTargets, ...wordleMore}.toList();
-
 Challenge _wordle(GenContext g) {
-  final word = g.pickFrom('wordle', _wordleAll);
+  final word = g.pickFrom('wordle', g.pack.wordle);
   return Challenge(
     mode: GameMode.wordle,
-    prompt: 'Indovina la parola',
-    visual: {'type': 'wordle', 'word': word},
+    prompt: g.pack.s('wordle_prompt'),
+    visual: {'type': 'wordle', 'word': word, 'lang': g.pack.lang},
     answer: word,
     timeMs: 240000,
   );
@@ -404,7 +336,7 @@ Challenge _memory(GenContext g) {
   final cards = [...picks, ...picks]..shuffle(g.rng);
   return Challenge(
     mode: GameMode.memory,
-    prompt: 'Trova tutte le coppie',
+    prompt: g.pack.s('memory_prompt'),
     visual: {'type': 'memory', 'cards': cards, 'cols': 4},
     timeMs: pairs == 8 ? 120000 : 150000,
   );
@@ -418,7 +350,7 @@ Challenge _jigsaw(GenContext g) {
   } while ([for (var i = 0; i < order.length; i++) order[i] == i].where((x) => x).length > n - 1);
   return Challenge(
     mode: GameMode.jigsaw,
-    prompt: 'Ricomponi l\'immagine',
+    prompt: g.pack.s('jigsaw_prompt'),
     visual: {'type': 'jigsaw', 'n': n, 'order': order, 'seed': g.rng.nextInt(1 << 30)},
     timeMs: n == 3 ? 120000 : 180000,
   );
@@ -447,7 +379,7 @@ Challenge _slide(GenContext g) {
   }
   return Challenge(
     mode: GameMode.slide,
-    prompt: 'Rimetti in ordine i numeri',
+    prompt: g.pack.s('slide_prompt'),
     visual: {'type': 'slide', 'n': n, 'tiles': tiles},
     timeMs: n == 3 ? 120000 : 240000,
   );
@@ -455,17 +387,15 @@ Challenge _slide(GenContext g) {
 
 Challenge _simon(GenContext g) => Challenge(
       mode: GameMode.simon,
-      prompt: 'Ripeti la sequenza',
+      prompt: g.pack.s('simon_prompt'),
       visual: {'type': 'simon', 'seed': g.rng.nextInt(1 << 30)},
       timeMs: 150000,
     );
 
 // ------------------------------------------------------------------ sociali
 
-final _bluffAll = [...bluffBank, ...bluffMore];
-
 Challenge _bluff(GenContext g) {
-  final (text, truth, aliases) = g.pickFrom('bluff', _bluffAll);
+  final (text, truth, aliases) = g.pickFrom('bluff', g.pack.bluff);
   return Challenge(
     mode: GameMode.bluff,
     prompt: text,
@@ -476,17 +406,15 @@ Challenge _bluff(GenContext g) {
   );
 }
 
-final _impostorAll = [...impostorBank, ...impostorMore];
-
 Challenge _impostor(GenContext g) {
-  final (word, fake) = g.pickFrom('impostor', _impostorAll);
+  final (word, fake) = g.pickFrom('impostor', g.pack.impostor);
   final impostor = g.players.isEmpty ? '' : g.players[g.rng.nextInt(g.players.length)].$1;
   return Challenge(
     mode: GameMode.impostor,
-    prompt: 'Descrivete la vostra parola a turno, con una parola o una frase breve',
+    prompt: g.pack.s('impostor_prompt'),
     visual: {'type': 'impostor'},
     answer: impostor,
-    note: 'La parola era "$word", l\'impostore aveva "$fake"',
+    note: g.pack.s('impostor_note', {'word': word, 'fake': fake}),
     accepted: [word, fake],
     timeMs: 150000,
     stage2TimeMs: 30000,

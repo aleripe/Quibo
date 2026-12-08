@@ -1,0 +1,956 @@
+{
+ "quiz": [],
+ "truefalse": [],
+ "estimate": [],
+ "intruder": [],
+ "anagram": [],
+ "whoami": [],
+ "connections": [],
+ "bluff": [],
+ "wordle": [],
+ "datasets": [
+  {
+   "id": "peak",
+   "higher": "Which mountain is higher?",
+   "order": "From highest to lowest",
+   "unit": "m",
+   "minRatio": 1.06,
+   "minDiff": 0,
+   "format": null,
+   "items": [
+    [
+     "Everest",
+     8849
+    ],
+    [
+     "K2",
+     8611
+    ],
+    [
+     "Aconcagua",
+     6961
+    ],
+    [
+     "Denali",
+     6190
+    ],
+    [
+     "Kilimanjaro",
+     5895
+    ],
+    [
+     "Elbrus",
+     5642
+    ],
+    [
+     "Mont Blanc",
+     4806
+    ],
+    [
+     "Monte Rosa",
+     4634
+    ],
+    [
+     "Matterhorn",
+     4478
+    ],
+    [
+     "Mount Fuji",
+     3776
+    ],
+    [
+     "Mount Etna",
+     3357
+    ],
+    [
+     "Mount Olympus",
+     2918
+    ],
+    [
+     "Mount Vesuvius",
+     1281
+    ],
+    [
+     "Kangchenjunga",
+     8586
+    ],
+    [
+     "Lhotse",
+     8516
+    ],
+    [
+     "Ararat",
+     5137
+    ],
+    [
+     "Mount Kenya",
+     5199
+    ],
+    [
+     "Mount Vinson",
+     4892
+    ],
+    [
+     "Kosciuszko",
+     2228
+    ],
+    [
+     "Teide",
+     3715
+    ],
+    [
+     "Mulhacén",
+     3479
+    ],
+    [
+     "Grossglockner",
+     3798
+    ],
+    [
+     "Zugspitze",
+     2962
+    ],
+    [
+     "Gran Paradiso",
+     4061
+    ],
+    [
+     "Marmolada",
+     3343
+    ],
+    [
+     "Corno Grande (Gran Sasso)",
+     2912
+    ],
+    [
+     "Stromboli",
+     924
+    ],
+    [
+     "Mount Amiata",
+     1738
+    ],
+    [
+     "Ben Nevis",
+     1345
+    ],
+    [
+     "Chimborazo",
+     6263
+    ],
+    [
+     "Popocatépetl",
+     5426
+    ],
+    [
+     "Mont Ventoux",
+     1909
+    ],
+    [
+     "Monte Cimone",
+     2165
+    ],
+    [
+     "Monte Terminillo",
+     2217
+    ]
+   ]
+  },
+  {
+   "id": "river",
+   "higher": "Which river is longer?",
+   "order": "From longest to shortest",
+   "unit": "km",
+   "minRatio": 1.15,
+   "minDiff": 0,
+   "format": null,
+   "items": [
+    [
+     "Nile",
+     6650
+    ],
+    [
+     "Yangtze",
+     6300
+    ],
+    [
+     "Mississippi",
+     3730
+    ],
+    [
+     "Volga",
+     3530
+    ],
+    [
+     "Danube",
+     2850
+    ],
+    [
+     "Rhine",
+     1230
+    ],
+    [
+     "Loire",
+     1006
+    ],
+    [
+     "Seine",
+     777
+    ],
+    [
+     "Po",
+     652
+    ],
+    [
+     "Tiber",
+     405
+    ],
+    [
+     "Thames",
+     346
+    ],
+    [
+     "Arno",
+     241
+    ],
+    [
+     "Congo",
+     4700
+    ],
+    [
+     "Niger",
+     4180
+    ],
+    [
+     "Mekong",
+     4350
+    ],
+    [
+     "Ganges",
+     2525
+    ],
+    [
+     "Indus",
+     3180
+    ],
+    [
+     "Ebro",
+     930
+    ],
+    [
+     "Rhône",
+     812
+    ],
+    [
+     "Elba",
+     1094
+    ],
+    [
+     "Vistula",
+     1047
+    ],
+    [
+     "Dnieper",
+     2201
+    ],
+    [
+     "Garonne",
+     529
+    ],
+    [
+     "Tagus",
+     1007
+    ],
+    [
+     "Adige",
+     410
+    ],
+    [
+     "Piave",
+     220
+    ],
+    [
+     "Ticino",
+     248
+    ],
+    [
+     "Amur",
+     2824
+    ],
+    [
+     "Murray",
+     2508
+    ],
+    [
+     "Zambezi",
+     2574
+    ],
+    [
+     "Yukon",
+     3185
+    ]
+   ]
+  },
+  {
+   "id": "year",
+   "higher": "Which event is more recent?",
+   "order": "From most recent to oldest",
+   "unit": "",
+   "minRatio": 1.15,
+   "minDiff": 15.0,
+   "format": "year",
+   "items": [
+    [
+     "Founding of Rome",
+     -753
+    ],
+    [
+     "Fall of the Western Roman Empire",
+     476
+    ],
+    [
+     "Gutenberg's printing press",
+     1455
+    ],
+    [
+     "Columbus reaches the Americas",
+     1492
+    ],
+    [
+     "French Revolution",
+     1789
+    ],
+    [
+     "Unification of Italy",
+     1861
+    ],
+    [
+     "Sinking of the Titanic",
+     1912
+    ],
+    [
+     "Discovery of penicillin",
+     1928
+    ],
+    [
+     "First man on the Moon",
+     1969
+    ],
+    [
+     "Fall of the Berlin Wall",
+     1989
+    ],
+    [
+     "Euro coins and notes introduced",
+     2002
+    ],
+    [
+     "First iPhone",
+     2007
+    ],
+    [
+     "Battle of Waterloo",
+     1815
+    ],
+    [
+     "Capture of Rome (Porta Pia)",
+     1870
+    ],
+    [
+     "Start of World War I",
+     1914
+    ],
+    [
+     "End of World War II",
+     1945
+    ],
+    [
+     "Birth of the Italian Republic",
+     1946
+    ],
+    [
+     "Birth of Dante",
+     1265
+    ],
+    [
+     "Death of Julius Caesar",
+     -44
+    ],
+    [
+     "Battle of Lepanto",
+     1571
+    ],
+    [
+     "Russian Revolution",
+     1917
+    ],
+    [
+     "Wright brothers' first flight",
+     1903
+    ],
+    [
+     "First FIFA World Cup",
+     1930
+    ],
+    [
+     "First modern Olympics",
+     1896
+    ],
+    [
+     "Black Death in Europe",
+     1347
+    ],
+    [
+     "Coronation of Charlemagne",
+     800
+    ],
+    [
+     "First Crusade",
+     1096
+    ],
+    [
+     "Magna Carta",
+     1215
+    ],
+    [
+     "Sack of Rome",
+     1527
+    ],
+    [
+     "Launch of Sputnik",
+     1957
+    ],
+    [
+     "9/11 attacks",
+     2001
+    ],
+    [
+     "Birth of Mozart",
+     1756
+    ],
+    [
+     "US Declaration of Independence",
+     1776
+    ],
+    [
+     "Eruption of Vesuvius destroying Pompeii",
+     79
+    ],
+    [
+     "Birth of Leonardo da Vinci",
+     1452
+    ],
+    [
+     "Founding of Google",
+     1998
+    ],
+    [
+     "Bell's telephone patent",
+     1876
+    ],
+    [
+     "Council of Trent begins",
+     1545
+    ]
+   ]
+  }
+ ],
+ "impostor": [
+  [
+   "Sea",
+   "Lake"
+  ],
+  [
+   "Mountain",
+   "Hill"
+  ],
+  [
+   "Snow",
+   "Hail"
+  ],
+  [
+   "Sun",
+   "Moon"
+  ],
+  [
+   "Rain",
+   "Shower"
+  ],
+  [
+   "Dog",
+   "Wolf"
+  ],
+  [
+   "Horse",
+   "Donkey"
+  ],
+  [
+   "Lion",
+   "Tiger"
+  ],
+  [
+   "Dolphin",
+   "Shark"
+  ],
+  [
+   "Bee",
+   "Wasp"
+  ],
+  [
+   "Butterfly",
+   "Moth"
+  ],
+  [
+   "Chicken",
+   "Duck"
+  ],
+  [
+   "Mouse",
+   "Hamster"
+  ],
+  [
+   "Penguin",
+   "Seal"
+  ],
+  [
+   "Elephant",
+   "Rhino"
+  ],
+  [
+   "Pizza",
+   "Flatbread"
+  ],
+  [
+   "Pasta",
+   "Rice"
+  ],
+  [
+   "Ice cream",
+   "Sorbet"
+  ],
+  [
+   "Chocolate",
+   "Nutella"
+  ],
+  [
+   "Wine",
+   "Beer"
+  ],
+  [
+   "Milk",
+   "Yogurt"
+  ],
+  [
+   "Apple",
+   "Pear"
+  ],
+  [
+   "Orange",
+   "Tangerine"
+  ],
+  [
+   "Strawberry",
+   "Cherry"
+  ],
+  [
+   "Tomato",
+   "Pepper"
+  ],
+  [
+   "Potato",
+   "Carrot"
+  ],
+  [
+   "Hamburger",
+   "Sandwich"
+  ],
+  [
+   "Sushi",
+   "Sashimi"
+  ],
+  [
+   "Cake",
+   "Pie"
+  ],
+  [
+   "Coffee",
+   "Tea"
+  ],
+  [
+   "Doctor",
+   "Nurse"
+  ],
+  [
+   "Chef",
+   "Waiter"
+  ],
+  [
+   "Pilot",
+   "Flight attendant"
+  ],
+  [
+   "Teacher",
+   "Principal"
+  ],
+  [
+   "Police officer",
+   "Security guard"
+  ],
+  [
+   "Lawyer",
+   "Judge"
+  ],
+  [
+   "Plumber",
+   "Electrician"
+  ],
+  [
+   "Football player",
+   "Coach"
+  ],
+  [
+   "Singer",
+   "Dancer"
+  ],
+  [
+   "Painter",
+   "Sculptor"
+  ],
+  [
+   "School",
+   "University"
+  ],
+  [
+   "Hospital",
+   "Clinic"
+  ],
+  [
+   "Church",
+   "Cathedral"
+  ],
+  [
+   "Museum",
+   "Gallery"
+  ],
+  [
+   "Cinema",
+   "Theatre"
+  ],
+  [
+   "Restaurant",
+   "Pizzeria"
+  ],
+  [
+   "Bar",
+   "Pub"
+  ],
+  [
+   "Supermarket",
+   "Market"
+  ],
+  [
+   "Train station",
+   "Airport"
+  ],
+  [
+   "Library",
+   "Bookshop"
+  ],
+  [
+   "Plane",
+   "Helicopter"
+  ],
+  [
+   "Ship",
+   "Ferry"
+  ],
+  [
+   "Bicycle",
+   "Scooter"
+  ],
+  [
+   "Motorbike",
+   "Moped"
+  ],
+  [
+   "Bus",
+   "Tram"
+  ],
+  [
+   "Football",
+   "Rugby"
+  ],
+  [
+   "Tennis",
+   "Ping pong"
+  ],
+  [
+   "Basketball",
+   "Volleyball"
+  ],
+  [
+   "Swimming",
+   "Diving"
+  ],
+  [
+   "Skiing",
+   "Snowboarding"
+  ],
+  [
+   "Piano",
+   "Organ"
+  ],
+  [
+   "Guitar",
+   "Bass"
+  ],
+  [
+   "Trumpet",
+   "Saxophone"
+  ],
+  [
+   "Drums",
+   "Tambourine"
+  ],
+  [
+   "Phone",
+   "Tablet"
+  ],
+  [
+   "Computer",
+   "Television"
+  ],
+  [
+   "Washing machine",
+   "Dishwasher"
+  ],
+  [
+   "Fridge",
+   "Freezer"
+  ],
+  [
+   "Oven",
+   "Microwave"
+  ],
+  [
+   "Bed",
+   "Sofa"
+  ],
+  [
+   "Chair",
+   "Stool"
+  ],
+  [
+   "Table",
+   "Desk"
+  ],
+  [
+   "Wardrobe",
+   "Chest of drawers"
+  ],
+  [
+   "Lamp",
+   "Candle"
+  ],
+  [
+   "Wedding",
+   "Engagement"
+  ],
+  [
+   "Birthday",
+   "Anniversary"
+  ],
+  [
+   "Halloween",
+   "Carnival"
+  ],
+  [
+   "Easter",
+   "Christmas"
+  ],
+  [
+   "Holiday",
+   "Day trip"
+  ],
+  [
+   "King",
+   "Prince"
+  ],
+  [
+   "Castle",
+   "Palace"
+  ],
+  [
+   "Dragon",
+   "Dinosaur"
+  ],
+  [
+   "Ghost",
+   "Zombie"
+  ],
+  [
+   "Witch",
+   "Fairy"
+  ],
+  [
+   "Pirate",
+   "Viking"
+  ],
+  [
+   "Cowboy",
+   "Sheriff"
+  ],
+  [
+   "Ninja",
+   "Samurai"
+  ],
+  [
+   "Astronaut",
+   "Alien"
+  ],
+  [
+   "Robot",
+   "Cyborg"
+  ],
+  [
+   "Umbrella",
+   "Raincoat"
+  ],
+  [
+   "Glasses",
+   "Contact lenses"
+  ],
+  [
+   "Hat",
+   "Cap"
+  ],
+  [
+   "Gloves",
+   "Scarf"
+  ],
+  [
+   "Shoes",
+   "Boots"
+  ],
+  [
+   "Watch",
+   "Alarm clock"
+  ],
+  [
+   "Book",
+   "Newspaper"
+  ],
+  [
+   "Pen",
+   "Pencil"
+  ],
+  [
+   "Backpack",
+   "Suitcase"
+  ],
+  [
+   "Key",
+   "Padlock"
+  ],
+  [
+   "Beach",
+   "Desert"
+  ],
+  [
+   "Forest",
+   "Jungle"
+  ],
+  [
+   "River",
+   "Waterfall"
+  ],
+  [
+   "Island",
+   "Peninsula"
+  ],
+  [
+   "Paris",
+   "London"
+  ],
+  [
+   "Venice",
+   "Amsterdam"
+  ],
+  [
+   "Italy",
+   "Spain"
+  ],
+  [
+   "Japan",
+   "China"
+  ],
+  [
+   "New York",
+   "Los Angeles"
+  ]
+ ],
+ "categories": [
+  "First name",
+  "City",
+  "Animal",
+  "Thing",
+  "Fruit or vegetable",
+  "Job",
+  "Country",
+  "Brand",
+  "River",
+  "Mountain or volcano",
+  "Singer",
+  "Actor or actress",
+  "Sport",
+  "Musical instrument",
+  "Film",
+  "Historical figure",
+  "Dish or food",
+  "Drink",
+  "Colour",
+  "Body part",
+  "Household object",
+  "Item of clothing",
+  "Football team",
+  "Writer",
+  "Painter",
+  "Plant or flower",
+  "Bird",
+  "Fish",
+  "Insect",
+  "Capital city",
+  "Verb",
+  "Adjective",
+  "Something in the kitchen",
+  "Something you pack for a holiday",
+  "Means of transport",
+  "Superhero or character",
+  "Video game",
+  "Game",
+  "Cartoon",
+  "Language",
+  "Cheese",
+  "Dessert",
+  "Dog name",
+  "Something scary",
+  "Shop",
+  "School subject"
+ ],
+ "letters": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "F",
+  "G",
+  "H",
+  "L",
+  "M",
+  "P",
+  "R",
+  "S",
+  "T",
+  "W"
+ ]
+}

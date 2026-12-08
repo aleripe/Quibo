@@ -1,0 +1,8733 @@
+{
+ "quiz": [
+  {
+   "q": "Qual è la capitale dell'Australia?",
+   "o": [
+    "Sydney",
+    "Canberra",
+    "Melbourne",
+    "Perth"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è la capitale del Canada?",
+   "o": [
+    "Toronto",
+    "Vancouver",
+    "Ottawa",
+    "Montréal"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è la capitale del Brasile?",
+   "o": [
+    "Brasília",
+    "Rio de Janeiro",
+    "São Paulo",
+    "Salvador"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Qual è la capitale della Turchia?",
+   "o": [
+    "Istanbul",
+    "Smirne",
+    "Antalya",
+    "Ankara"
+   ],
+   "a": 3
+  },
+  {
+   "q": "Qual è la capitale del Marocco?",
+   "o": [
+    "Casablanca",
+    "Rabat",
+    "Marrakech",
+    "Fès"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è la capitale della Svizzera?",
+   "o": [
+    "Zurigo",
+    "Ginevra",
+    "Berna",
+    "Basilea"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è la capitale della Nuova Zelanda?",
+   "o": [
+    "Wellington",
+    "Auckland",
+    "Christchurch",
+    "Queenstown"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Qual è la capitale del Vietnam?",
+   "o": [
+    "Ho Chi Minh",
+    "Da Nang",
+    "Huế",
+    "Hanoi"
+   ],
+   "a": 3
+  },
+  {
+   "q": "Qual è il fiume più lungo d'Europa?",
+   "o": [
+    "Danubio",
+    "Volga",
+    "Reno",
+    "Dnepr"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è il lago più grande d'Italia?",
+   "o": [
+    "Lago di Como",
+    "Lago Maggiore",
+    "Lago di Garda",
+    "Trasimeno"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Su quale continente si trova il monte Aconcagua?",
+   "o": [
+    "Sud America",
+    "Asia",
+    "Africa",
+    "Nord America"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Quale stato confina sia con la Francia sia con la Spagna?",
+   "o": [
+    "Monaco",
+    "Belgio",
+    "Portogallo",
+    "Andorra"
+   ],
+   "a": 3
+  },
+  {
+   "q": "Qual è la capitale del Kenya?",
+   "o": [
+    "Mombasa",
+    "Nairobi",
+    "Kisumu",
+    "Nakuru"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è la capitale del Pakistan?",
+   "o": [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Peshawar"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è la capitale della Nigeria?",
+   "o": [
+    "Abuja",
+    "Lagos",
+    "Kano",
+    "Ibadan"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Qual è la capitale del Kazakistan?",
+   "o": [
+    "Almaty",
+    "Shymkent",
+    "Karaganda",
+    "Astana"
+   ],
+   "a": 3
+  },
+  {
+   "q": "Qual è la capitale del Myanmar?",
+   "o": [
+    "Yangon",
+    "Naypyidaw",
+    "Mandalay",
+    "Bago"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è la capitale della Slovenia?",
+   "o": [
+    "Maribor",
+    "Capodistria",
+    "Lubiana",
+    "Kranj"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è la capitale della Croazia?",
+   "o": [
+    "Zagabria",
+    "Spalato",
+    "Fiume",
+    "Zara"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Qual è la capitale del Portogallo?",
+   "o": [
+    "Porto",
+    "Coimbra",
+    "Faro",
+    "Lisbona"
+   ],
+   "a": 3
+  },
+  {
+   "q": "Qual è la capitale della Norvegia?",
+   "o": [
+    "Bergen",
+    "Oslo",
+    "Trondheim",
+    "Stavanger"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è la capitale dell'Egitto?",
+   "o": [
+    "Alessandria",
+    "Luxor",
+    "Il Cairo",
+    "Giza"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è la capitale dell'Argentina?",
+   "o": [
+    "Buenos Aires",
+    "Córdoba",
+    "Rosario",
+    "Mendoza"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Qual è la capitale della Corea del Sud?",
+   "o": [
+    "Busan",
+    "Incheon",
+    "Daegu",
+    "Seul"
+   ],
+   "a": 3
+  },
+  {
+   "q": "Qual è la capitale delle Filippine?",
+   "o": [
+    "Cebu",
+    "Manila",
+    "Davao",
+    "Quezon City"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è l'oceano più grande?",
+   "o": [
+    "Atlantico",
+    "Indiano",
+    "Pacifico",
+    "Artico"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è il deserto caldo più grande del mondo?",
+   "o": [
+    "Sahara",
+    "Gobi",
+    "Kalahari",
+    "Deserto arabico"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Qual è la montagna più alta delle Alpi?",
+   "o": [
+    "Monte Rosa",
+    "Cervino",
+    "Gran Paradiso",
+    "Monte Bianco"
+   ],
+   "a": 3
+  },
+  {
+   "q": "Qual è lo stato più esteso del mondo?",
+   "o": [
+    "Canada",
+    "Russia",
+    "Cina",
+    "Stati Uniti"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è lo stato più piccolo del mondo?",
+   "o": [
+    "Monaco",
+    "San Marino",
+    "Città del Vaticano",
+    "Nauru"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quale fiume attraversa Parigi?",
+   "o": [
+    "Senna",
+    "Loira",
+    "Rodano",
+    "Garonna"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Quale fiume attraversa Roma?",
+   "o": [
+    "Arno",
+    "Po",
+    "Adige",
+    "Tevere"
+   ],
+   "a": 3
+  },
+  {
+   "q": "Qual è l'isola più grande del Mediterraneo?",
+   "o": [
+    "Sardegna",
+    "Sicilia",
+    "Cipro",
+    "Corsica"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quante regioni ha l'Italia?",
+   "o": [
+    "18",
+    "19",
+    "20",
+    "21"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quale canale collega il Mediterraneo al Mar Rosso?",
+   "o": [
+    "Suez",
+    "Panama",
+    "Corinto",
+    "Kiel"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Quale stretto separa l'Europa dall'Africa?",
+   "o": [
+    "Bosforo",
+    "Messina",
+    "Dardanelli",
+    "Gibilterra"
+   ],
+   "a": 3
+  },
+  {
+   "q": "Qual è il paese più popoloso del mondo?",
+   "o": [
+    "Cina",
+    "India",
+    "Stati Uniti",
+    "Indonesia"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale continente ha più stati?",
+   "o": [
+    "Asia",
+    "Europa",
+    "Africa",
+    "Sud America"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è il pianeta più grande del sistema solare?",
+   "o": [
+    "Saturno",
+    "Giove",
+    "Nettuno",
+    "Urano"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale pianeta è chiamato \"pianeta rosso\"?",
+   "o": [
+    "Venere",
+    "Mercurio",
+    "Marte",
+    "Giove"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quale gas assorbono le piante dall'aria?",
+   "o": [
+    "Anidride carbonica",
+    "Ossigeno",
+    "Azoto",
+    "Elio"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Qual è il simbolo chimico dell'oro?",
+   "o": [
+    "Ag",
+    "Or",
+    "Go",
+    "Au"
+   ],
+   "a": 3
+  },
+  {
+   "q": "Quante ossa ha il corpo umano adulto?",
+   "o": [
+    "106",
+    "206",
+    "306",
+    "156"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Cosa viaggia più veloce?",
+   "o": [
+    "Il suono",
+    "Un jet supersonico",
+    "La luce",
+    "Un fulmine globulare"
+   ],
+   "a": 2
+  },
+  {
+   "q": "A quanti gradi Celsius bolle l'acqua al livello del mare?",
+   "o": [
+    "100",
+    "90",
+    "120",
+    "80"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Qual è il mammifero più grande?",
+   "o": [
+    "Elefante africano",
+    "Squalo balena",
+    "Giraffa",
+    "Balenottera azzurra"
+   ],
+   "a": 3
+  },
+  {
+   "q": "Chi è stato il primo uomo a camminare sulla Luna?",
+   "o": [
+    "Buzz Aldrin",
+    "Neil Armstrong",
+    "Jurij Gagarin",
+    "Michael Collins"
+   ],
+   "a": 1
+  },
+  {
+   "q": "In che anno Colombo arrivò in America?",
+   "o": [
+    "1492",
+    "1500",
+    "1453",
+    "1517"
+   ],
+   "a": 0
+  },
+  {
+   "q": "In che anno è stato proclamato il Regno d'Italia?",
+   "o": [
+    "1848",
+    "1870",
+    "1861",
+    "1918"
+   ],
+   "a": 2
+  },
+  {
+   "q": "In che anno è caduto il muro di Berlino?",
+   "o": [
+    "1991",
+    "1985",
+    "1979",
+    "1989"
+   ],
+   "a": 3
+  },
+  {
+   "q": "Chi ha dipinto la Gioconda?",
+   "o": [
+    "Michelangelo",
+    "Leonardo da Vinci",
+    "Raffaello",
+    "Caravaggio"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha scritto la Divina Commedia?",
+   "o": [
+    "Dante Alighieri",
+    "Francesco Petrarca",
+    "Giovanni Boccaccio",
+    "Alessandro Manzoni"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Chi ha affrescato la volta della Cappella Sistina?",
+   "o": [
+    "Giotto",
+    "Botticelli",
+    "Michelangelo",
+    "Tiziano"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Chi ha composto l'Aida?",
+   "o": [
+    "Giacomo Puccini",
+    "Gioachino Rossini",
+    "Vincenzo Bellini",
+    "Giuseppe Verdi"
+   ],
+   "a": 3
+  },
+  {
+   "q": "Ogni quanti anni si svolgono le Olimpiadi estive?",
+   "o": [
+    "2",
+    "4",
+    "5",
+    "3"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quante caselle ha una scacchiera?",
+   "o": [
+    "64",
+    "81",
+    "49",
+    "100"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Quanti colori si contano tradizionalmente nell'arcobaleno?",
+   "o": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quanti lati ha un esagono?",
+   "o": [
+    "5",
+    "8",
+    "7",
+    "6"
+   ],
+   "a": 3
+  },
+  {
+   "q": "Qual è il fiume più lungo d'Italia?",
+   "o": [
+    "Adige",
+    "Po",
+    "Tevere",
+    "Arno"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale di questi laghi si trova in Lombardia?",
+   "o": [
+    "Trasimeno",
+    "Bolsena",
+    "Lago d'Iseo",
+    "Lago di Bracciano"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è la regione più grande d'Italia?",
+   "o": [
+    "Piemonte",
+    "Sicilia",
+    "Sardegna",
+    "Toscana"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è la regione più piccola d'Italia?",
+   "o": [
+    "Molise",
+    "Valle d'Aosta",
+    "Liguria",
+    "Basilicata"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale vulcano si trova vicino a Napoli?",
+   "o": [
+    "Etna",
+    "Stromboli",
+    "Vesuvio",
+    "Vulcano"
+   ],
+   "a": 2
+  },
+  {
+   "q": "In quale regione si trovano le Cinque Terre?",
+   "o": [
+    "Toscana",
+    "Liguria",
+    "Campania",
+    "Marche"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale stretto separa la Sicilia dalla Calabria?",
+   "o": [
+    "Stretto di Bonifacio",
+    "Stretto di Otranto",
+    "Stretto di Messina",
+    "Canale di Sicilia"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è il capoluogo della Puglia?",
+   "o": [
+    "Lecce",
+    "Taranto",
+    "Bari",
+    "Foggia"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è il capoluogo del Trentino-Alto Adige?",
+   "o": [
+    "Bolzano",
+    "Trento",
+    "Merano",
+    "Rovereto"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è il capoluogo della Basilicata?",
+   "o": [
+    "Matera",
+    "Potenza",
+    "Melfi",
+    "Policoro"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale mare bagna Venezia?",
+   "o": [
+    "Tirreno",
+    "Ionio",
+    "Adriatico",
+    "Ligure"
+   ],
+   "a": 2
+  },
+  {
+   "q": "In quale città si trova la Mole Antonelliana?",
+   "o": [
+    "Milano",
+    "Torino",
+    "Genova",
+    "Bologna"
+   ],
+   "a": 1
+  },
+  {
+   "q": "In quale città si trova la Torre degli Asinelli?",
+   "o": [
+    "Pisa",
+    "Siena",
+    "Bologna",
+    "Verona"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quale isola italiana è famosa per i suoi faraglioni?",
+   "o": [
+    "Capri",
+    "Elba",
+    "Ischia",
+    "Giglio"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Quale catena montuosa attraversa l'Italia da nord a sud?",
+   "o": [
+    "Alpi",
+    "Appennini",
+    "Dolomiti",
+    "Prealpi"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è il paese più grande dell'Africa per superficie?",
+   "o": [
+    "Egitto",
+    "Nigeria",
+    "Algeria",
+    "Sudan"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quale paese ha la forma di uno stivale?",
+   "o": [
+    "Grecia",
+    "Italia",
+    "Cile",
+    "Portogallo"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale paese è attraversato dall'equatore?",
+   "o": [
+    "Egitto",
+    "Messico",
+    "Ecuador",
+    "India"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è il lago più profondo del mondo?",
+   "o": [
+    "Lago Superiore",
+    "Bajkal",
+    "Tanganica",
+    "Titicaca"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Su quale fiume si trova Londra?",
+   "o": [
+    "Senna",
+    "Tamigi",
+    "Reno",
+    "Danubio"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale fiume attraversa Vienna, Budapest e Belgrado?",
+   "o": [
+    "Reno",
+    "Volga",
+    "Danubio",
+    "Elba"
+   ],
+   "a": 2
+  },
+  {
+   "q": "In quale paese si trova Machu Picchu?",
+   "o": [
+    "Bolivia",
+    "Messico",
+    "Perù",
+    "Colombia"
+   ],
+   "a": 2
+  },
+  {
+   "q": "In quale paese si trova la città di Petra?",
+   "o": [
+    "Egitto",
+    "Giordania",
+    "Israele",
+    "Libano"
+   ],
+   "a": 1
+  },
+  {
+   "q": "In quale città si trova il Partenone?",
+   "o": [
+    "Roma",
+    "Istanbul",
+    "Atene",
+    "Il Cairo"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quale paese ha più fusi orari sul proprio territorio, contando i territori d'oltremare?",
+   "o": [
+    "Russia",
+    "Stati Uniti",
+    "Francia",
+    "Cina"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è il deserto più arido del mondo, esclusi i poli?",
+   "o": [
+    "Sahara",
+    "Gobi",
+    "Atacama",
+    "Kalahari"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quale paese possiede l'isola di Madeira?",
+   "o": [
+    "Spagna",
+    "Portogallo",
+    "Francia",
+    "Marocco"
+   ],
+   "a": 1
+  },
+  {
+   "q": "A quale paese appartiene la Groenlandia?",
+   "o": [
+    "Norvegia",
+    "Islanda",
+    "Danimarca",
+    "Canada"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quale stato americano è formato da isole nel Pacifico?",
+   "o": [
+    "Alaska",
+    "Hawaii",
+    "Florida",
+    "California"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è la montagna più alta dell'Africa?",
+   "o": [
+    "Monte Kenya",
+    "Kilimanjaro",
+    "Atlante",
+    "Ruwenzori"
+   ],
+   "a": 1
+  },
+  {
+   "q": "In quale oceano si trovano le Maldive?",
+   "o": [
+    "Atlantico",
+    "Pacifico",
+    "Indiano",
+    "Artico"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quale canale collega l'Atlantico al Pacifico?",
+   "o": [
+    "Suez",
+    "Panama",
+    "Kiel",
+    "Corinto"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale città è divisa tra Europa e Asia dal Bosforo?",
+   "o": [
+    "Atene",
+    "Istanbul",
+    "Baku",
+    "Odessa"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è la capitale del Belgio?",
+   "o": [
+    "Anversa",
+    "Bruxelles",
+    "Bruges",
+    "Gand"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è il paese più piccolo dell'Unione Europea?",
+   "o": [
+    "Lussemburgo",
+    "Malta",
+    "Cipro",
+    "Slovenia"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è il paese più popoloso del Sud America?",
+   "o": [
+    "Argentina",
+    "Colombia",
+    "Brasile",
+    "Perù"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Chi fu il primo imperatore romano?",
+   "o": [
+    "Giulio Cesare",
+    "Augusto",
+    "Nerone",
+    "Traiano"
+   ],
+   "a": 1
+  },
+  {
+   "q": "In che anno cadde l'Impero romano d'Occidente?",
+   "o": [
+    "476",
+    "410",
+    "1453",
+    "313"
+   ],
+   "a": 0
+  },
+  {
+   "q": "In che anno cadde Costantinopoli in mano agli Ottomani?",
+   "o": [
+    "1204",
+    "1453",
+    "1492",
+    "1517"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi guidò la spedizione dei Mille?",
+   "o": [
+    "Cavour",
+    "Mazzini",
+    "Garibaldi",
+    "Vittorio Emanuele II"
+   ],
+   "a": 2
+  },
+  {
+   "q": "In che anno Roma divenne capitale d'Italia?",
+   "o": [
+    "1861",
+    "1866",
+    "1871",
+    "1870"
+   ],
+   "a": 2
+  },
+  {
+   "q": "In che anno l'Italia divenne una repubblica con il referendum?",
+   "o": [
+    "1945",
+    "1946",
+    "1948",
+    "1950"
+   ],
+   "a": 1
+  },
+  {
+   "q": "In che anno è entrata in vigore la Costituzione italiana?",
+   "o": [
+    "1946",
+    "1947",
+    "1948",
+    "1950"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Chi fu il primo presidente degli Stati Uniti?",
+   "o": [
+    "Thomas Jefferson",
+    "Abraham Lincoln",
+    "George Washington",
+    "John Adams"
+   ],
+   "a": 2
+  },
+  {
+   "q": "In che anno iniziò la Prima guerra mondiale?",
+   "o": [
+    "1912",
+    "1914",
+    "1915",
+    "1918"
+   ],
+   "a": 1
+  },
+  {
+   "q": "In che anno finì la Seconda guerra mondiale?",
+   "o": [
+    "1943",
+    "1944",
+    "1945",
+    "1946"
+   ],
+   "a": 2
+  },
+  {
+   "q": "In che anno scoppiò la Rivoluzione francese?",
+   "o": [
+    "1789",
+    "1776",
+    "1815",
+    "1799"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Chi era il re di Francia ghigliottinato nel 1793?",
+   "o": [
+    "Luigi XIV",
+    "Luigi XV",
+    "Luigi XVI",
+    "Carlo X"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Dove morì Napoleone Bonaparte?",
+   "o": [
+    "Elba",
+    "Corsica",
+    "Sant'Elena",
+    "Parigi"
+   ],
+   "a": 2
+  },
+  {
+   "q": "In quale battaglia fu sconfitto definitivamente Napoleone?",
+   "o": [
+    "Austerlitz",
+    "Waterloo",
+    "Lipsia",
+    "Marengo"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale civiltà costruì Machu Picchu?",
+   "o": [
+    "Maya",
+    "Aztechi",
+    "Inca",
+    "Olmechi"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Chi fu il primo uomo nello spazio?",
+   "o": [
+    "Neil Armstrong",
+    "Jurij Gagarin",
+    "John Glenn",
+    "Alan Shepard"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale nave affondò nel 1912 dopo aver urtato un iceberg?",
+   "o": [
+    "Lusitania",
+    "Britannic",
+    "Titanic",
+    "Andrea Doria"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Chi scrisse le 95 tesi nel 1517?",
+   "o": [
+    "Calvino",
+    "Martin Lutero",
+    "Erasmo",
+    "Savonarola"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale famiglia governò Firenze nel Rinascimento?",
+   "o": [
+    "Sforza",
+    "Medici",
+    "Este",
+    "Gonzaga"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale città fu distrutta dall'eruzione del Vesuvio nel 79 d.C.?",
+   "o": [
+    "Paestum",
+    "Pompei",
+    "Ostia",
+    "Cuma"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi era la regina d'Egitto amante di Giulio Cesare e Marco Antonio?",
+   "o": [
+    "Nefertiti",
+    "Cleopatra",
+    "Hatshepsut",
+    "Berenice"
+   ],
+   "a": 1
+  },
+  {
+   "q": "In che anno è stata firmata la Dichiarazione d'indipendenza americana?",
+   "o": [
+    "1776",
+    "1789",
+    "1754",
+    "1812"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Quale muro è caduto nel 1989?",
+   "o": [
+    "Muro di Adriano",
+    "Muro di Berlino",
+    "Muro del Pianto",
+    "Grande Muraglia"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi fu il leader del movimento per l'indipendenza dell'India con la non violenza?",
+   "o": [
+    "Nehru",
+    "Gandhi",
+    "Indira Gandhi",
+    "Tagore"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi fu il primo presidente della Repubblica italiana?",
+   "o": [
+    "Luigi Einaudi",
+    "Enrico De Nicola",
+    "Alcide De Gasperi",
+    "Giovanni Gronchi"
+   ],
+   "a": 1
+  },
+  {
+   "q": "In che anno l'uomo arrivò per la prima volta sulla Luna?",
+   "o": [
+    "1965",
+    "1969",
+    "1972",
+    "1961"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale città fu la capitale dell'Impero romano d'Oriente?",
+   "o": [
+    "Atene",
+    "Antiochia",
+    "Costantinopoli",
+    "Alessandria"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Chi dipinse la \"Nascita di Venere\"?",
+   "o": [
+    "Botticelli",
+    "Raffaello",
+    "Tiziano",
+    "Leonardo"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Qual è l'elemento chimico più abbondante nell'universo?",
+   "o": [
+    "Ossigeno",
+    "Elio",
+    "Idrogeno",
+    "Carbonio"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è il simbolo chimico del ferro?",
+   "o": [
+    "Fe",
+    "Ir",
+    "F",
+    "Fr"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Qual è il simbolo chimico del sodio?",
+   "o": [
+    "So",
+    "Sd",
+    "Na",
+    "S"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è il simbolo chimico dell'argento?",
+   "o": [
+    "Ar",
+    "Ag",
+    "Au",
+    "At"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è la formula chimica dell'acqua?",
+   "o": [
+    "CO2",
+    "H2O",
+    "O2",
+    "NaCl"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è il pianeta più vicino al Sole?",
+   "o": [
+    "Venere",
+    "Mercurio",
+    "Marte",
+    "Terra"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale pianeta ha gli anelli più famosi?",
+   "o": [
+    "Giove",
+    "Urano",
+    "Saturno",
+    "Nettuno"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quanti pianeti ci sono nel sistema solare?",
+   "o": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale organo del corpo umano produce l'insulina?",
+   "o": [
+    "Fegato",
+    "Pancreas",
+    "Reni",
+    "Milza"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è l'osso più lungo del corpo umano?",
+   "o": [
+    "Tibia",
+    "Omero",
+    "Femore",
+    "Perone"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è l'organo più grande del corpo umano?",
+   "o": [
+    "Fegato",
+    "Pelle",
+    "Polmoni",
+    "Intestino"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quanti cromosomi ha una cellula umana normale?",
+   "o": [
+    "23",
+    "44",
+    "46",
+    "48"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Chi formulò la teoria dell'evoluzione per selezione naturale?",
+   "o": [
+    "Lamarck",
+    "Darwin",
+    "Mendel",
+    "Pasteur"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi scoprì la penicillina?",
+   "o": [
+    "Louis Pasteur",
+    "Alexander Fleming",
+    "Robert Koch",
+    "Edward Jenner"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è la velocità della luce, circa?",
+   "o": [
+    "300.000 km/s",
+    "30.000 km/s",
+    "3.000 km/s",
+    "3 milioni di km/s"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Qual è l'animale terrestre più veloce?",
+   "o": [
+    "Leone",
+    "Ghepardo",
+    "Antilope",
+    "Cavallo"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è l'animale più grande mai esistito?",
+   "o": [
+    "Brachiosauro",
+    "Balenottera azzurra",
+    "Megalodonte",
+    "Mammut"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quante zampe ha un insetto?",
+   "o": [
+    "4",
+    "6",
+    "8",
+    "10"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale di questi animali è un marsupiale?",
+   "o": [
+    "Panda",
+    "Koala",
+    "Lemure",
+    "Bradipo"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Come si chiama il processo con cui le piante producono energia dalla luce?",
+   "o": [
+    "Respirazione",
+    "Fotosintesi",
+    "Fermentazione",
+    "Osmosi"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è il gas più presente nell'atmosfera terrestre?",
+   "o": [
+    "Ossigeno",
+    "Anidride carbonica",
+    "Azoto",
+    "Argon"
+   ],
+   "a": 2
+  },
+  {
+   "q": "A che temperatura congela l'acqua (in gradi Celsius)?",
+   "o": [
+    "0",
+    "-10",
+    "4",
+    "32"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Qual è il metallo liquido a temperatura ambiente?",
+   "o": [
+    "Piombo",
+    "Mercurio",
+    "Stagno",
+    "Gallio"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha formulato le tre leggi del moto?",
+   "o": [
+    "Galileo",
+    "Newton",
+    "Keplero",
+    "Einstein"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è l'unità di misura della corrente elettrica?",
+   "o": [
+    "Volt",
+    "Watt",
+    "Ampere",
+    "Ohm"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quale scienziato italiano inventò la pila elettrica?",
+   "o": [
+    "Galvani",
+    "Volta",
+    "Marconi",
+    "Fermi"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi è considerato il padre della radio?",
+   "o": [
+    "Edison",
+    "Tesla",
+    "Marconi",
+    "Bell"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quanti cuori ha un polpo?",
+   "o": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quale uccello non sa volare ed è simbolo della Nuova Zelanda?",
+   "o": [
+    "Emù",
+    "Kiwi",
+    "Casuario",
+    "Dodo"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Di cosa si nutre principalmente il panda gigante?",
+   "o": [
+    "Eucalipto",
+    "Bambù",
+    "Pesce",
+    "Frutta"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è il satellite naturale più grande del sistema solare?",
+   "o": [
+    "Titano",
+    "Luna",
+    "Ganimede",
+    "Europa"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quale vitamina produce il corpo con l'esposizione al sole?",
+   "o": [
+    "Vitamina A",
+    "Vitamina C",
+    "Vitamina D",
+    "Vitamina K"
+   ],
+   "a": 2
+  },
+  {
+   "q": "In quale parte della cellula si trova il DNA?",
+   "o": [
+    "Ribosoma",
+    "Nucleo",
+    "Membrana",
+    "Vacuolo"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha scritto \"I promessi sposi\"?",
+   "o": [
+    "Ugo Foscolo",
+    "Alessandro Manzoni",
+    "Giovanni Verga",
+    "Giacomo Leopardi"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha scritto \"L'infinito\"?",
+   "o": [
+    "Leopardi",
+    "Pascoli",
+    "Carducci",
+    "D'Annunzio"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Chi ha scritto il \"Decameron\"?",
+   "o": [
+    "Petrarca",
+    "Boccaccio",
+    "Dante",
+    "Ariosto"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha scritto \"Il nome della rosa\"?",
+   "o": [
+    "Italo Calvino",
+    "Umberto Eco",
+    "Alberto Moravia",
+    "Dino Buzzati"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha scritto \"Il barone rampante\"?",
+   "o": [
+    "Italo Calvino",
+    "Cesare Pavese",
+    "Elsa Morante",
+    "Primo Levi"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Chi ha scritto \"Se questo è un uomo\"?",
+   "o": [
+    "Primo Levi",
+    "Giorgio Bassani",
+    "Natalia Ginzburg",
+    "Elie Wiesel"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Chi ha scritto \"Il Gattopardo\"?",
+   "o": [
+    "Giovanni Verga",
+    "Luigi Pirandello",
+    "Giuseppe Tomasi di Lampedusa",
+    "Leonardo Sciascia"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Chi ha scritto \"Le avventure di Pinocchio\"?",
+   "o": [
+    "Gianni Rodari",
+    "Carlo Collodi",
+    "Edmondo De Amicis",
+    "Emilio Salgari"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha scritto \"Cuore\"?",
+   "o": [
+    "Collodi",
+    "De Amicis",
+    "Salgari",
+    "Rodari"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha scritto \"Il fu Mattia Pascal\"?",
+   "o": [
+    "Pirandello",
+    "Svevo",
+    "Verga",
+    "D'Annunzio"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Chi ha scritto \"La coscienza di Zeno\"?",
+   "o": [
+    "Italo Svevo",
+    "Luigi Pirandello",
+    "Gabriele D'Annunzio",
+    "Federigo Tozzi"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Chi ha scritto \"Romeo e Giulietta\"?",
+   "o": [
+    "Christopher Marlowe",
+    "William Shakespeare",
+    "Molière",
+    "Goethe"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha scritto \"Don Chisciotte\"?",
+   "o": [
+    "Lope de Vega",
+    "Cervantes",
+    "Calderón",
+    "García Lorca"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha scritto \"Guerra e pace\"?",
+   "o": [
+    "Dostoevskij",
+    "Tolstoj",
+    "Čechov",
+    "Puškin"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha scritto \"Delitto e castigo\"?",
+   "o": [
+    "Tolstoj",
+    "Gogol'",
+    "Dostoevskij",
+    "Turgenev"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Chi ha scritto \"1984\"?",
+   "o": [
+    "Aldous Huxley",
+    "George Orwell",
+    "Ray Bradbury",
+    "H. G. Wells"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha scritto \"Il piccolo principe\"?",
+   "o": [
+    "Jules Verne",
+    "Antoine de Saint-Exupéry",
+    "Victor Hugo",
+    "Albert Camus"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha scritto \"I miserabili\"?",
+   "o": [
+    "Balzac",
+    "Zola",
+    "Victor Hugo",
+    "Flaubert"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Chi ha scritto \"Orgoglio e pregiudizio\"?",
+   "o": [
+    "Charlotte Brontë",
+    "Jane Austen",
+    "Virginia Woolf",
+    "Mary Shelley"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha scritto \"Frankenstein\"?",
+   "o": [
+    "Bram Stoker",
+    "Mary Shelley",
+    "Edgar Allan Poe",
+    "Robert L. Stevenson"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha scritto \"Cent'anni di solitudine\"?",
+   "o": [
+    "Jorge Luis Borges",
+    "Gabriel García Márquez",
+    "Isabel Allende",
+    "Pablo Neruda"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha scritto l'\"Odissea\", secondo la tradizione?",
+   "o": [
+    "Virgilio",
+    "Omero",
+    "Esiodo",
+    "Sofocle"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha scritto l'\"Eneide\"?",
+   "o": [
+    "Ovidio",
+    "Orazio",
+    "Virgilio",
+    "Lucrezio"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Chi ha dipinto \"La notte stellata\"?",
+   "o": [
+    "Monet",
+    "Van Gogh",
+    "Gauguin",
+    "Cézanne"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha dipinto \"Guernica\"?",
+   "o": [
+    "Dalí",
+    "Miró",
+    "Picasso",
+    "Goya"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Chi ha dipinto \"L'urlo\"?",
+   "o": [
+    "Edvard Munch",
+    "Gustav Klimt",
+    "Egon Schiele",
+    "Paul Klee"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Chi ha dipinto \"La persistenza della memoria\", con gli orologi molli?",
+   "o": [
+    "Magritte",
+    "Dalí",
+    "Ernst",
+    "De Chirico"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha scolpito il David conservato a Firenze?",
+   "o": [
+    "Donatello",
+    "Bernini",
+    "Michelangelo",
+    "Canova"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Chi ha dipinto \"La ragazza con l'orecchino di perla\"?",
+   "o": [
+    "Rembrandt",
+    "Vermeer",
+    "Rubens",
+    "Van Eyck"
+   ],
+   "a": 1
+  },
+  {
+   "q": "In quale museo si trova la Gioconda?",
+   "o": [
+    "Uffizi",
+    "Prado",
+    "Louvre",
+    "British Museum"
+   ],
+   "a": 2
+  },
+  {
+   "q": "In quale città si trova la Galleria degli Uffizi?",
+   "o": [
+    "Roma",
+    "Firenze",
+    "Milano",
+    "Venezia"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha progettato la cupola di Santa Maria del Fiore a Firenze?",
+   "o": [
+    "Brunelleschi",
+    "Alberti",
+    "Bramante",
+    "Giotto"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Quale artista è famoso per le sue \"Ninfee\"?",
+   "o": [
+    "Renoir",
+    "Degas",
+    "Monet",
+    "Manet"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Chi ha dipinto il \"Cenacolo\" di Milano?",
+   "o": [
+    "Raffaello",
+    "Leonardo da Vinci",
+    "Caravaggio",
+    "Mantegna"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale poeta latino scrisse le \"Metamorfosi\"?",
+   "o": [
+    "Ovidio",
+    "Catullo",
+    "Virgilio",
+    "Seneca"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Chi è l'autore della \"Gerusalemme liberata\"?",
+   "o": [
+    "Ariosto",
+    "Tasso",
+    "Boiardo",
+    "Poliziano"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi è l'autore dell'\"Orlando furioso\"?",
+   "o": [
+    "Ludovico Ariosto",
+    "Torquato Tasso",
+    "Matteo Maria Boiardo",
+    "Luigi Pulci"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Chi ha composto \"Le quattro stagioni\"?",
+   "o": [
+    "Bach",
+    "Vivaldi",
+    "Mozart",
+    "Händel"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha composto \"La Bohème\"?",
+   "o": [
+    "Verdi",
+    "Puccini",
+    "Rossini",
+    "Donizetti"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha composto \"Il barbiere di Siviglia\"?",
+   "o": [
+    "Rossini",
+    "Mozart",
+    "Bellini",
+    "Verdi"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Chi ha composto \"Il flauto magico\"?",
+   "o": [
+    "Haydn",
+    "Beethoven",
+    "Mozart",
+    "Schubert"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quante sinfonie ha composto Beethoven?",
+   "o": [
+    "5",
+    "7",
+    "9",
+    "12"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quale compositore divenne sordo ma continuò a comporre?",
+   "o": [
+    "Mozart",
+    "Beethoven",
+    "Chopin",
+    "Brahms"
+   ],
+   "a": 1
+  },
+  {
+   "q": "In quale città si trova il Teatro alla Scala?",
+   "o": [
+    "Roma",
+    "Napoli",
+    "Milano",
+    "Venezia"
+   ],
+   "a": 2
+  },
+  {
+   "q": "In quale città si svolge il Festival della canzone italiana?",
+   "o": [
+    "Sanremo",
+    "Venezia",
+    "Napoli",
+    "Milano"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Quante corde ha una chitarra classica?",
+   "o": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "a": 2
+  },
+  {
+   "q": "In quale città si svolge la Mostra internazionale del cinema più antica del mondo?",
+   "o": [
+    "Cannes",
+    "Berlino",
+    "Venezia",
+    "Roma"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quale regista italiano ha diretto \"La dolce vita\"?",
+   "o": [
+    "Rossellini",
+    "Fellini",
+    "Visconti",
+    "De Sica"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale regista ha diretto \"Ladri di biciclette\"?",
+   "o": [
+    "Vittorio De Sica",
+    "Federico Fellini",
+    "Pier Paolo Pasolini",
+    "Sergio Leone"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Quale regista italiano è famoso per gli \"spaghetti western\"?",
+   "o": [
+    "Sergio Leone",
+    "Dario Argento",
+    "Mario Monicelli",
+    "Ettore Scola"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Quale film italiano di Roberto Benigni ha vinto l'Oscar nel 1999?",
+   "o": [
+    "Il mostro",
+    "La vita è bella",
+    "Johnny Stecchino",
+    "Pinocchio"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha composto la musica di \"C'era una volta il West\"?",
+   "o": [
+    "Nino Rota",
+    "Ennio Morricone",
+    "Riz Ortolani",
+    "Piero Piccioni"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale strumento suonava principalmente Niccolò Paganini?",
+   "o": [
+    "Pianoforte",
+    "Violino",
+    "Chitarra",
+    "Violoncello"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Ogni quanti anni si gioca il Mondiale di calcio maschile?",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quanti giocatori ha in campo una squadra di calcio?",
+   "o": [
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quanti giocatori ha in campo una squadra di pallavolo?",
+   "o": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quanti giocatori ha in campo una squadra di basket?",
+   "o": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quanti punti vale un canestro da oltre l'arco nel basket?",
+   "o": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quanto è lunga una maratona?",
+   "o": [
+    "40 km",
+    "42,195 km",
+    "45 km",
+    "38,5 km"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Di che colore è la maglia del leader del Giro d'Italia?",
+   "o": [
+    "Gialla",
+    "Verde",
+    "Rosa",
+    "Bianca"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Di che colore è la maglia del leader del Tour de France?",
+   "o": [
+    "Gialla",
+    "Rosa",
+    "Rossa",
+    "Verde"
+   ],
+   "a": 0
+  },
+  {
+   "q": "In quale sport si usa il termine \"ace\"?",
+   "o": [
+    "Calcio",
+    "Tennis",
+    "Golf",
+    "Rugby"
+   ],
+   "a": 1
+  },
+  {
+   "q": "In quale città si sono svolte le Olimpiadi estive del 1960?",
+   "o": [
+    "Roma",
+    "Tokyo",
+    "Città del Messico",
+    "Monaco"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Quanti anelli ci sono nel simbolo olimpico?",
+   "o": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale paese ha vinto più Mondiali di calcio maschili?",
+   "o": [
+    "Germania",
+    "Italia",
+    "Brasile",
+    "Argentina"
+   ],
+   "a": 2
+  },
+  {
+   "q": "In quale sport si effettua una \"meta\"?",
+   "o": [
+    "Rugby",
+    "Pallanuoto",
+    "Hockey",
+    "Baseball"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Quanti set servono per vincere una partita maschile in un torneo del Grande Slam?",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Su quale circuito si corre il Gran Premio d'Italia di Formula 1?",
+   "o": [
+    "Mugello",
+    "Imola",
+    "Monza",
+    "Misano"
+   ],
+   "a": 2
+  },
+  {
+   "q": "In quale sport è famoso il \"Sei Nazioni\"?",
+   "o": [
+    "Calcio",
+    "Rugby",
+    "Pallavolo",
+    "Ciclismo"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quante buche ha un percorso di golf regolamentare?",
+   "o": [
+    "9",
+    "12",
+    "18",
+    "21"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quanto dura un tempo di una partita di calcio?",
+   "o": [
+    "40 minuti",
+    "45 minuti",
+    "50 minuti",
+    "30 minuti"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Da quale regione viene il pesto alla genovese?",
+   "o": [
+    "Piemonte",
+    "Liguria",
+    "Toscana",
+    "Lombardia"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale formaggio si usa nella vera carbonara?",
+   "o": [
+    "Parmigiano",
+    "Pecorino romano",
+    "Grana",
+    "Provolone"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale ingrediente NON c'è nella carbonara tradizionale?",
+   "o": [
+    "Guanciale",
+    "Uova",
+    "Panna",
+    "Pecorino"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Da quale città viene il risotto allo zafferano tradizionale?",
+   "o": [
+    "Torino",
+    "Milano",
+    "Bologna",
+    "Verona"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Da quale città viene la mortadella più famosa?",
+   "o": [
+    "Parma",
+    "Modena",
+    "Bologna",
+    "Reggio Emilia"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quale dolce siciliano è fatto con ricotta e cialda fritta?",
+   "o": [
+    "Cassata",
+    "Cannolo",
+    "Sfogliatella",
+    "Babà"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è l'ingrediente principale del guacamole?",
+   "o": [
+    "Pomodoro",
+    "Avocado",
+    "Peperone",
+    "Mais"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Da quale paese viene il sushi?",
+   "o": [
+    "Cina",
+    "Corea",
+    "Giappone",
+    "Thailandia"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Da quale paese viene la paella?",
+   "o": [
+    "Portogallo",
+    "Messico",
+    "Spagna",
+    "Italia"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è l'ingrediente base dell'hummus?",
+   "o": [
+    "Lenticchie",
+    "Ceci",
+    "Fave",
+    "Fagioli"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Il Parmigiano Reggiano si produce con latte di…",
+   "o": [
+    "Pecora",
+    "Capra",
+    "Mucca",
+    "Bufala"
+   ],
+   "a": 2
+  },
+  {
+   "q": "La mozzarella di bufala campana si produce con latte di…",
+   "o": [
+    "Mucca",
+    "Bufala",
+    "Capra",
+    "Pecora"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale vino si produce nella zona del Chianti?",
+   "o": [
+    "Vino rosso",
+    "Vino bianco",
+    "Spumante",
+    "Passito"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Quale spezia dà il colore giallo al risotto alla milanese?",
+   "o": [
+    "Curcuma",
+    "Zafferano",
+    "Paprika",
+    "Curry"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Da quale città viene la pizza Margherita?",
+   "o": [
+    "Roma",
+    "Napoli",
+    "Palermo",
+    "Bari"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Il tiramisù tradizionale contiene…",
+   "o": [
+    "Ricotta",
+    "Mascarpone",
+    "Panna",
+    "Yogurt"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quante lettere ha l'alfabeto italiano tradizionale?",
+   "o": [
+    "21",
+    "24",
+    "26",
+    "22"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Qual è il plurale di \"uovo\"?",
+   "o": [
+    "Uovi",
+    "Uova",
+    "Uove",
+    "Uovo"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Come si chiama una parola che si legge uguale al contrario, come \"anna\"?",
+   "o": [
+    "Anagramma",
+    "Palindromo",
+    "Acronimo",
+    "Ossimoro"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quanti giorni ha un anno bisestile?",
+   "o": [
+    "364",
+    "365",
+    "366",
+    "367"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quanti minuti ci sono in un giorno?",
+   "o": [
+    "1.440",
+    "1.240",
+    "2.400",
+    "1.000"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Come si scrive 50 in numeri romani?",
+   "o": [
+    "V",
+    "L",
+    "C",
+    "D"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Come si scrive 1000 in numeri romani?",
+   "o": [
+    "C",
+    "D",
+    "M",
+    "X"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è il numero primo più piccolo?",
+   "o": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quanti lati ha un ottagono?",
+   "o": [
+    "6",
+    "7",
+    "8",
+    "10"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quanto fa la radice quadrata di 144?",
+   "o": [
+    "11",
+    "12",
+    "13",
+    "14"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è il santo patrono di Milano?",
+   "o": [
+    "San Gennaro",
+    "Sant'Ambrogio",
+    "San Marco",
+    "San Petronio"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è il santo patrono di Napoli?",
+   "o": [
+    "San Gennaro",
+    "San Nicola",
+    "San Francesco",
+    "Sant'Antonio"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Qual è il santo patrono di Venezia?",
+   "o": [
+    "San Giorgio",
+    "San Marco",
+    "San Zeno",
+    "San Rocco"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Di quale colore si veste tradizionalmente il Papa?",
+   "o": [
+    "Rosso",
+    "Bianco",
+    "Viola",
+    "Nero"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quanti sono i segni dello zodiaco?",
+   "o": [
+    "10",
+    "12",
+    "13",
+    "9"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è la moneta del Giappone?",
+   "o": [
+    "Yuan",
+    "Won",
+    "Yen",
+    "Rupia"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Qual è la moneta del Regno Unito?",
+   "o": [
+    "Euro",
+    "Sterlina",
+    "Franco",
+    "Corona"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Qual è la moneta della Svizzera?",
+   "o": [
+    "Euro",
+    "Franco svizzero",
+    "Corona",
+    "Marco"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi è il re degli dei nella mitologia greca?",
+   "o": [
+    "Ade",
+    "Poseidone",
+    "Zeus",
+    "Apollo"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Chi è il dio del mare nella mitologia romana?",
+   "o": [
+    "Marte",
+    "Nettuno",
+    "Mercurio",
+    "Vulcano"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi è la dea della saggezza nella mitologia greca?",
+   "o": [
+    "Afrodite",
+    "Era",
+    "Atena",
+    "Artemide"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quale eroe greco era vulnerabile solo al tallone?",
+   "o": [
+    "Ulisse",
+    "Achille",
+    "Ettore",
+    "Ercole"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi aprì il vaso che liberò i mali nel mondo?",
+   "o": [
+    "Elena",
+    "Pandora",
+    "Medusa",
+    "Arianna"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi uccise il Minotauro?",
+   "o": [
+    "Perseo",
+    "Teseo",
+    "Giasone",
+    "Ercole"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale creatura mitologica aveva serpenti al posto dei capelli?",
+   "o": [
+    "Sfinge",
+    "Medusa",
+    "Arpia",
+    "Chimera"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi è il dio del tuono nella mitologia norrena?",
+   "o": [
+    "Odino",
+    "Loki",
+    "Thor",
+    "Freyr"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quanti erano gli apostoli di Gesù?",
+   "o": [
+    "10",
+    "12",
+    "7",
+    "14"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Come si chiamano i fondatori di Roma secondo la leggenda?",
+   "o": [
+    "Castore e Polluce",
+    "Romolo e Remo",
+    "Enea e Ascanio",
+    "Numa e Tullo"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi rubò il fuoco agli dei per darlo agli uomini?",
+   "o": [
+    "Prometeo",
+    "Icaro",
+    "Dedalo",
+    "Atlante"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Quale cavallo di legno permise ai greci di entrare in una città?",
+   "o": [
+    "Cavallo di Troia",
+    "Pegaso",
+    "Bucefalo",
+    "Cavallo di Sparta"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Cosa significa la sigla \"www\"?",
+   "o": [
+    "World Wide Web",
+    "Wide World Web",
+    "Web World Wide",
+    "World Web Wire"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Chi ha fondato Microsoft insieme a Paul Allen?",
+   "o": [
+    "Steve Jobs",
+    "Bill Gates",
+    "Larry Page",
+    "Mark Zuckerberg"
+   ],
+   "a": 1
+  },
+  {
+   "q": "In che decennio è stato inventato il World Wide Web?",
+   "o": [
+    "Anni '70",
+    "Anni '80",
+    "Anni '90",
+    "Anni 2000"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Quanti bit ci sono in un byte?",
+   "o": [
+    "4",
+    "8",
+    "16",
+    "10"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Chi ha inventato il telefono, secondo la versione più diffusa?",
+   "o": [
+    "Edison",
+    "Bell",
+    "Meucci",
+    "Tesla"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Quale inventore italiano rivendicò l'invenzione del telefono prima di Bell?",
+   "o": [
+    "Antonio Meucci",
+    "Guglielmo Marconi",
+    "Alessandro Volta",
+    "Galileo Ferraris"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Chi ha inventato la lampadina a incandescenza commercializzata con successo?",
+   "o": [
+    "Thomas Edison",
+    "Nikola Tesla",
+    "Michael Faraday",
+    "James Watt"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Quale azienda produce l'iPhone?",
+   "o": [
+    "Samsung",
+    "Apple",
+    "Google",
+    "Nokia"
+   ],
+   "a": 1
+  }
+ ],
+ "truefalse": [
+  {
+   "s": "La Grande Muraglia cinese si vede a occhio nudo dalla Luna.",
+   "v": false,
+   "n": "È lunghissima ma stretta: dalla Luna non si vede."
+  },
+  {
+   "s": "Gli struzzi nascondono la testa sotto la sabbia quando hanno paura.",
+   "v": false,
+   "n": "È un mito: semmai si abbassano a terra."
+  },
+  {
+   "s": "Il miele, se conservato bene, può durare migliaia di anni.",
+   "v": true,
+   "n": "Ne è stato trovato di commestibile nelle tombe egizie."
+  },
+  {
+   "s": "L'Australia è più larga della Luna.",
+   "v": true,
+   "n": "Circa 4.000 km contro i 3.474 del diametro lunare."
+  },
+  {
+   "s": "Venere è il pianeta più caldo del sistema solare.",
+   "v": true,
+   "n": "L'effetto serra la rende più calda di Mercurio."
+  },
+  {
+   "s": "I pinguini vivono anche al Polo Nord.",
+   "v": false,
+   "n": "Vivono solo nell'emisfero australe."
+  },
+  {
+   "s": "Napoleone era molto più basso della media del suo tempo.",
+   "v": false,
+   "n": "Era nella media: il mito nasce da un errore di unità di misura."
+  },
+  {
+   "s": "Il pomodoro, per la botanica, è un frutto.",
+   "v": true,
+   "n": "Si sviluppa dal fiore e contiene i semi."
+  },
+  {
+   "s": "Il suono viaggia più veloce nell'acqua che nell'aria.",
+   "v": true,
+   "n": "Circa quattro volte più veloce."
+  },
+  {
+   "s": "Un fulmine non colpisce mai due volte lo stesso punto.",
+   "v": false,
+   "n": "Anzi: l'Empire State Building viene colpito decine di volte l'anno."
+  },
+  {
+   "s": "Il polpo ha tre cuori.",
+   "v": true,
+   "n": "Due pompano il sangue alle branchie, uno al resto del corpo."
+  },
+  {
+   "s": "Il Sahara è il deserto più grande del mondo.",
+   "v": false,
+   "n": "Il più grande è l'Antartide: anche i deserti freddi contano."
+  },
+  {
+   "s": "La Svizzera ha quattro lingue nazionali.",
+   "v": true,
+   "n": "Tedesco, francese, italiano e romancio."
+  },
+  {
+   "s": "Roma è più a nord di New York.",
+   "v": true,
+   "n": "Roma è a circa 41,9° N, New York a 40,7° N."
+  },
+  {
+   "s": "La pizza Margherita deve il nome a una regina.",
+   "v": true,
+   "n": "Alla regina Margherita di Savoia, nel 1889 secondo la tradizione."
+  },
+  {
+   "s": "I pesci rossi hanno una memoria di tre secondi.",
+   "v": false,
+   "n": "Ricordano cose anche per mesi."
+  },
+  {
+   "s": "In montagna l'acqua bolle a una temperatura più bassa.",
+   "v": true,
+   "n": "Con meno pressione bolle prima dei 100 °C."
+  },
+  {
+   "s": "Marte ha due lune.",
+   "v": true,
+   "n": "Si chiamano Phobos e Deimos."
+  },
+  {
+   "s": "Il diamante è fatto di carbonio.",
+   "v": true,
+   "n": "Come la grafite delle matite, ma con una struttura diversa."
+  },
+  {
+   "s": "La Torre di Pisa pende verso nord.",
+   "v": false,
+   "n": "Pende verso sud."
+  },
+  {
+   "s": "La giraffa ha lo stesso numero di vertebre del collo di un essere umano.",
+   "v": true,
+   "n": "Sette: sono solo molto più lunghe."
+  },
+  {
+   "s": "Il Brasile confina con il Cile.",
+   "v": false,
+   "n": "Il Brasile confina con quasi tutti i paesi sudamericani, ma non con Cile ed Ecuador."
+  },
+  {
+   "s": "Il cuore umano batte circa centomila volte al giorno.",
+   "v": true,
+   "n": "Più o meno 70 battiti al minuto per 24 ore."
+  },
+  {
+   "s": "I pipistrelli sono ciechi.",
+   "v": false,
+   "n": "Vedono, e molti usano anche l'ecolocalizzazione."
+  },
+  {
+   "s": "La lingua più parlata al mondo come lingua madre è l'inglese.",
+   "v": false,
+   "n": "È il cinese mandarino."
+  },
+  {
+   "s": "Il Monte Everest si trova al confine tra Nepal e Cina.",
+   "v": true,
+   "n": "Sul confine tra Nepal e Tibet."
+  },
+  {
+   "s": "Le formiche non dormono mai.",
+   "v": false,
+   "n": "Fanno molti micro-sonni durante la giornata."
+  },
+  {
+   "s": "Il Mar Morto è così salato che ci si galleggia senza sforzo.",
+   "v": true,
+   "n": "La sua salinità è circa dieci volte quella degli oceani."
+  },
+  {
+   "s": "Il Canada ha più laghi di tutti gli altri paesi del mondo messi insieme.",
+   "v": true,
+   "n": "Ospita più della metà dei laghi del pianeta."
+  },
+  {
+   "s": "Il vetro è un liquido che scorre lentamente.",
+   "v": false,
+   "n": "È un solido amorfo: le vetrate antiche erano solo fatte in modo irregolare."
+  },
+  {
+   "s": "Usiamo solo il 10% del nostro cervello.",
+   "v": false,
+   "n": "È un mito: con le immagini cerebrali si vede che usiamo tutto il cervello."
+  },
+  {
+   "s": "Il sangue nelle vene è blu.",
+   "v": false,
+   "n": "È sempre rosso: più scuro quando è povero di ossigeno."
+  },
+  {
+   "s": "Le bucce di banana fanno davvero scivolare.",
+   "v": true,
+   "n": "Uno studio giapponese ha misurato un attrito bassissimo, e ha vinto un Ig Nobel."
+  },
+  {
+   "s": "I tori si arrabbiano vedendo il colore rosso.",
+   "v": false,
+   "n": "I tori non distinguono bene il rosso: reagiscono al movimento della muleta."
+  },
+  {
+   "s": "Una moneta lanciata da un grattacielo può uccidere un passante.",
+   "v": false,
+   "n": "Per l'attrito dell'aria non raggiunge una velocità letale."
+  },
+  {
+   "s": "Lo zucchero rende i bambini iperattivi.",
+   "v": false,
+   "n": "Gli studi non hanno trovato nessun legame diretto."
+  },
+  {
+   "s": "I camaleonti cambiano colore soprattutto per mimetizzarsi.",
+   "v": false,
+   "n": "Lo fanno soprattutto per regolare la temperatura e comunicare."
+  },
+  {
+   "s": "Il sangue umano contiene ferro.",
+   "v": true,
+   "n": "Si trova nell'emoglobina dei globuli rossi."
+  },
+  {
+   "s": "Le unghie e i capelli continuano a crescere dopo la morte.",
+   "v": false,
+   "n": "È la pelle che si ritira, dando questa impressione."
+  },
+  {
+   "s": "Gli elefanti hanno paura dei topi.",
+   "v": false,
+   "n": "Non c'è nessuna prova seria: è un mito da cartone animato."
+  },
+  {
+   "s": "Le zanzare sono gli animali che uccidono più esseri umani.",
+   "v": true,
+   "n": "Trasmettono malattie come la malaria."
+  },
+  {
+   "s": "Raderti i peli li fa ricrescere più spessi.",
+   "v": false,
+   "n": "Il pelo tagliato ha la punta smussata e sembra più spesso, ma non lo è."
+  },
+  {
+   "s": "I gatti atterrano quasi sempre in piedi.",
+   "v": true,
+   "n": "Hanno un riflesso di raddrizzamento molto rapido."
+  },
+  {
+   "s": "Mangiare carote migliora la vista al buio.",
+   "v": false,
+   "n": "Il mito nasce dalla propaganda britannica nella Seconda guerra mondiale."
+  },
+  {
+   "s": "Lo struzzo depone le uova più grandi tra gli uccelli viventi.",
+   "v": true,
+   "n": "Possono pesare più di un chilo e mezzo."
+  },
+  {
+   "s": "Il cervello sente dolore quando viene toccato.",
+   "v": false,
+   "n": "Il tessuto cerebrale non ha recettori del dolore."
+  },
+  {
+   "s": "Il fulmine è più caldo della superficie del Sole.",
+   "v": true,
+   "n": "Può raggiungere circa 30.000 °C, cinque volte la superficie solare."
+  },
+  {
+   "s": "Le impronte digitali dei gemelli identici sono uguali.",
+   "v": false,
+   "n": "Anche i gemelli identici hanno impronte diverse."
+  },
+  {
+   "s": "Gli esseri umani hanno cinque sensi e basta.",
+   "v": false,
+   "n": "Ne abbiamo di più: equilibrio, temperatura, posizione del corpo…"
+  },
+  {
+   "s": "Svegliare un sonnambulo è pericoloso per la sua vita.",
+   "v": false,
+   "n": "Può essere confuso, ma non corre pericoli."
+  },
+  {
+   "s": "La Russia ha più fusi orari della Cina.",
+   "v": true,
+   "n": "La Russia ne ha 11, la Cina ne usa uno solo."
+  },
+  {
+   "s": "L'Africa è attraversata sia dall'equatore sia da entrambi i tropici.",
+   "v": true,
+   "n": "È l'unico continente attraversato da tutte e tre le linee."
+  },
+  {
+   "s": "Il Monte Everest è la montagna più alta misurata dalla base alla cima.",
+   "v": false,
+   "n": "Il Mauna Kea, alle Hawaii, è più alto se si parte dal fondo dell'oceano."
+  },
+  {
+   "s": "La Città del Vaticano è più piccola del Principato di Monaco.",
+   "v": true,
+   "n": "Circa 0,44 km² contro circa 2 km²."
+  },
+  {
+   "s": "Il Lago Maggiore è diviso tra Italia e Svizzera.",
+   "v": true,
+   "n": "La parte nord è nel Canton Ticino."
+  },
+  {
+   "s": "Il Po sfocia nel Mar Tirreno.",
+   "v": false,
+   "n": "Sfocia nell'Adriatico, con un grande delta."
+  },
+  {
+   "s": "San Marino è uno stato indipendente.",
+   "v": true,
+   "n": "È una delle repubbliche più antiche del mondo."
+  },
+  {
+   "s": "L'Australia è sia un paese sia un continente.",
+   "v": true,
+   "n": "È l'unico caso al mondo."
+  },
+  {
+   "s": "Il Brasile è il paese più grande del Sud America.",
+   "v": true,
+   "n": "Occupa quasi metà del continente."
+  },
+  {
+   "s": "Istanbul è la capitale della Turchia.",
+   "v": false,
+   "n": "La capitale è Ankara."
+  },
+  {
+   "s": "Sydney è la capitale dell'Australia.",
+   "v": false,
+   "n": "La capitale è Canberra."
+  },
+  {
+   "s": "Il Canada confina solo con un paese.",
+   "v": true,
+   "n": "Confina solo con gli Stati Uniti."
+  },
+  {
+   "s": "Il Nilo scorre da sud verso nord.",
+   "v": true,
+   "n": "Nasce nell'Africa centrale e sfocia nel Mediterraneo."
+  },
+  {
+   "s": "L'Islanda fa parte dell'Unione Europea.",
+   "v": false,
+   "n": "Fa parte dello Spazio economico europeo, ma non dell'UE."
+  },
+  {
+   "s": "La Svizzera fa parte dell'Unione Europea.",
+   "v": false,
+   "n": "È nello spazio Schengen ma non nell'UE."
+  },
+  {
+   "s": "Il Mar Caspio è considerato il lago più grande del mondo.",
+   "v": true,
+   "n": "È un bacino chiuso di acqua salmastra."
+  },
+  {
+   "s": "In Italia ci sono più di 100 province e città metropolitane.",
+   "v": true,
+   "n": "Sono poco più di cento in tutto."
+  },
+  {
+   "s": "La Sardegna è più grande della Sicilia.",
+   "v": false,
+   "n": "La Sicilia è l'isola più grande del Mediterraneo."
+  },
+  {
+   "s": "L'Etna è il vulcano attivo più alto d'Europa.",
+   "v": true,
+   "n": "Supera i 3.300 metri."
+  },
+  {
+   "s": "Il Giappone è formato da migliaia di isole.",
+   "v": true,
+   "n": "Sono più di 14.000."
+  },
+  {
+   "s": "La Groenlandia è più grande dell'Australia.",
+   "v": false,
+   "n": "Sulle mappe sembra enorme, ma l'Australia è più di tre volte più grande."
+  },
+  {
+   "s": "Il Lago Titicaca si trova tra Perù e Bolivia.",
+   "v": true,
+   "n": "È uno dei laghi navigabili più alti del mondo."
+  },
+  {
+   "s": "Il fiume Amazzonia porta in mare più acqua di qualsiasi altro fiume.",
+   "v": true,
+   "n": "Più dei sei fiumi successivi messi insieme."
+  },
+  {
+   "s": "Le isole Canarie appartengono al Portogallo.",
+   "v": false,
+   "n": "Appartengono alla Spagna."
+  },
+  {
+   "s": "Il Monte Bianco si trova al confine tra Italia e Francia.",
+   "v": true,
+   "n": "La cima esatta è contesa tra i due paesi."
+  },
+  {
+   "s": "La luce del Sole impiega circa 8 minuti per arrivare sulla Terra.",
+   "v": true,
+   "n": "Circa 8 minuti e 20 secondi."
+  },
+  {
+   "s": "Nello spazio si può sentire il rumore di un'esplosione.",
+   "v": false,
+   "n": "Nel vuoto il suono non si propaga."
+  },
+  {
+   "s": "L'acqua conduce bene l'elettricità anche se purissima.",
+   "v": false,
+   "n": "L'acqua pura conduce pochissimo: sono i sali disciolti a farla condurre."
+  },
+  {
+   "s": "Un giorno su Venere dura più di un anno su Venere.",
+   "v": true,
+   "n": "Ruota su sé stessa più lentamente di quanto giri intorno al Sole."
+  },
+  {
+   "s": "Il diamante è il materiale naturale più duro.",
+   "v": true,
+   "n": "È al primo posto nella scala di Mohs."
+  },
+  {
+   "s": "Gli esseri umani condividono gran parte del DNA con gli scimpanzé.",
+   "v": true,
+   "n": "Circa il 98-99%."
+  },
+  {
+   "s": "La Terra è più vicina al Sole in estate (per il nostro emisfero).",
+   "v": false,
+   "n": "È più vicina a gennaio: le stagioni dipendono dall'inclinazione dell'asse."
+  },
+  {
+   "s": "Il vetro è fatto principalmente di sabbia.",
+   "v": true,
+   "n": "Soprattutto di silice, presente nella sabbia."
+  },
+  {
+   "s": "Il suono viaggia più veloce della luce.",
+   "v": false,
+   "n": "La luce è quasi un milione di volte più veloce."
+  },
+  {
+   "s": "Un anno luce è un'unità di tempo.",
+   "v": false,
+   "n": "È una distanza: quella che la luce percorre in un anno."
+  },
+  {
+   "s": "Giove è più grande di tutti gli altri pianeti messi insieme.",
+   "v": true,
+   "n": "Ha più del doppio della massa degli altri pianeti insieme."
+  },
+  {
+   "s": "La Luna ha un lato che non vediamo mai dalla Terra.",
+   "v": true,
+   "n": "Ci mostra sempre la stessa faccia."
+  },
+  {
+   "s": "Il cuore di una persona adulta pesa circa due chili.",
+   "v": false,
+   "n": "Pesa circa 300 grammi."
+  },
+  {
+   "s": "Le piante producono ossigeno solo di giorno.",
+   "v": true,
+   "n": "La fotosintesi avviene con la luce; di notte respirano e basta."
+  },
+  {
+   "s": "Il corpo umano è composto per più della metà da acqua.",
+   "v": true,
+   "n": "Circa il 60% in un adulto."
+  },
+  {
+   "s": "L'oro è attratto dalle calamite.",
+   "v": false,
+   "n": "L'oro non è magnetico."
+  },
+  {
+   "s": "Plutone è ancora classificato come pianeta.",
+   "v": false,
+   "n": "Dal 2006 è un pianeta nano."
+  },
+  {
+   "s": "Il colore del cielo è blu perché riflette il mare.",
+   "v": false,
+   "n": "È per la diffusione della luce nell'atmosfera."
+  },
+  {
+   "s": "I pomodori e le patate sono parenti stretti.",
+   "v": true,
+   "n": "Appartengono entrambi alla famiglia delle Solanacee."
+  },
+  {
+   "s": "Le arachidi sono legumi.",
+   "v": true,
+   "n": "Sono parenti di fagioli e piselli, non delle noci."
+  },
+  {
+   "s": "Le fragole hanno i semi all'esterno.",
+   "v": true,
+   "n": "Quei puntini sono i veri frutti, gli acheni."
+  },
+  {
+   "s": "Il bambù è un tipo di albero.",
+   "v": false,
+   "n": "È un'erba gigante, della famiglia delle graminacee."
+  },
+  {
+   "s": "Alcune tartarughe possono respirare attraverso la parte posteriore.",
+   "v": true,
+   "n": "Alcune specie assorbono ossigeno dalla cloaca in acqua."
+  },
+  {
+   "s": "I delfini dormono con metà cervello alla volta.",
+   "v": true,
+   "n": "Così possono continuare a respirare e stare all'erta."
+  },
+  {
+   "s": "Le api comunicano tra loro danzando.",
+   "v": true,
+   "n": "Con la \"danza dell'addome\" indicano dove sono i fiori."
+  },
+  {
+   "s": "Lo squalo è un mammifero.",
+   "v": false,
+   "n": "È un pesce cartilagineo."
+  },
+  {
+   "s": "Il pipistrello è l'unico mammifero capace di volare davvero.",
+   "v": true,
+   "n": "Altri, come gli scoiattoli volanti, planano soltanto."
+  },
+  {
+   "s": "L'ornitorinco depone le uova.",
+   "v": true,
+   "n": "È uno dei pochi mammiferi ovipari."
+  },
+  {
+   "s": "I gufi possono ruotare la testa di 360 gradi.",
+   "v": false,
+   "n": "Arrivano a circa 270 gradi."
+  },
+  {
+   "s": "Le giraffe non hanno corde vocali.",
+   "v": false,
+   "n": "Le hanno, ma emettono suoni molto bassi, spesso di notte."
+  },
+  {
+   "s": "Un'ape muore dopo aver punto un essere umano.",
+   "v": true,
+   "n": "Il pungiglione resta nella pelle e l'ape si lacera."
+  },
+  {
+   "s": "Il koala si nutre quasi solo di foglie di eucalipto.",
+   "v": true,
+   "n": "Sono povere di nutrienti, per questo dorme moltissimo."
+  },
+  {
+   "s": "Gli antichi vichinghi indossavano elmi con le corna.",
+   "v": false,
+   "n": "È un'invenzione dei costumi teatrali dell'Ottocento."
+  },
+  {
+   "s": "Cristoforo Colombo era convinto di essere arrivato in Asia.",
+   "v": true,
+   "n": "Lo credette fino alla morte."
+  },
+  {
+   "s": "I gladiatori combattevano sempre fino alla morte.",
+   "v": false,
+   "n": "Erano costosi da addestrare: spesso il perdente veniva risparmiato."
+  },
+  {
+   "s": "Le piramidi di Giza furono costruite da schiavi.",
+   "v": false,
+   "n": "Gli studi indicano lavoratori pagati e organizzati."
+  },
+  {
+   "s": "Cleopatra visse più vicina nel tempo allo sbarco sulla Luna che alla costruzione della Grande Piramide.",
+   "v": true,
+   "n": "La piramide è di circa 2560 a.C., Cleopatra morì nel 30 a.C."
+  },
+  {
+   "s": "Giulio Cesare fu il primo imperatore di Roma.",
+   "v": false,
+   "n": "Il primo imperatore fu Augusto."
+  },
+  {
+   "s": "L'Italia è stata una monarchia fino al 1946.",
+   "v": true,
+   "n": "Con il referendum del 2 giugno 1946 divenne una repubblica."
+  },
+  {
+   "s": "La Torre di Pisa ha cominciato a pendere già durante la costruzione.",
+   "v": true,
+   "n": "Il terreno cedette dopo i primi piani."
+  },
+  {
+   "s": "Il Colosseo poteva essere allagato per le battaglie navali.",
+   "v": true,
+   "n": "Secondo le fonti antiche, nei primi anni."
+  },
+  {
+   "s": "Napoleone era corso.",
+   "v": true,
+   "n": "Nacque ad Ajaccio nel 1769, poco dopo il passaggio della Corsica alla Francia."
+  },
+  {
+   "s": "La Prima guerra mondiale è durata più della Seconda.",
+   "v": false,
+   "n": "La prima durò circa 4 anni, la seconda circa 6."
+  },
+  {
+   "s": "Il Muro di Berlino è caduto nel 1991.",
+   "v": false,
+   "n": "Cadde il 9 novembre 1989."
+  },
+  {
+   "s": "Leonardo da Vinci era mancino.",
+   "v": true,
+   "n": "Scriveva anche da destra a sinistra."
+  },
+  {
+   "s": "Marco Polo raccontò i suoi viaggi mentre era in prigione.",
+   "v": true,
+   "n": "Li dettò a Rustichello da Pisa in un carcere genovese."
+  },
+  {
+   "s": "Il primo uomo a camminare sulla Luna fu Buzz Aldrin.",
+   "v": false,
+   "n": "Fu Neil Armstrong; Aldrin scese poco dopo."
+  },
+  {
+   "s": "Le Olimpiadi antiche si svolgevano a Olimpia, in Grecia.",
+   "v": true,
+   "n": "Da qui il nome dei giochi."
+  },
+  {
+   "s": "Gli antichi romani usavano l'urina per lavare i panni.",
+   "v": true,
+   "n": "L'ammoniaca aiutava a sbiancare i tessuti."
+  },
+  {
+   "s": "Abraham Lincoln è stato il primo presidente degli Stati Uniti.",
+   "v": false,
+   "n": "Fu George Washington."
+  },
+  {
+   "s": "La Gioconda si trova a Firenze.",
+   "v": false,
+   "n": "È al Louvre, a Parigi."
+  },
+  {
+   "s": "Dante Alighieri era fiorentino.",
+   "v": true,
+   "n": "Nacque a Firenze nel 1265 e morì in esilio a Ravenna."
+  },
+  {
+   "s": "La bandiera italiana ha i colori verde, bianco e rosso in strisce orizzontali.",
+   "v": false,
+   "n": "Le strisce sono verticali."
+  },
+  {
+   "s": "L'inno italiano è stato scritto da Goffredo Mameli.",
+   "v": true,
+   "n": "Il testo è di Mameli, la musica di Michele Novaro."
+  },
+  {
+   "s": "Il David di Michelangelo è in bronzo.",
+   "v": false,
+   "n": "È in marmo."
+  },
+  {
+   "s": "La pizza con l'ananas è nata in Italia.",
+   "v": false,
+   "n": "La pizza \"hawaiana\" è stata inventata in Canada."
+  },
+  {
+   "s": "Il cappuccino prende il nome dai frati cappuccini.",
+   "v": true,
+   "n": "Per il colore simile al loro saio."
+  },
+  {
+   "s": "Il tiramisù è nato in Veneto, secondo la tradizione più diffusa.",
+   "v": true,
+   "n": "Treviso ne rivendica l'origine."
+  },
+  {
+   "s": "Le lasagne alla bolognese tradizionali si fanno con la sfoglia verde.",
+   "v": true,
+   "n": "La ricetta depositata prevede sfoglia agli spinaci."
+  },
+  {
+   "s": "Pinocchio è stato scritto da Gianni Rodari.",
+   "v": false,
+   "n": "È di Carlo Collodi."
+  },
+  {
+   "s": "L'italiano è lingua ufficiale anche in Svizzera.",
+   "v": true,
+   "n": "È una delle quattro lingue nazionali."
+  },
+  {
+   "s": "Verdi ha composto la Tosca.",
+   "v": false,
+   "n": "La Tosca è di Puccini."
+  },
+  {
+   "s": "Venezia è costruita su più di cento isole.",
+   "v": true,
+   "n": "Circa 118 isolette collegate da ponti."
+  },
+  {
+   "s": "Il Parmigiano Reggiano si può produrre in tutta Italia.",
+   "v": false,
+   "n": "È un prodotto DOP con una zona di produzione precisa."
+  },
+  {
+   "s": "Il Festival di Sanremo si tiene a Sanremo dal 1951.",
+   "v": true,
+   "n": "La prima edizione fu nel 1951."
+  },
+  {
+   "s": "La Ferrari ha sede a Maranello.",
+   "v": true,
+   "n": "In provincia di Modena."
+  },
+  {
+   "s": "Il Colosseo è stato costruito prima della nascita di Cristo.",
+   "v": false,
+   "n": "Fu inaugurato nell'80 d.C."
+  },
+  {
+   "s": "La moka è stata inventata in Italia.",
+   "v": true,
+   "n": "Da Alfonso Bialetti nel 1933."
+  },
+  {
+   "s": "Il calcio si gioca con 11 giocatori per squadra.",
+   "v": true,
+   "n": "Portiere compreso."
+  },
+  {
+   "s": "Una partita di rugby a 15 dura 90 minuti.",
+   "v": false,
+   "n": "Dura 80 minuti, in due tempi da 40."
+  },
+  {
+   "s": "Il golf è stato giocato sulla Luna.",
+   "v": true,
+   "n": "Alan Shepard colpì due palline durante l'Apollo 14."
+  },
+  {
+   "s": "Le Olimpiadi moderne sono iniziate nel 1896.",
+   "v": true,
+   "n": "Ad Atene."
+  },
+  {
+   "s": "Nel tennis, \"love\" significa zero punti.",
+   "v": true,
+   "n": "Si usa nel punteggio in inglese."
+  },
+  {
+   "s": "Una scacchiera ha 81 caselle.",
+   "v": false,
+   "n": "Ne ha 64."
+  },
+  {
+   "s": "Nel poker, la scala reale è la combinazione più alta.",
+   "v": true,
+   "n": "Asso, re, donna, fante e dieci dello stesso seme."
+  },
+  {
+   "s": "Il cubo di Rubik è stato inventato da un ungherese.",
+   "v": true,
+   "n": "Da Ernő Rubik nel 1974."
+  },
+  {
+   "s": "I dadi tradizionali hanno le facce opposte che sommano sempre 7.",
+   "v": true,
+   "n": "1 e 6, 2 e 5, 3 e 4."
+  },
+  {
+   "s": "Il Monopoli originale era ambientato a Londra.",
+   "v": false,
+   "n": "Era ambientato ad Atlantic City, negli Stati Uniti."
+  },
+  {
+   "s": "La Torre Eiffel diventa più alta d'estate.",
+   "v": true,
+   "n": "Il ferro si dilata con il caldo: può crescere di una quindicina di centimetri."
+  },
+  {
+   "s": "Il cioccolato è velenoso per i cani.",
+   "v": true,
+   "n": "Contiene teobromina, che i cani smaltiscono male."
+  },
+  {
+   "s": "Il punto più profondo degli oceani supera i 10.000 metri.",
+   "v": true,
+   "n": "La Fossa delle Marianne arriva a circa 11.000 metri."
+  },
+  {
+   "s": "Un polpo può cambiare colore pur essendo daltonico.",
+   "v": true,
+   "n": "Si pensa che percepisca la luce anche con la pelle."
+  },
+  {
+   "s": "La parola \"robot\" viene dal ceco.",
+   "v": true,
+   "n": "Da \"robota\", lavoro forzato, in un'opera di Karel Čapek."
+  },
+  {
+   "s": "Il Big Ben è il nome della torre dell'orologio di Londra.",
+   "v": false,
+   "n": "È il nome della campana; la torre si chiama Elizabeth Tower."
+  },
+  {
+   "s": "La Statua della Libertà è un regalo della Francia.",
+   "v": true,
+   "n": "Fu donata nel 1886."
+  },
+  {
+   "s": "Lo Sri Lanka si chiamava Ceylon.",
+   "v": true,
+   "n": "Cambiò nome nel 1972."
+  },
+  {
+   "s": "Il Myanmar si chiamava Birmania.",
+   "v": true,
+   "n": "Il nome ufficiale è cambiato nel 1989."
+  },
+  {
+   "s": "L'Everest prende il nome da un esploratore che lo scalò per primo.",
+   "v": false,
+   "n": "Prende il nome da George Everest, un geografo che non lo scalò mai."
+  }
+ ],
+ "estimate": [
+  {
+   "q": "In che anno l'uomo ha messo piede sulla Luna?",
+   "a": 1969,
+   "u": null
+  },
+  {
+   "q": "Quanti stati fanno parte dell'ONU?",
+   "a": 193,
+   "u": "stati"
+  },
+  {
+   "q": "Quanti tasti ha un pianoforte?",
+   "a": 88,
+   "u": "tasti"
+  },
+  {
+   "q": "Quante ossa ha un essere umano adulto?",
+   "a": 206,
+   "u": "ossa"
+  },
+  {
+   "q": "Quanti metri è alta la Torre Eiffel, antenne comprese?",
+   "a": 330,
+   "u": "m"
+  },
+  {
+   "q": "Quanti paesi fanno parte dell'Unione Europea?",
+   "a": 27,
+   "u": "paesi"
+  },
+  {
+   "q": "Quante tessere ha un domino classico?",
+   "a": 28,
+   "u": "tessere"
+  },
+  {
+   "q": "Quanti km è lungo il Po?",
+   "a": 652,
+   "u": "km"
+  },
+  {
+   "q": "Quanti milioni di abitanti ha l'Italia, più o meno?",
+   "a": 59,
+   "u": "milioni"
+  },
+  {
+   "q": "Quanti metri è alto il Monte Bianco?",
+   "a": 4806,
+   "u": "m"
+  },
+  {
+   "q": "In che anno Leonardo da Vinci è nato?",
+   "a": 1452,
+   "u": null
+  },
+  {
+   "q": "Quanti canti ha la Divina Commedia?",
+   "a": 100,
+   "u": "canti"
+  },
+  {
+   "q": "Quante migliaia di km separano la Terra dalla Luna, in media?",
+   "a": 384,
+   "u": "mila km"
+  },
+  {
+   "q": "Quante stelle ci sono sulla bandiera degli Stati Uniti?",
+   "a": 50,
+   "u": "stelle"
+  },
+  {
+   "q": "Quanti denti ha un adulto con la dentatura completa?",
+   "a": 32,
+   "u": "denti"
+  },
+  {
+   "q": "In che anno è stato lanciato il primo iPhone?",
+   "a": 2007,
+   "u": null
+  },
+  {
+   "q": "Quanti km/h può raggiungere un ghepardo, circa?",
+   "a": 110,
+   "u": "km/h"
+  },
+  {
+   "q": "Quanti gradi Fahrenheit corrispondono a 100 °C?",
+   "a": 212,
+   "u": "°F"
+  },
+  {
+   "q": "In che anno è affondato il Titanic?",
+   "a": 1912,
+   "u": null
+  },
+  {
+   "q": "Quanti metri è profonda la Fossa delle Marianne, circa?",
+   "a": 11000,
+   "u": "m"
+  },
+  {
+   "q": "Quanti abitanti ha la Città del Vaticano, circa?",
+   "a": 800,
+   "u": "abitanti"
+  },
+  {
+   "q": "Quanti minuti impiega la luce del Sole ad arrivare sulla Terra, circa?",
+   "a": 8,
+   "u": "minuti"
+  },
+  {
+   "q": "Quante isole compongono il Giappone, approssimativamente in migliaia?",
+   "a": 14,
+   "u": "mila isole"
+  },
+  {
+   "q": "Quanti km è lungo il confine terrestre dell'Italia, circa?",
+   "a": 1900,
+   "u": "km"
+  },
+  {
+   "q": "In che anno è stata fondata Roma, secondo la tradizione? (a.C.)",
+   "a": 753,
+   "u": "a.C."
+  },
+  {
+   "q": "Quanti metri è alto il Colosseo?",
+   "a": 48,
+   "u": "m"
+  },
+  {
+   "q": "Quanti metri è alta la Torre di Pisa, circa?",
+   "a": 56,
+   "u": "m"
+  },
+  {
+   "q": "Quanti metri è alto l'Everest?",
+   "a": 8849,
+   "u": "m"
+  },
+  {
+   "q": "Quanti metri è alto il Burj Khalifa di Dubai?",
+   "a": 828,
+   "u": "m"
+  },
+  {
+   "q": "Quanti metri è alta la Statua della Libertà, piedistallo compreso?",
+   "a": 93,
+   "u": "m"
+  },
+  {
+   "q": "Quanti metri è alto l'Etna, circa?",
+   "a": 3350,
+   "u": "m"
+  },
+  {
+   "q": "Quanti km è lungo il Nilo, circa?",
+   "a": 6650,
+   "u": "km"
+  },
+  {
+   "q": "Quanti km è lunga la Grande Muraglia cinese, contando tutti i tratti, circa?",
+   "a": 21000,
+   "u": "km"
+  },
+  {
+   "q": "Quanti km misura la circonferenza della Terra all'equatore, circa?",
+   "a": 40075,
+   "u": "km"
+  },
+  {
+   "q": "Quanti km è lungo il Tevere?",
+   "a": 405,
+   "u": "km"
+  },
+  {
+   "q": "Quanti km è lungo l'Arno?",
+   "a": 241,
+   "u": "km"
+  },
+  {
+   "q": "Quanti km quadrati è grande l'Italia, in migliaia?",
+   "a": 302,
+   "u": "mila km²"
+  },
+  {
+   "q": "Quanti abitanti ha Roma, in migliaia (comune)?",
+   "a": 2750,
+   "u": "mila"
+  },
+  {
+   "q": "Quanti abitanti ha Milano, in migliaia (comune)?",
+   "a": 1370,
+   "u": "mila"
+  },
+  {
+   "q": "Quanti comuni ci sono in Italia, circa?",
+   "a": 7900,
+   "u": "comuni"
+  },
+  {
+   "q": "Quanti abitanti ha San Marino, in migliaia?",
+   "a": 34,
+   "u": "mila"
+  },
+  {
+   "q": "Quanti abitanti ha la Terra, in miliardi, circa?",
+   "a": 8,
+   "u": "miliardi"
+  },
+  {
+   "q": "Quanti abitanti ha la Cina, in milioni?",
+   "a": 1410,
+   "u": "milioni"
+  },
+  {
+   "q": "Quanti paesi ci sono in Africa?",
+   "a": 54,
+   "u": "paesi"
+  },
+  {
+   "q": "Quante lingue si parlano nel mondo, circa?",
+   "a": 7000,
+   "u": "lingue"
+  },
+  {
+   "q": "In che anno è stata costruita la Torre Eiffel?",
+   "a": 1889,
+   "u": null
+  },
+  {
+   "q": "In che anno è iniziata la costruzione del Colosseo?",
+   "a": 72,
+   "u": "d.C."
+  },
+  {
+   "q": "In che anno Cristoforo Colombo arrivò in America?",
+   "a": 1492,
+   "u": null
+  },
+  {
+   "q": "In che anno Galileo Galilei è morto?",
+   "a": 1642,
+   "u": null
+  },
+  {
+   "q": "In che anno è nata la Repubblica italiana?",
+   "a": 1946,
+   "u": null
+  },
+  {
+   "q": "In che anno si sono svolte le Olimpiadi invernali di Torino?",
+   "a": 2006,
+   "u": null
+  },
+  {
+   "q": "In che anno è stato inventato il telefono di Bell (brevetto)?",
+   "a": 1876,
+   "u": null
+  },
+  {
+   "q": "In che anno è uscito il primo film sonoro, \"Il cantante di jazz\"?",
+   "a": 1927,
+   "u": null
+  },
+  {
+   "q": "In che anno è nato Dante Alighieri?",
+   "a": 1265,
+   "u": null
+  },
+  {
+   "q": "In che anno Gutenberg stampò la sua Bibbia, circa?",
+   "a": 1455,
+   "u": null
+  },
+  {
+   "q": "In che anno è stato fondato Google?",
+   "a": 1998,
+   "u": null
+  },
+  {
+   "q": "In che anno è stata scoperta la tomba di Tutankhamon?",
+   "a": 1922,
+   "u": null
+  },
+  {
+   "q": "In che anno è stato lanciato lo Sputnik, il primo satellite artificiale?",
+   "a": 1957,
+   "u": null
+  },
+  {
+   "q": "In che anno si è svolto il primo Festival di Sanremo?",
+   "a": 1951,
+   "u": null
+  },
+  {
+   "q": "In che anno è avvenuto il disastro di Černobyl'?",
+   "a": 1986,
+   "u": null
+  },
+  {
+   "q": "In che anno è nato Mozart?",
+   "a": 1756,
+   "u": null
+  },
+  {
+   "q": "In che anno Napoleone è stato incoronato imperatore?",
+   "a": 1804,
+   "u": null
+  },
+  {
+   "q": "Quante ossa ci sono in una mano umana?",
+   "a": 27,
+   "u": "ossa"
+  },
+  {
+   "q": "Quanti muscoli ha il corpo umano, circa?",
+   "a": 600,
+   "u": "muscoli"
+  },
+  {
+   "q": "Quanti litri di sangue ha un adulto, circa?",
+   "a": 5,
+   "u": "litri"
+  },
+  {
+   "q": "Quante volte batte il cuore in un minuto, a riposo, in media?",
+   "a": 70,
+   "u": "battiti"
+  },
+  {
+   "q": "A quanti gradi Celsius corrisponde la temperatura del corpo umano, in media?",
+   "a": 37,
+   "u": "°C"
+  },
+  {
+   "q": "Quante ore dorme un koala al giorno, circa?",
+   "a": 20,
+   "u": "ore"
+  },
+  {
+   "q": "Quanti anni può vivere una tartaruga gigante delle Galápagos, circa?",
+   "a": 150,
+   "u": "anni"
+  },
+  {
+   "q": "Quante zampe ha un millepiedi, al massimo, nelle specie conosciute?",
+   "a": 1306,
+   "u": "zampe"
+  },
+  {
+   "q": "Quanti denti ha uno squalo bianco, circa, contando tutte le file?",
+   "a": 300,
+   "u": "denti"
+  },
+  {
+   "q": "Quanti kg pesa un elefante africano maschio adulto, circa?",
+   "a": 6000,
+   "u": "kg"
+  },
+  {
+   "q": "Quanti metri è alta una giraffa adulta, circa?",
+   "a": 5,
+   "u": "m"
+  },
+  {
+   "q": "Quanti km/h può raggiungere un falco pellegrino in picchiata, circa?",
+   "a": 320,
+   "u": "km/h"
+  },
+  {
+   "q": "Quanti gradi Celsius ci sono sulla superficie del Sole, circa?",
+   "a": 5500,
+   "u": "°C"
+  },
+  {
+   "q": "Quanti satelliti naturali ha Marte?",
+   "a": 2,
+   "u": "lune"
+  },
+  {
+   "q": "In quante ore la Terra compie un giro su sé stessa, circa?",
+   "a": 24,
+   "u": "ore"
+  },
+  {
+   "q": "Quanti giorni impiega la Luna a fare un giro intorno alla Terra, circa?",
+   "a": 27,
+   "u": "giorni"
+  },
+  {
+   "q": "Quanti anni luce dista Proxima Centauri, la stella più vicina dopo il Sole?",
+   "a": 4.2,
+   "u": "anni luce"
+  },
+  {
+   "q": "Quanti elementi ci sono nella tavola periodica?",
+   "a": 118,
+   "u": "elementi"
+  },
+  {
+   "q": "Quanti tasti ha una tastiera di computer standard italiana, circa?",
+   "a": 105,
+   "u": "tasti"
+  },
+  {
+   "q": "Quante carte ci sono in un mazzo da poker senza jolly?",
+   "a": 52,
+   "u": "carte"
+  },
+  {
+   "q": "Quante carte ci sono in un mazzo di carte napoletane?",
+   "a": 40,
+   "u": "carte"
+  },
+  {
+   "q": "Quanti punti ci sono in tutto su un dado a sei facce?",
+   "a": 21,
+   "u": "punti"
+  },
+  {
+   "q": "Quante caselle ha il tabellone del Monopoli?",
+   "a": 40,
+   "u": "caselle"
+  },
+  {
+   "q": "Quanti pezzi ha un giocatore all'inizio di una partita a scacchi?",
+   "a": 16,
+   "u": "pezzi"
+  },
+  {
+   "q": "Quanti tasti neri ha un pianoforte da 88 tasti?",
+   "a": 36,
+   "u": "tasti"
+  },
+  {
+   "q": "Quanti versi ha un sonetto?",
+   "a": 14,
+   "u": "versi"
+  },
+  {
+   "q": "Quanti metri è lunga una piscina olimpionica?",
+   "a": 50,
+   "u": "m"
+  },
+  {
+   "q": "Quanti metri è lungo un campo da calcio, circa?",
+   "a": 105,
+   "u": "m"
+  },
+  {
+   "q": "A quanti metri da terra è il canestro nel basket?",
+   "a": 3.05,
+   "u": "m"
+  },
+  {
+   "q": "Quanti km è lungo il Tour de France, più o meno?",
+   "a": 3400,
+   "u": "km"
+  },
+  {
+   "q": "Quanti Mondiali di calcio maschili ha vinto l'Italia?",
+   "a": 4,
+   "u": "Mondiali"
+  },
+  {
+   "q": "Quanti giorni dura il Giro d'Italia, più o meno?",
+   "a": 23,
+   "u": "giorni"
+  },
+  {
+   "q": "Quanti gol ha segnato Pelé in carriera, secondo le stime più citate?",
+   "a": 1280,
+   "u": "gol"
+  },
+  {
+   "q": "Quanti litri di latte servono per fare un kg di Parmigiano Reggiano, circa?",
+   "a": 16,
+   "u": "litri"
+  },
+  {
+   "q": "Quanti chicchi di caffè servono per un espresso, circa?",
+   "a": 50,
+   "u": "chicchi"
+  },
+  {
+   "q": "Quante stelle ci sono sulla bandiera dell'Unione Europea?",
+   "a": 12,
+   "u": "stelle"
+  },
+  {
+   "q": "Quanti seggi ha la Camera dei deputati italiana (dal 2022)?",
+   "a": 400,
+   "u": "seggi"
+  },
+  {
+   "q": "Quanti senatori eletti ha il Senato italiano (dal 2022)?",
+   "a": 200,
+   "u": "senatori"
+  },
+  {
+   "q": "Quante regioni a statuto speciale ci sono in Italia?",
+   "a": 5,
+   "u": "regioni"
+  },
+  {
+   "q": "Quanti scalini ha la Torre Eiffel fino al secondo piano, circa?",
+   "a": 670,
+   "u": "scalini"
+  },
+  {
+   "q": "Quanti gradini ha la Torre di Pisa, circa?",
+   "a": 294,
+   "u": "gradini"
+  },
+  {
+   "q": "Quante finestre ha la Casa Bianca, circa?",
+   "a": 147,
+   "u": "finestre"
+  },
+  {
+   "q": "Quanti quadri ha dipinto Van Gogh, circa?",
+   "a": 900,
+   "u": "quadri"
+  },
+  {
+   "q": "Quante opere liriche ha composto Giuseppe Verdi, circa?",
+   "a": 28,
+   "u": "opere"
+  }
+ ],
+ "intruder": [
+  {
+   "o": [
+    "Mercurio",
+    "Venere",
+    "Luna",
+    "Marte"
+   ],
+   "a": 2,
+   "n": "La Luna è un satellite, non un pianeta."
+  },
+  {
+   "o": [
+    "Delfino",
+    "Balena",
+    "Orca",
+    "Squalo"
+   ],
+   "a": 3,
+   "n": "Lo squalo è un pesce, gli altri sono mammiferi."
+  },
+  {
+   "o": [
+    "Parigi",
+    "Ginevra",
+    "Lione",
+    "Marsiglia"
+   ],
+   "a": 1,
+   "n": "Ginevra è in Svizzera, le altre in Francia."
+  },
+  {
+   "o": [
+    "Violino",
+    "Viola",
+    "Flauto",
+    "Violoncello"
+   ],
+   "a": 2,
+   "n": "Il flauto non è uno strumento ad arco."
+  },
+  {
+   "o": [
+    "Danubio",
+    "Reno",
+    "Senna",
+    "Nilo"
+   ],
+   "a": 3,
+   "n": "Il Nilo è in Africa, gli altri in Europa."
+  },
+  {
+   "o": [
+    "Pinguino",
+    "Aquila",
+    "Struzzo",
+    "Kiwi"
+   ],
+   "a": 1,
+   "n": "L'aquila vola, gli altri no."
+  },
+  {
+   "o": [
+    "Pianoforte",
+    "Chitarra",
+    "Tromba",
+    "Arpa"
+   ],
+   "a": 2,
+   "n": "La tromba non ha corde."
+  },
+  {
+   "o": [
+    "Mozart",
+    "Beethoven",
+    "Picasso",
+    "Verdi"
+   ],
+   "a": 2,
+   "n": "Picasso era un pittore, gli altri compositori."
+  },
+  {
+   "o": [
+    "Tokyo",
+    "Kyoto",
+    "Osaka",
+    "Shanghai"
+   ],
+   "a": 3,
+   "n": "Shanghai è in Cina, le altre in Giappone."
+  },
+  {
+   "o": [
+    "Ottagono",
+    "Cerchio",
+    "Esagono",
+    "Pentagono"
+   ],
+   "a": 1,
+   "n": "Il cerchio non ha lati."
+  },
+  {
+   "o": [
+    "Ferro",
+    "Rame",
+    "Legno",
+    "Oro"
+   ],
+   "a": 2,
+   "n": "Il legno non è un metallo."
+  },
+  {
+   "o": [
+    "Spagna",
+    "Portogallo",
+    "Norvegia",
+    "Francia"
+   ],
+   "a": 2,
+   "n": "La Norvegia non fa parte dell'Unione Europea."
+  },
+  {
+   "o": [
+    "Lunedì",
+    "Agosto",
+    "Martedì",
+    "Venerdì"
+   ],
+   "a": 1,
+   "n": "Agosto è un mese."
+  },
+  {
+   "o": [
+    "Tennis",
+    "Ping pong",
+    "Badminton",
+    "Calcio"
+   ],
+   "a": 3,
+   "n": "Il calcio si gioca senza racchetta."
+  },
+  {
+   "o": [
+    "Leone",
+    "Tigre",
+    "Lupo",
+    "Ghepardo"
+   ],
+   "a": 2,
+   "n": "Il lupo non è un felino."
+  },
+  {
+   "o": [
+    "Gennaio",
+    "Marzo",
+    "Giugno",
+    "Maggio"
+   ],
+   "a": 2,
+   "n": "Giugno ha 30 giorni, gli altri 31."
+  },
+  {
+   "o": [
+    "Fragola",
+    "Banana",
+    "Lampone",
+    "Mirtillo"
+   ],
+   "a": 1,
+   "n": "La banana non è un frutto di bosco."
+  },
+  {
+   "o": [
+    "Elio",
+    "Neon",
+    "Argon",
+    "Ferro"
+   ],
+   "a": 3,
+   "n": "Il ferro non è un gas nobile."
+  },
+  {
+   "o": [
+    "Torino",
+    "Bologna",
+    "Genova",
+    "Nizza"
+   ],
+   "a": 3,
+   "n": "Nizza è in Francia."
+  },
+  {
+   "o": [
+    "Ape",
+    "Farfalla",
+    "Ragno",
+    "Formica"
+   ],
+   "a": 2,
+   "n": "Il ragno non è un insetto: ha otto zampe."
+  },
+  {
+   "o": [
+    "Euro",
+    "Dollaro",
+    "Yen",
+    "Ottobre"
+   ],
+   "a": 3,
+   "n": "Ottobre non è una moneta."
+  },
+  {
+   "o": [
+    "Cubo",
+    "Sfera",
+    "Quadrato",
+    "Piramide"
+   ],
+   "a": 2,
+   "n": "Il quadrato è una figura piana."
+  },
+  {
+   "o": [
+    "Ottobre",
+    "Novembre",
+    "Dicembre",
+    "Agosto"
+   ],
+   "a": 3,
+   "n": "Gli altri sono gli ultimi tre mesi dell'anno."
+  },
+  {
+   "o": [
+    "Aprile",
+    "Giugno",
+    "Settembre",
+    "Luglio"
+   ],
+   "a": 3,
+   "n": "Luglio ha 31 giorni, gli altri 30."
+  },
+  {
+   "o": [
+    "Saturno",
+    "Giove",
+    "Nettuno",
+    "Sirio"
+   ],
+   "a": 3,
+   "n": "Sirio è una stella."
+  },
+  {
+   "o": [
+    "Ossigeno",
+    "Azoto",
+    "Idrogeno",
+    "Rame"
+   ],
+   "a": 3,
+   "n": "Il rame non è un gas."
+  },
+  {
+   "o": [
+    "Triangolo",
+    "Quadrato",
+    "Pentagono",
+    "Cilindro"
+   ],
+   "a": 3,
+   "n": "Il cilindro è un solido."
+  },
+  {
+   "o": [
+    "Balena",
+    "Delfino",
+    "Foca",
+    "Tonno"
+   ],
+   "a": 3,
+   "n": "Il tonno è un pesce."
+  },
+  {
+   "o": [
+    "Aquila",
+    "Falco",
+    "Pipistrello",
+    "Gufo"
+   ],
+   "a": 2,
+   "n": "Il pipistrello è un mammifero."
+  },
+  {
+   "o": [
+    "Coccodrillo",
+    "Lucertola",
+    "Serpente",
+    "Rana"
+   ],
+   "a": 3,
+   "n": "La rana è un anfibio, gli altri rettili."
+  },
+  {
+   "o": [
+    "Mela",
+    "Pera",
+    "Ciliegia",
+    "Patata"
+   ],
+   "a": 3,
+   "n": "La patata è un tubero."
+  },
+  {
+   "o": [
+    "Basilico",
+    "Prezzemolo",
+    "Rosmarino",
+    "Cannella"
+   ],
+   "a": 3,
+   "n": "La cannella è una spezia ricavata da una corteccia."
+  },
+  {
+   "o": [
+    "Spaghetti",
+    "Linguine",
+    "Bucatini",
+    "Gnocchi"
+   ],
+   "a": 3,
+   "n": "Gli gnocchi non sono pasta lunga."
+  },
+  {
+   "o": [
+    "Gorgonzola",
+    "Taleggio",
+    "Pecorino",
+    "Prosciutto"
+   ],
+   "a": 3,
+   "n": "Il prosciutto non è un formaggio."
+  },
+  {
+   "o": [
+    "Barolo",
+    "Chianti",
+    "Brunello",
+    "Prosecco"
+   ],
+   "a": 3,
+   "n": "Il Prosecco è un vino bianco spumante."
+  },
+  {
+   "o": [
+    "Espresso",
+    "Cappuccino",
+    "Macchiato",
+    "Camomilla"
+   ],
+   "a": 3,
+   "n": "La camomilla non contiene caffè."
+  },
+  {
+   "o": [
+    "Torino",
+    "Milano",
+    "Genova",
+    "Firenze"
+   ],
+   "a": 3,
+   "n": "Firenze non è nel \"triangolo industriale\" del nord-ovest."
+  },
+  {
+   "o": [
+    "Napoli",
+    "Salerno",
+    "Caserta",
+    "Bari"
+   ],
+   "a": 3,
+   "n": "Bari è in Puglia, le altre in Campania."
+  },
+  {
+   "o": [
+    "Palermo",
+    "Catania",
+    "Messina",
+    "Reggio Calabria"
+   ],
+   "a": 3,
+   "n": "Reggio Calabria non è in Sicilia."
+  },
+  {
+   "o": [
+    "Cagliari",
+    "Sassari",
+    "Nuoro",
+    "Ajaccio"
+   ],
+   "a": 3,
+   "n": "Ajaccio è in Corsica, Francia."
+  },
+  {
+   "o": [
+    "Trento",
+    "Bolzano",
+    "Merano",
+    "Innsbruck"
+   ],
+   "a": 3,
+   "n": "Innsbruck è in Austria."
+  },
+  {
+   "o": [
+    "Garda",
+    "Como",
+    "Maggiore",
+    "Bolsena"
+   ],
+   "a": 3,
+   "n": "Bolsena è nel Lazio, gli altri sono laghi del nord."
+  },
+  {
+   "o": [
+    "Arno",
+    "Tevere",
+    "Po",
+    "Rodano"
+   ],
+   "a": 3,
+   "n": "Il Rodano scorre in Svizzera e Francia."
+  },
+  {
+   "o": [
+    "Etna",
+    "Vesuvio",
+    "Stromboli",
+    "Gran Sasso"
+   ],
+   "a": 3,
+   "n": "Il Gran Sasso non è un vulcano."
+  },
+  {
+   "o": [
+    "Madrid",
+    "Lisbona",
+    "Parigi",
+    "Barcellona"
+   ],
+   "a": 3,
+   "n": "Barcellona non è una capitale."
+  },
+  {
+   "o": [
+    "Berlino",
+    "Vienna",
+    "Berna",
+    "Monaco di Baviera"
+   ],
+   "a": 3,
+   "n": "Monaco di Baviera non è una capitale."
+  },
+  {
+   "o": [
+    "Oslo",
+    "Stoccolma",
+    "Helsinki",
+    "Amsterdam"
+   ],
+   "a": 3,
+   "n": "Amsterdam non è nei paesi nordici."
+  },
+  {
+   "o": [
+    "Canada",
+    "Messico",
+    "Stati Uniti",
+    "Brasile"
+   ],
+   "a": 3,
+   "n": "Il Brasile è in Sud America."
+  },
+  {
+   "o": [
+    "Egitto",
+    "Marocco",
+    "Tunisia",
+    "Turchia"
+   ],
+   "a": 3,
+   "n": "La Turchia non è in Africa."
+  },
+  {
+   "o": [
+    "Giappone",
+    "Filippine",
+    "Indonesia",
+    "Mongolia"
+   ],
+   "a": 3,
+   "n": "Gli altri sono stati fatti di isole; la Mongolia non ha nemmeno il mare."
+  },
+  {
+   "o": [
+    "Svizzera",
+    "Austria",
+    "Ungheria",
+    "Croazia"
+   ],
+   "a": 3,
+   "n": "La Croazia ha il mare."
+  },
+  {
+   "o": [
+    "Inglese",
+    "Tedesco",
+    "Olandese",
+    "Spagnolo"
+   ],
+   "a": 3,
+   "n": "Lo spagnolo è una lingua romanza, le altre germaniche."
+  },
+  {
+   "o": [
+    "Italiano",
+    "Francese",
+    "Portoghese",
+    "Greco"
+   ],
+   "a": 3,
+   "n": "Il greco non è una lingua romanza."
+  },
+  {
+   "o": [
+    "Dollaro",
+    "Sterlina",
+    "Euro",
+    "Bitcoin"
+   ],
+   "a": 3,
+   "n": "Il Bitcoin non è emesso da una banca centrale."
+  },
+  {
+   "o": [
+    "Dante",
+    "Petrarca",
+    "Boccaccio",
+    "Leopardi"
+   ],
+   "a": 3,
+   "n": "Leopardi non è del Trecento."
+  },
+  {
+   "o": [
+    "Manzoni",
+    "Verga",
+    "Pirandello",
+    "Puccini"
+   ],
+   "a": 3,
+   "n": "Puccini era un compositore."
+  },
+  {
+   "o": [
+    "Raffaello",
+    "Michelangelo",
+    "Leonardo",
+    "Caravaggio"
+   ],
+   "a": 3,
+   "n": "Caravaggio non è del Rinascimento maturo."
+  },
+  {
+   "o": [
+    "Monet",
+    "Renoir",
+    "Degas",
+    "Picasso"
+   ],
+   "a": 3,
+   "n": "Picasso non era impressionista."
+  },
+  {
+   "o": [
+    "Verdi",
+    "Puccini",
+    "Rossini",
+    "Mozart"
+   ],
+   "a": 3,
+   "n": "Mozart non era italiano."
+  },
+  {
+   "o": [
+    "Bach",
+    "Vivaldi",
+    "Händel",
+    "Chopin"
+   ],
+   "a": 3,
+   "n": "Chopin non è un compositore barocco."
+  },
+  {
+   "o": [
+    "Zeus",
+    "Era",
+    "Atena",
+    "Giove"
+   ],
+   "a": 3,
+   "n": "Giove è il nome romano: gli altri sono dei greci."
+  },
+  {
+   "o": [
+    "Marte",
+    "Venere",
+    "Mercurio",
+    "Ares"
+   ],
+   "a": 3,
+   "n": "Ares è il nome greco: gli altri sono dei romani."
+  },
+  {
+   "o": [
+    "Calcio",
+    "Rugby",
+    "Pallavolo",
+    "Tennis"
+   ],
+   "a": 3,
+   "n": "Il tennis non è uno sport di squadra."
+  },
+  {
+   "o": [
+    "Sci",
+    "Snowboard",
+    "Bob",
+    "Surf"
+   ],
+   "a": 3,
+   "n": "Il surf non è uno sport invernale."
+  },
+  {
+   "o": [
+    "Nuoto",
+    "Pallanuoto",
+    "Tuffi",
+    "Ciclismo"
+   ],
+   "a": 3,
+   "n": "Il ciclismo non si fa in acqua."
+  },
+  {
+   "o": [
+    "Re",
+    "Regina",
+    "Alfiere",
+    "Jolly"
+   ],
+   "a": 3,
+   "n": "Il jolly non è un pezzo degli scacchi."
+  },
+  {
+   "o": [
+    "Cuori",
+    "Quadri",
+    "Fiori",
+    "Coppe"
+   ],
+   "a": 3,
+   "n": "Coppe è un seme delle carte italiane."
+  },
+  {
+   "o": [
+    "Tastiera",
+    "Mouse",
+    "Monitor",
+    "Lavatrice"
+   ],
+   "a": 3,
+   "n": "La lavatrice non è una periferica del computer."
+  },
+  {
+   "o": [
+    "Facebook",
+    "Instagram",
+    "WhatsApp",
+    "YouTube"
+   ],
+   "a": 3,
+   "n": "YouTube non appartiene al gruppo Meta."
+  },
+  {
+   "o": [
+    "Ferrari",
+    "Lamborghini",
+    "Maserati",
+    "Porsche"
+   ],
+   "a": 3,
+   "n": "Porsche è tedesca."
+  },
+  {
+   "o": [
+    "Fiat",
+    "Lancia",
+    "Alfa Romeo",
+    "Renault"
+   ],
+   "a": 3,
+   "n": "Renault è francese."
+  },
+  {
+   "o": [
+    "Violino",
+    "Viola",
+    "Contrabbasso",
+    "Arpa"
+   ],
+   "a": 3,
+   "n": "L'arpa non si suona con l'archetto."
+  },
+  {
+   "o": [
+    "Tromba",
+    "Trombone",
+    "Tuba",
+    "Flauto"
+   ],
+   "a": 3,
+   "n": "Il flauto non è un ottone."
+  },
+  {
+   "o": [
+    "Do",
+    "Re",
+    "Mi",
+    "Ka"
+   ],
+   "a": 3,
+   "n": "Ka non è una nota musicale."
+  },
+  {
+   "o": [
+    "Rosso",
+    "Arancione",
+    "Giallo",
+    "Rosa"
+   ],
+   "a": 3,
+   "n": "Il rosa non è un colore dell'arcobaleno."
+  },
+  {
+   "o": [
+    "Primavera",
+    "Estate",
+    "Autunno",
+    "Settimana"
+   ],
+   "a": 3,
+   "n": "La settimana non è una stagione."
+  },
+  {
+   "o": [
+    "Secondo",
+    "Minuto",
+    "Ora",
+    "Metro"
+   ],
+   "a": 3,
+   "n": "Il metro misura lunghezze."
+  },
+  {
+   "o": [
+    "Chilogrammo",
+    "Grammo",
+    "Tonnellata",
+    "Litro"
+   ],
+   "a": 3,
+   "n": "Il litro misura volumi."
+  },
+  {
+   "o": [
+    "2",
+    "3",
+    "5",
+    "9"
+   ],
+   "a": 3,
+   "n": "Il 9 non è un numero primo."
+  },
+  {
+   "o": [
+    "4",
+    "9",
+    "16",
+    "20"
+   ],
+   "a": 3,
+   "n": "Il 20 non è un quadrato perfetto."
+  },
+  {
+   "o": [
+    "Cuore",
+    "Fegato",
+    "Polmone",
+    "Femore"
+   ],
+   "a": 3,
+   "n": "Il femore è un osso."
+  },
+  {
+   "o": [
+    "Vista",
+    "Udito",
+    "Olfatto",
+    "Memoria"
+   ],
+   "a": 3,
+   "n": "La memoria non è un senso."
+  },
+  {
+   "o": [
+    "Pomodoro",
+    "Melanzana",
+    "Peperone",
+    "Cipolla"
+   ],
+   "a": 3,
+   "n": "La cipolla non è della famiglia delle Solanacee."
+  },
+  {
+   "o": [
+    "Banana",
+    "Ananas",
+    "Mango",
+    "Mela"
+   ],
+   "a": 3,
+   "n": "La mela non è un frutto tropicale."
+  },
+  {
+   "o": [
+    "Squalo",
+    "Razza",
+    "Orata",
+    "Polpo"
+   ],
+   "a": 3,
+   "n": "Il polpo non è un pesce."
+  },
+  {
+   "o": [
+    "Formica",
+    "Ape",
+    "Vespa",
+    "Lombrico"
+   ],
+   "a": 3,
+   "n": "Il lombrico non è un insetto."
+  },
+  {
+   "o": [
+    "Cane",
+    "Lupo",
+    "Volpe",
+    "Iena"
+   ],
+   "a": 3,
+   "n": "La iena non appartiene alla famiglia dei canidi."
+  },
+  {
+   "o": [
+    "Gallina",
+    "Anatra",
+    "Oca",
+    "Coniglio"
+   ],
+   "a": 3,
+   "n": "Il coniglio non è un uccello."
+  },
+  {
+   "o": [
+    "Amazzonia",
+    "Sahara",
+    "Gobi",
+    "Atacama"
+   ],
+   "a": 0,
+   "n": "L'Amazzonia è una foresta, gli altri sono deserti."
+  },
+  {
+   "o": [
+    "Everest",
+    "K2",
+    "Monte Bianco",
+    "Kangchenjunga"
+   ],
+   "a": 2,
+   "n": "Il Monte Bianco non è sull'Himalaya o nel Karakorum."
+  },
+  {
+   "o": [
+    "Pacifico",
+    "Atlantico",
+    "Indiano",
+    "Mediterraneo"
+   ],
+   "a": 3,
+   "n": "Il Mediterraneo è un mare, non un oceano."
+  },
+  {
+   "o": [
+    "Shakespeare",
+    "Dickens",
+    "Austen",
+    "Hugo"
+   ],
+   "a": 3,
+   "n": "Victor Hugo era francese."
+  },
+  {
+   "o": [
+    "Tolstoj",
+    "Dostoevskij",
+    "Čechov",
+    "Kafka"
+   ],
+   "a": 3,
+   "n": "Kafka non era russo."
+  },
+  {
+   "o": [
+    "Einstein",
+    "Newton",
+    "Galileo",
+    "Freud"
+   ],
+   "a": 3,
+   "n": "Freud non era un fisico."
+  }
+ ],
+ "anagram": [
+  "GIRAFFA",
+  "BANANA",
+  "ELEFANTE",
+  "CHITARRA",
+  "MONTAGNA",
+  "FARFALLA",
+  "LAVAGNA",
+  "TELEFONO",
+  "PANTERA",
+  "CASTELLO",
+  "BICICLETTA",
+  "OMBRELLO",
+  "TARTARUGA",
+  "PALLONE",
+  "FINESTRA",
+  "COCCODRILLO",
+  "LIMONATA",
+  "PAGLIACCIO",
+  "SCOIATTOLO",
+  "CAROTA",
+  "FORMAGGIO",
+  "GELATO",
+  "CANGURO",
+  "VULCANO",
+  "PIANETA",
+  "TROMBONE",
+  "CUSCINO",
+  "LUMACA",
+  "ARANCIA",
+  "DINOSAURO",
+  "PINGUINO",
+  "ZAINETTO",
+  "MATITA",
+  "SPIAGGIA",
+  "TEMPORALE",
+  "GIOSTRA",
+  "ABITO",
+  "ACQUA",
+  "ALBERO",
+  "AMICO",
+  "ANELLO",
+  "APERITIVO",
+  "ARANCIO",
+  "ARMADIO",
+  "ASCIUGAMANO",
+  "AUTUNNO",
+  "BAGNO",
+  "BALENA",
+  "BAMBOLA",
+  "BARCA",
+  "BICCHIERE",
+  "BISCOTTO",
+  "BOSCO",
+  "BOTTIGLIA",
+  "BRIOCHE",
+  "BUSSOLA",
+  "CALZINO",
+  "CAMINO",
+  "CAMPANA",
+  "CANDELA",
+  "CANZONE",
+  "CAPPELLO",
+  "CARAMELLA",
+  "CARCIOFO",
+  "CARTOLINA",
+  "CASTAGNA",
+  "CAVALLO",
+  "CERVELLO",
+  "CHIAVE",
+  "CILIEGIA",
+  "CINEMA",
+  "CIPOLLA",
+  "COLTELLO",
+  "COMETA",
+  "CONCHIGLIA",
+  "CORNICE",
+  "CUCCHIAIO",
+  "CUCINA",
+  "DELFINO",
+  "DENTIFRICIO",
+  "DIAMANTE",
+  "DIVANO",
+  "DOMENICA",
+  "ELICOTTERO",
+  "ESTATE",
+  "FAGIOLO",
+  "FANTASMA",
+  "FARMACIA",
+  "FAVOLA",
+  "FENICOTTERO",
+  "FERROVIA",
+  "FESTA",
+  "FINESTRINO",
+  "FORCHETTA",
+  "FORESTA",
+  "FRAGOLA",
+  "FULMINE",
+  "FUMETTO",
+  "GABBIANO",
+  "GALASSIA",
+  "GALLINA",
+  "GIACCA",
+  "GIARDINO",
+  "GIRASOLE",
+  "GIORNALE",
+  "GOMITOLO",
+  "GRATTACIELO",
+  "GUANTO",
+  "INVERNO",
+  "ISOLA",
+  "LAMPADA",
+  "LAVATRICE",
+  "LEONE",
+  "LETTERA",
+  "LIBRERIA",
+  "LUCCIOLA",
+  "MAGLIONE",
+  "MANDARINO",
+  "MARGHERITA",
+  "MARMELLATA",
+  "MARTELLO",
+  "MEDUSA",
+  "MELANZANA",
+  "MERENDA",
+  "MONETA",
+  "MULINO",
+  "NAVICELLA",
+  "NEBBIA",
+  "NUVOLA",
+  "OCCHIALI",
+  "OROLOGIO",
+  "ORSACCHIOTTO",
+  "OSPEDALE",
+  "PALAZZO",
+  "PALESTRA",
+  "PANCHINA",
+  "PANETTONE",
+  "PAPAVERO",
+  "PAPPAGALLO",
+  "PASSAPORTO",
+  "PATATINA",
+  "PENNELLO",
+  "PEPERONE",
+  "PIANOFORTE",
+  "PISCINA",
+  "PIZZERIA",
+  "POLTRONA",
+  "POMODORO",
+  "PORTAFOGLIO",
+  "PRIMAVERA",
+  "PROFUMO",
+  "QUADERNO",
+  "RAGNATELA",
+  "RISTORANTE",
+  "ROSMARINO",
+  "SAPONE",
+  "SCARPA",
+  "SCATOLA",
+  "SCIARPA",
+  "SCOGLIO",
+  "SEMAFORO",
+  "SERPENTE",
+  "SIRENA",
+  "SORRISO",
+  "SPECCHIO",
+  "SPAZZOLA",
+  "STAZIONE",
+  "STELLA",
+  "STIVALE",
+  "TAMBURO",
+  "TAPPETO",
+  "TAVOLINO",
+  "TEATRO",
+  "TELESCOPIO",
+  "TEMPESTA",
+  "TESORO",
+  "TIGRE",
+  "TOVAGLIA",
+  "TRAMONTO",
+  "TRENINO",
+  "UCCELLO",
+  "UNIVERSO",
+  "VALIGIA",
+  "VENTAGLIO",
+  "VIOLINO",
+  "ZANZARA",
+  "ZUCCHINA",
+  "AEROPORTO",
+  "AQUILONE",
+  "ARCOBALENO",
+  "BIBLIOTECA",
+  "CALENDARIO",
+  "CAMPANILE",
+  "CASSETTO",
+  "CATTEDRALE",
+  "COCOMERO"
+ ],
+ "whoami": [
+  {
+   "a": "Leonardo da Vinci",
+   "al": [
+    "Leonardo",
+    "Da Vinci"
+   ],
+   "c": [
+    "Scrivevo al contrario, da destra a sinistra.",
+    "Ho progettato macchine volanti secoli prima degli aerei.",
+    "Sono nato in Toscana nel 1452 e morto in Francia.",
+    "Ho dipinto L'Ultima Cena a Milano.",
+    "Il mio ritratto più famoso è al Louvre e sorride appena."
+   ]
+  },
+  {
+   "a": "Marie Curie",
+   "al": [
+    "Curie",
+    "Maria Skłodowska",
+    "Maria Curie"
+   ],
+   "c": [
+    "Sono nata a Varsavia, ma ho lavorato a Parigi.",
+    "I miei appunti sono ancora radioattivi.",
+    "Ho scoperto due elementi chimici, uno con il nome della mia patria.",
+    "Sono stata la prima persona a vincere due premi Nobel.",
+    "Ho studiato la radioattività con mio marito Pierre."
+   ]
+  },
+  {
+   "a": "Venezia",
+   "al": [],
+   "c": [
+    "Sono stata una repubblica per più di mille anni.",
+    "Ospito il più antico festival del cinema del mondo.",
+    "Ho un ponte famoso per i sospiri.",
+    "Ogni anno, a febbraio, mi riempio di maschere.",
+    "Al posto delle strade ho i canali e le gondole."
+   ]
+  },
+  {
+   "a": "Albert Einstein",
+   "al": [
+    "Einstein"
+   ],
+   "c": [
+    "Ho lavorato in un ufficio brevetti a Berna.",
+    "Mi hanno offerto la presidenza di Israele, ma ho rifiutato.",
+    "Ho vinto il Nobel per l'effetto fotoelettrico.",
+    "Una mia foto con la lingua di fuori è famosissima.",
+    "La mia equazione più nota è E = mc²."
+   ]
+  },
+  {
+   "a": "Cristoforo Colombo",
+   "al": [
+    "Colombo"
+   ],
+   "c": [
+    "Sono nato a Genova, ma ho navigato per la Spagna.",
+    "Le mie navi erano tre e una si chiamava Santa María.",
+    "Sono morto convinto di aver raggiunto l'Asia.",
+    "Sono partito da Palos nell'agosto del 1492.",
+    "Ho \"scoperto\" l'America."
+   ]
+  },
+  {
+   "a": "Torre Eiffel",
+   "al": [
+    "Tour Eiffel"
+   ],
+   "c": [
+    "Sono stata costruita per un'esposizione universale.",
+    "Molti artisti dell'epoca mi consideravano orribile.",
+    "Ogni sette anni mi riverniciano.",
+    "Sono alta circa 330 metri.",
+    "Sono il simbolo di Parigi."
+   ]
+  },
+  {
+   "a": "Giuseppe Verdi",
+   "al": [
+    "Verdi"
+   ],
+   "c": [
+    "Sono nato vicino a Busseto, in Emilia.",
+    "Il mio cognome è stato usato come acronimo patriottico.",
+    "Un coro di una mia opera è considerato un inno non ufficiale.",
+    "Ho scritto Rigoletto e La traviata.",
+    "Ho composto l'Aida e il Nabucco."
+   ]
+  },
+  {
+   "a": "Frida Kahlo",
+   "al": [
+    "Kahlo",
+    "Frida"
+   ],
+   "c": [
+    "Un incidente in autobus mi ha cambiato la vita.",
+    "Ho sposato due volte lo stesso pittore muralista.",
+    "Vivevo nella \"Casa Azul\" a Coyoacán.",
+    "Ho dipinto moltissimi autoritratti.",
+    "Sono una pittrice messicana famosa per le mie sopracciglia."
+   ]
+  },
+  {
+   "a": "Galileo Galilei",
+   "al": [
+    "Galileo",
+    "Galilei"
+   ],
+   "c": [
+    "Ho insegnato matematica a Padova per diciotto anni.",
+    "Ho scoperto quattro lune di un pianeta gigante.",
+    "Sono stato processato dall'Inquisizione nel 1633.",
+    "Ho puntato il cannocchiale verso il cielo tra i primi.",
+    "Si racconta che dissi \"Eppur si muove\"."
+   ]
+  },
+  {
+   "a": "Michelangelo",
+   "al": [
+    "Michelangelo Buonarroti",
+    "Buonarroti"
+   ],
+   "c": [
+    "Ho lavorato per molti papi, spesso litigandoci.",
+    "Ho progettato la cupola di San Pietro.",
+    "Ho scolpito una Pietà quando avevo poco più di vent'anni.",
+    "Ho dipinto la volta della Cappella Sistina.",
+    "Il mio David è a Firenze."
+   ]
+  },
+  {
+   "a": "Dante Alighieri",
+   "al": [
+    "Dante",
+    "Alighieri"
+   ],
+   "c": [
+    "Sono morto in esilio a Ravenna.",
+    "Ho fatto politica a Firenze, tra Guelfi bianchi e neri.",
+    "La mia musa si chiamava Beatrice.",
+    "Il mio viaggio dura una settimana, nell'anno 1300.",
+    "Ho scritto la Divina Commedia."
+   ]
+  },
+  {
+   "a": "Giuseppe Garibaldi",
+   "al": [
+    "Garibaldi"
+   ],
+   "c": [
+    "Ho combattuto anche in Sud America, in Brasile e Uruguay.",
+    "Mi sono ritirato sull'isola di Caprera.",
+    "I miei uomini indossavano camicie rosse.",
+    "Nel 1860 sono partito da Quarto, vicino a Genova.",
+    "Sono l'\"eroe dei due mondi\" e ho guidato la spedizione dei Mille."
+   ]
+  },
+  {
+   "a": "Napoleone Bonaparte",
+   "al": [
+    "Napoleone",
+    "Bonaparte"
+   ],
+   "c": [
+    "Ho fatto scrivere un codice civile che porta il mio nome.",
+    "Sono stato esiliato due volte su un'isola.",
+    "Mi sono incoronato da solo a Notre-Dame.",
+    "Ho perso a Waterloo.",
+    "Sono stato imperatore dei francesi."
+   ]
+  },
+  {
+   "a": "Giulio Cesare",
+   "al": [
+    "Cesare",
+    "Caio Giulio Cesare"
+   ],
+   "c": [
+    "Da giovane fui rapito dai pirati e chiesi un riscatto più alto.",
+    "Ho scritto un resoconto delle mie guerre in Gallia.",
+    "Ho attraversato il Rubicone dicendo \"Il dado è tratto\".",
+    "Il mese di luglio porta il mio nome.",
+    "Fui ucciso alle Idi di marzo, anche da Bruto."
+   ]
+  },
+  {
+   "a": "Cleopatra",
+   "al": [
+    "Cleopatra VII"
+   ],
+   "c": [
+    "La mia famiglia era di origine greca, non egizia.",
+    "Ho avuto un figlio che chiamavano \"piccolo Cesare\".",
+    "Ho conquistato Marco Antonio.",
+    "Secondo la leggenda mi sono uccisa con un aspide.",
+    "Sono stata l'ultima regina d'Egitto."
+   ]
+  },
+  {
+   "a": "William Shakespeare",
+   "al": [
+    "Shakespeare"
+   ],
+   "c": [
+    "Sono nato e morto a Stratford-upon-Avon.",
+    "Ho lasciato in eredità a mia moglie il \"secondo miglior letto\".",
+    "Recitavo nella compagnia del Globe Theatre.",
+    "Ho scritto Amleto e Macbeth.",
+    "Ho scritto Romeo e Giulietta."
+   ]
+  },
+  {
+   "a": "Wolfgang Amadeus Mozart",
+   "al": [
+    "Mozart"
+   ],
+   "c": [
+    "Mio padre mi portava in tournée per l'Europa da bambino.",
+    "Ho scritto un Requiem che non ho finito.",
+    "Sono nato a Salisburgo nel 1756.",
+    "Ho composto Il flauto magico e Don Giovanni.",
+    "Il mio secondo nome è Amadeus."
+   ]
+  },
+  {
+   "a": "Ludwig van Beethoven",
+   "al": [
+    "Beethoven"
+   ],
+   "c": [
+    "Sono nato a Bonn, ma ho vissuto a Vienna.",
+    "Una mia sonata è chiamata \"Al chiaro di luna\".",
+    "Ho composto nove sinfonie.",
+    "La mia \"Inno alla gioia\" è l'inno europeo.",
+    "Sono diventato sordo ma ho continuato a comporre."
+   ]
+  },
+  {
+   "a": "Vincent van Gogh",
+   "al": [
+    "Van Gogh",
+    "Vincent"
+   ],
+   "c": [
+    "Ho scritto centinaia di lettere a mio fratello Theo.",
+    "In vita ho venduto pochissimi quadri.",
+    "Ho vissuto ad Arles, nel sud della Francia.",
+    "Mi sono tagliato un orecchio.",
+    "Ho dipinto La notte stellata e i Girasoli."
+   ]
+  },
+  {
+   "a": "Pablo Picasso",
+   "al": [
+    "Picasso"
+   ],
+   "c": [
+    "Il mio nome completo è lunghissimo, con più di dieci nomi.",
+    "Ho attraversato un periodo blu e uno rosa.",
+    "Sono nato a Málaga.",
+    "Ho fondato il cubismo con Braque.",
+    "Ho dipinto Guernica."
+   ]
+  },
+  {
+   "a": "Isaac Newton",
+   "al": [
+    "Newton"
+   ],
+   "c": [
+    "Sono stato direttore della zecca inglese.",
+    "Ho litigato con Leibniz su chi avesse inventato il calcolo.",
+    "Ho scomposto la luce bianca con un prisma.",
+    "Ho formulato la legge di gravitazione universale.",
+    "Si dice che una mela mi cadde in testa."
+   ]
+  },
+  {
+   "a": "Charles Darwin",
+   "al": [
+    "Darwin"
+   ],
+   "c": [
+    "Studiavo per diventare medico, poi pastore.",
+    "Ho fatto un viaggio di cinque anni sulla nave Beagle.",
+    "Le tartarughe e i fringuelli delle Galápagos mi hanno ispirato.",
+    "Ho scritto \"L'origine delle specie\".",
+    "Sono il padre della teoria dell'evoluzione."
+   ]
+  },
+  {
+   "a": "Nikola Tesla",
+   "al": [
+    "Tesla"
+   ],
+   "c": [
+    "Sono nato in un villaggio dell'attuale Croazia.",
+    "Ho lavorato per Edison, ma poi siamo diventati rivali.",
+    "Un'unità di misura del campo magnetico porta il mio nome.",
+    "Ho sviluppato la corrente alternata.",
+    "Una famosa marca di auto elettriche porta il mio nome."
+   ]
+  },
+  {
+   "a": "Guglielmo Marconi",
+   "al": [
+    "Marconi"
+   ],
+   "c": [
+    "Sono nato a Bologna nel 1874.",
+    "Ho mandato un segnale attraverso l'Atlantico nel 1901.",
+    "I segnali del Titanic usavano i miei apparecchi.",
+    "Ho vinto il Nobel per la fisica nel 1909.",
+    "Sono considerato l'inventore della radio."
+   ]
+  },
+  {
+   "a": "Enrico Fermi",
+   "al": [
+    "Fermi"
+   ],
+   "c": [
+    "Sono fuggito in America anche per le leggi razziali che colpivano mia moglie.",
+    "Guidavo i \"ragazzi di via Panisperna\".",
+    "Un elemento chimico porta il mio nome.",
+    "Ho realizzato la prima reazione nucleare a catena controllata.",
+    "Sono un fisico italiano premio Nobel nel 1938."
+   ]
+  },
+  {
+   "a": "Rita Levi-Montalcini",
+   "al": [
+    "Levi-Montalcini",
+    "Levi Montalcini"
+   ],
+   "c": [
+    "Durante la guerra ho allestito un laboratorio in camera da letto.",
+    "Sono stata senatrice a vita.",
+    "Ho vissuto fino a 103 anni.",
+    "Ho scoperto il fattore di crescita nervoso (NGF).",
+    "Sono una scienziata italiana premio Nobel per la medicina nel 1986."
+   ]
+  },
+  {
+   "a": "Maria Montessori",
+   "al": [
+    "Montessori"
+   ],
+   "c": [
+    "Sono stata una delle prime donne laureate in medicina in Italia.",
+    "Il mio volto era sulle banconote da 1000 lire.",
+    "Ho aperto la prima \"Casa dei bambini\" a Roma nel 1907.",
+    "Il mio metodo educativo è usato in tutto il mondo.",
+    "Le scuole che portano il mio nome sono famose ovunque."
+   ]
+  },
+  {
+   "a": "Mahatma Gandhi",
+   "al": [
+    "Gandhi"
+   ],
+   "c": [
+    "Ho studiato legge a Londra.",
+    "Ho vissuto più di vent'anni in Sudafrica.",
+    "Nel 1930 ho guidato la marcia del sale.",
+    "Il mio metodo di lotta era la non violenza.",
+    "Sono il padre dell'indipendenza indiana."
+   ]
+  },
+  {
+   "a": "Nelson Mandela",
+   "al": [
+    "Mandela"
+   ],
+   "c": [
+    "Il mio nome tribale era Rolihlahla.",
+    "Il mio numero di detenuto era 46664.",
+    "Sono stato in carcere per 27 anni.",
+    "Ho vinto il Nobel per la pace nel 1993.",
+    "Sono stato il primo presidente nero del Sudafrica."
+   ]
+  },
+  {
+   "a": "Martin Luther King",
+   "al": [
+    "Martin Luther King Jr",
+    "MLK"
+   ],
+   "c": [
+    "Ero un pastore battista di Atlanta.",
+    "Ho guidato il boicottaggio degli autobus di Montgomery.",
+    "Ho vinto il Nobel per la pace nel 1964.",
+    "Sono stato ucciso a Memphis nel 1968.",
+    "Il mio discorso più famoso inizia con \"I have a dream\"."
+   ]
+  },
+  {
+   "a": "Neil Armstrong",
+   "al": [
+    "Armstrong"
+   ],
+   "c": [
+    "Prima di diventare astronauta ero un pilota collaudatore.",
+    "Ho comandato la missione Gemini 8.",
+    "Il mio compagno di missione era Buzz Aldrin.",
+    "Ho detto: \"Un piccolo passo per un uomo…\".",
+    "Sono il primo uomo ad aver camminato sulla Luna."
+   ]
+  },
+  {
+   "a": "Jurij Gagarin",
+   "al": [
+    "Gagarin",
+    "Yuri Gagarin"
+   ],
+   "c": [
+    "Ero un pilota militare sovietico.",
+    "Il mio volo durò 108 minuti.",
+    "La mia navicella si chiamava Vostok 1.",
+    "Era il 12 aprile 1961.",
+    "Sono stato il primo uomo nello spazio."
+   ]
+  },
+  {
+   "a": "Marco Polo",
+   "al": [
+    "Polo"
+   ],
+   "c": [
+    "Ho dettato i miei ricordi a un compagno di cella.",
+    "Sono rimasto più di vent'anni lontano da casa.",
+    "Sono stato alla corte di Kublai Khan.",
+    "Il mio libro si chiama \"Il Milione\".",
+    "Sono un mercante veneziano che viaggiò fino in Cina."
+   ]
+  },
+  {
+   "a": "Amerigo Vespucci",
+   "al": [
+    "Vespucci"
+   ],
+   "c": [
+    "Ero un navigatore fiorentino.",
+    "Ho capito che le terre scoperte erano un nuovo continente.",
+    "Una nave scuola della Marina italiana porta il mio nome.",
+    "Ho viaggiato per Spagna e Portogallo.",
+    "Il nome \"America\" deriva dal mio."
+   ]
+  },
+  {
+   "a": "Colosseo",
+   "al": [
+    "Anfiteatro Flavio"
+   ],
+   "c": [
+    "Il mio nome ufficiale è Anfiteatro Flavio.",
+    "Fui inaugurato con cento giorni di giochi nell'80 d.C.",
+    "Potevo ospitare circa 50.000 spettatori.",
+    "Vi combattevano i gladiatori.",
+    "Sono il monumento più famoso di Roma."
+   ]
+  },
+  {
+   "a": "Statua della Libertà",
+   "al": [
+    "Liberty"
+   ],
+   "c": [
+    "La mia struttura interna è stata progettata da Gustave Eiffel.",
+    "Fui inaugurata nel 1886.",
+    "Sono un regalo della Francia.",
+    "Tengo in mano una fiaccola.",
+    "Accolgo chi arriva via mare a New York."
+   ]
+  },
+  {
+   "a": "Taj Mahal",
+   "al": [],
+   "c": [
+    "Un imperatore mi fece costruire per la moglie preferita.",
+    "Sono fatto di marmo bianco che cambia colore con la luce.",
+    "Sono stato costruito nel XVII secolo.",
+    "Mi trovo ad Agra.",
+    "Sono il mausoleo più famoso dell'India."
+   ]
+  },
+  {
+   "a": "Grande Muraglia cinese",
+   "al": [
+    "Muraglia cinese",
+    "Grande Muraglia"
+   ],
+   "c": [
+    "Sono stata costruita e ricostruita per molti secoli.",
+    "Un mito dice che mi si vede dalla Luna, ma non è vero.",
+    "Servivo a fermare i popoli del nord.",
+    "Sono lunga migliaia di chilometri.",
+    "Sono il simbolo più famoso della Cina."
+   ]
+  },
+  {
+   "a": "Sagrada Família",
+   "al": [
+    "Sagrada Familia"
+   ],
+   "c": [
+    "I miei lavori sono iniziati nel 1882.",
+    "Il mio architetto è morto investito da un tram.",
+    "Sono una basilica ancora in costruzione.",
+    "Il mio architetto si chiamava Antoni Gaudí.",
+    "Sono il simbolo di Barcellona."
+   ]
+  },
+  {
+   "a": "Pompei",
+   "al": [],
+   "c": [
+    "Gli scavi più importanti sono iniziati nel Settecento.",
+    "Sui miei muri si leggono ancora scritte elettorali e insulti.",
+    "Dei miei abitanti restano calchi in gesso.",
+    "Fui sepolta dalla cenere nel 79 d.C.",
+    "Il Vesuvio mi ha distrutta."
+   ]
+  },
+  {
+   "a": "Gioconda",
+   "al": [
+    "Monna Lisa",
+    "La Gioconda",
+    "Mona Lisa"
+   ],
+   "c": [
+    "Nel 1911 sono stata rubata da un decoratore italiano.",
+    "Sono dipinta su una tavola di pioppo.",
+    "Non ho le sopracciglia.",
+    "Mi trovo al Louvre, dietro un vetro.",
+    "Leonardo mi ha dipinta col mio sorriso misterioso."
+   ]
+  },
+  {
+   "a": "Pinocchio",
+   "al": [],
+   "c": [
+    "Il mio \"babbo\" fa il falegname.",
+    "Ho incontrato il Gatto e la Volpe.",
+    "Un grillo parlante mi dava consigli.",
+    "Sono stato inghiottito da un pescecane.",
+    "Il naso mi si allunga quando dico bugie."
+   ]
+  },
+  {
+   "a": "Sherlock Holmes",
+   "al": [
+    "Holmes",
+    "Sherlock"
+   ],
+   "c": [
+    "Suono il violino quando penso.",
+    "La mia governante si chiama Mrs Hudson.",
+    "Vivo al 221B di Baker Street.",
+    "Il mio amico è il dottor Watson.",
+    "Sono il detective più famoso della letteratura."
+   ]
+  },
+  {
+   "a": "Ulisse",
+   "al": [
+    "Odisseo"
+   ],
+   "c": [
+    "Mio figlio si chiama Telemaco.",
+    "Mi sono fatto legare all'albero della nave per ascoltare le sirene.",
+    "Ho accecato il ciclope Polifemo.",
+    "Ho avuto l'idea del cavallo di Troia.",
+    "Ci ho messo dieci anni a tornare a Itaca."
+   ]
+  },
+  {
+   "a": "Ercole",
+   "al": [
+    "Eracle",
+    "Hercules"
+   ],
+   "c": [
+    "Da neonato strangolai due serpenti nella culla.",
+    "Ho ucciso il leone di Nemea.",
+    "Mio padre era Zeus, e Era mi odiava.",
+    "Ho dovuto compiere dodici fatiche.",
+    "Sono l'eroe greco famoso per la forza."
+   ]
+  },
+  {
+   "a": "Babbo Natale",
+   "al": [
+    "Santa Claus",
+    "San Nicola"
+   ],
+   "c": [
+    "Una delle mie origini è un vescovo di Myra, in Turchia.",
+    "Il mio vestito rosso è stato reso famoso da una pubblicità.",
+    "Ho delle renne, una con il naso rosso.",
+    "Vivo al Polo Nord con gli elfi.",
+    "Porto i regali la notte del 24 dicembre."
+   ]
+  },
+  {
+   "a": "Venere",
+   "al": [],
+   "c": [
+    "Il mio giorno è più lungo del mio anno.",
+    "Giro su me stesso al contrario rispetto a quasi tutti gli altri.",
+    "La mia atmosfera è fatta quasi tutta di anidride carbonica.",
+    "Sono il pianeta più caldo del sistema solare.",
+    "Sono chiamato anche \"stella del mattino\"."
+   ]
+  },
+  {
+   "a": "Luna",
+   "al": [],
+   "c": [
+    "Mi allontano dalla Terra di circa 4 cm all'anno.",
+    "Il mio lato nascosto è stato fotografato per la prima volta nel 1959.",
+    "Sono responsabile delle maree.",
+    "Dodici uomini hanno camminato su di me.",
+    "Sono l'unico satellite naturale della Terra."
+   ]
+  },
+  {
+   "a": "Sicilia",
+   "al": [],
+   "c": [
+    "Sono stata greca, romana, araba, normanna e spagnola.",
+    "Ho la forma di un triangolo.",
+    "Ospito il vulcano attivo più alto d'Europa.",
+    "Mi separa dal continente lo Stretto di Messina.",
+    "Sono l'isola più grande del Mediterraneo."
+   ]
+  },
+  {
+   "a": "Napoli",
+   "al": [],
+   "c": [
+    "Il mio nome greco significa \"città nuova\".",
+    "Sotto di me c'è un enorme dedalo di gallerie e cisterne.",
+    "Il mio santo patrono \"scioglie\" il sangue tre volte l'anno.",
+    "Ho un vulcano famoso alle spalle.",
+    "Qui è nata la pizza Margherita."
+   ]
+  },
+  {
+   "a": "Parigi",
+   "al": [],
+   "c": [
+    "Il mio motto latino parla di una barca che ondeggia ma non affonda.",
+    "Sono divisa in venti arrondissement.",
+    "Il mio fiume è la Senna.",
+    "Ospito il Louvre e Notre-Dame.",
+    "La mia torre più famosa è di ferro."
+   ]
+  },
+  {
+   "a": "Gianni Rodari",
+   "al": [
+    "Rodari"
+   ],
+   "c": [
+    "Sono nato a Omegna, sul lago d'Orta.",
+    "Ho scritto una \"Grammatica della fantasia\".",
+    "Ho vinto il premio Andersen nel 1970.",
+    "Ho scritto \"Favole al telefono\".",
+    "Sono uno scrittore italiano per bambini, autore di \"C'era due volte il barone Lamberto\"."
+   ]
+  },
+  {
+   "a": "Luciano Pavarotti",
+   "al": [
+    "Pavarotti"
+   ],
+   "c": [
+    "Sono nato a Modena nel 1935.",
+    "Organizzavo concerti benefici con rockstar.",
+    "Ho cantato con Domingo e Carreras ai Mondiali del 1990.",
+    "Il mio \"Nessun dorma\" è famosissimo.",
+    "Sono stato uno dei tenori più famosi del mondo."
+   ]
+  }
+ ],
+ "connections": [
+  [
+   {
+    "n": "Pianeti",
+    "w": [
+     "MARTE",
+     "VENERE",
+     "GIOVE",
+     "SATURNO"
+    ]
+   },
+   {
+    "n": "Giorni della settimana",
+    "w": [
+     "LUNEDÌ",
+     "MERCOLEDÌ",
+     "SABATO",
+     "DOMENICA"
+    ]
+   },
+   {
+    "n": "Dei greci",
+    "w": [
+     "ZEUS",
+     "ERA",
+     "ATENA",
+     "APOLLO"
+    ]
+   },
+   {
+    "n": "Formati di pasta",
+    "w": [
+     "PENNE",
+     "FUSILLI",
+     "RIGATONI",
+     "FARFALLE"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Strumenti a fiato",
+    "w": [
+     "FLAUTO",
+     "TROMBA",
+     "CLARINETTO",
+     "OBOE"
+    ]
+   },
+   {
+    "n": "Pesci",
+    "w": [
+     "TROTA",
+     "SOGLIOLA",
+     "ORATA",
+     "BRANZINO"
+    ]
+   },
+   {
+    "n": "Carte da gioco italiane",
+    "w": [
+     "DENARI",
+     "COPPE",
+     "SPADE",
+     "BASTONI"
+    ]
+   },
+   {
+    "n": "___ di mare",
+    "w": [
+     "RICCIO",
+     "CAVALLUCCIO",
+     "STELLA",
+     "FRUTTI"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Capitali europee",
+    "w": [
+     "PARIGI",
+     "MADRID",
+     "VIENNA",
+     "LISBONA"
+    ]
+   },
+   {
+    "n": "Colori",
+    "w": [
+     "ROSSO",
+     "VERDE",
+     "GIALLO",
+     "BLU"
+    ]
+   },
+   {
+    "n": "Fiori",
+    "w": [
+     "ORCHIDEA",
+     "TULIPANO",
+     "GIGLIO",
+     "GIRASOLE"
+    ]
+   },
+   {
+    "n": "Pizze",
+    "w": [
+     "DIAVOLA",
+     "CAPRICCIOSA",
+     "MARINARA",
+     "QUATTRO STAGIONI"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Segni zodiacali",
+    "w": [
+     "ARIETE",
+     "TORO",
+     "GEMELLI",
+     "BILANCIA"
+    ]
+   },
+   {
+    "n": "Pezzi degli scacchi",
+    "w": [
+     "RE",
+     "REGINA",
+     "ALFIERE",
+     "TORRE"
+    ]
+   },
+   {
+    "n": "Mobili",
+    "w": [
+     "ARMADIO",
+     "DIVANO",
+     "COMODINO",
+     "CREDENZA"
+    ]
+   },
+   {
+    "n": "Felini",
+    "w": [
+     "TIGRE",
+     "GHEPARDO",
+     "LINCE",
+     "PUMA"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Opere di Puccini",
+    "w": [
+     "TOSCA",
+     "TURANDOT",
+     "BOHÈME",
+     "MADAMA BUTTERFLY"
+    ]
+   },
+   {
+    "n": "Opere di Verdi",
+    "w": [
+     "AIDA",
+     "NABUCCO",
+     "RIGOLETTO",
+     "OTELLO"
+    ]
+   },
+   {
+    "n": "Fiumi italiani",
+    "w": [
+     "PO",
+     "ADIGE",
+     "TEVERE",
+     "ARNO"
+    ]
+   },
+   {
+    "n": "Laghi italiani",
+    "w": [
+     "GARDA",
+     "COMO",
+     "ISEO",
+     "TRASIMENO"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Formaggi",
+    "w": [
+     "GORGONZOLA",
+     "TALEGGIO",
+     "FONTINA",
+     "ASIAGO"
+    ]
+   },
+   {
+    "n": "Salumi",
+    "w": [
+     "SPECK",
+     "MORTADELLA",
+     "BRESAOLA",
+     "COPPA"
+    ]
+   },
+   {
+    "n": "Dolci",
+    "w": [
+     "TIRAMISÙ",
+     "CANNOLO",
+     "BABÀ",
+     "PANNA COTTA"
+    ]
+   },
+   {
+    "n": "Vini",
+    "w": [
+     "BAROLO",
+     "CHIANTI",
+     "AMARONE",
+     "LAMBRUSCO"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Pianeti",
+    "w": [
+     "MARTE",
+     "GIOVE",
+     "URANO",
+     "NETTUNO"
+    ]
+   },
+   {
+    "n": "Metalli",
+    "w": [
+     "FERRO",
+     "RAME",
+     "ZINCO",
+     "STAGNO"
+    ]
+   },
+   {
+    "n": "Gas nobili",
+    "w": [
+     "ELIO",
+     "NEON",
+     "ARGON",
+     "XENON"
+    ]
+   },
+   {
+    "n": "Pietre preziose",
+    "w": [
+     "RUBINO",
+     "ZAFFIRO",
+     "SMERALDO",
+     "DIAMANTE"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Sport con la racchetta",
+    "w": [
+     "TENNIS",
+     "BADMINTON",
+     "SQUASH",
+     "PADEL"
+    ]
+   },
+   {
+    "n": "Sport invernali",
+    "w": [
+     "SCI",
+     "BOB",
+     "SLITTINO",
+     "CURLING"
+    ]
+   },
+   {
+    "n": "Arti marziali",
+    "w": [
+     "JUDO",
+     "KARATE",
+     "TAEKWONDO",
+     "KUNG FU"
+    ]
+   },
+   {
+    "n": "Ruoli nel calcio",
+    "w": [
+     "PORTIERE",
+     "DIFENSORE",
+     "CENTROCAMPISTA",
+     "ATTACCANTE"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Strumenti ad arco",
+    "w": [
+     "VIOLINO",
+     "VIOLA",
+     "VIOLONCELLO",
+     "CONTRABBASSO"
+    ]
+   },
+   {
+    "n": "Strumenti a percussione",
+    "w": [
+     "TAMBURO",
+     "XILOFONO",
+     "TIMPANO",
+     "TRIANGOLO"
+    ]
+   },
+   {
+    "n": "Note musicali",
+    "w": [
+     "DO",
+     "MI",
+     "FA",
+     "SOL"
+    ]
+   },
+   {
+    "n": "Danze",
+    "w": [
+     "VALZER",
+     "TANGO",
+     "SALSA",
+     "TARANTELLA"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Divinità greche",
+    "w": [
+     "ZEUS",
+     "ATENA",
+     "APOLLO",
+     "ARES"
+    ]
+   },
+   {
+    "n": "Eroi dell'Iliade",
+    "w": [
+     "ACHILLE",
+     "ETTORE",
+     "PATROCLO",
+     "AIACE"
+    ]
+   },
+   {
+    "n": "Personaggi della Commedia dell'arte",
+    "w": [
+     "ARLECCHINO",
+     "PULCINELLA",
+     "COLOMBINA",
+     "BALANZONE"
+    ]
+   },
+   {
+    "n": "Nani di Biancaneve",
+    "w": [
+     "DOTTO",
+     "BRONTOLO",
+     "MAMMOLO",
+     "PISOLO"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Mezzi di trasporto",
+    "w": [
+     "TRENO",
+     "AEREO",
+     "NAVE",
+     "TRAM"
+    ]
+   },
+   {
+    "n": "Parti della casa",
+    "w": [
+     "CUCINA",
+     "SALOTTO",
+     "CANTINA",
+     "SOFFITTA"
+    ]
+   },
+   {
+    "n": "Utensili da cucina",
+    "w": [
+     "MESTOLO",
+     "PADELLA",
+     "COLINO",
+     "GRATTUGIA"
+    ]
+   },
+   {
+    "n": "Attrezzi da lavoro",
+    "w": [
+     "MARTELLO",
+     "CACCIAVITE",
+     "PINZA",
+     "TRAPANO"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Stagioni",
+    "w": [
+     "PRIMAVERA",
+     "ESTATE",
+     "AUTUNNO",
+     "INVERNO"
+    ]
+   },
+   {
+    "n": "Punti cardinali",
+    "w": [
+     "NORD",
+     "SUD",
+     "EST",
+     "OVEST"
+    ]
+   },
+   {
+    "n": "Mesi di 30 giorni",
+    "w": [
+     "APRILE",
+     "GIUGNO",
+     "SETTEMBRE",
+     "NOVEMBRE"
+    ]
+   },
+   {
+    "n": "Fenomeni meteo",
+    "w": [
+     "NEBBIA",
+     "GRANDINE",
+     "TEMPORALE",
+     "NEVE"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Regioni del nord",
+    "w": [
+     "PIEMONTE",
+     "LOMBARDIA",
+     "VENETO",
+     "LIGURIA"
+    ]
+   },
+   {
+    "n": "Regioni del sud",
+    "w": [
+     "CALABRIA",
+     "PUGLIA",
+     "CAMPANIA",
+     "BASILICATA"
+    ]
+   },
+   {
+    "n": "Isole italiane",
+    "w": [
+     "ELBA",
+     "CAPRI",
+     "ISCHIA",
+     "LAMPEDUSA"
+    ]
+   },
+   {
+    "n": "Montagne italiane",
+    "w": [
+     "CERVINO",
+     "MONTE ROSA",
+     "GRAN SASSO",
+     "MARMOLADA"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Lingue romanze",
+    "w": [
+     "ITALIANO",
+     "FRANCESE",
+     "SPAGNOLO",
+     "RUMENO"
+    ]
+   },
+   {
+    "n": "Lingue germaniche",
+    "w": [
+     "TEDESCO",
+     "INGLESE",
+     "OLANDESE",
+     "SVEDESE"
+    ]
+   },
+   {
+    "n": "Lingue slave",
+    "w": [
+     "RUSSO",
+     "POLACCO",
+     "CECO",
+     "CROATO"
+    ]
+   },
+   {
+    "n": "Monete",
+    "w": [
+     "EURO",
+     "DOLLARO",
+     "YEN",
+     "STERLINA"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Pittori",
+    "w": [
+     "GIOTTO",
+     "CARAVAGGIO",
+     "TIZIANO",
+     "BOTTICELLI"
+    ]
+   },
+   {
+    "n": "Scultori",
+    "w": [
+     "DONATELLO",
+     "BERNINI",
+     "CANOVA",
+     "CELLINI"
+    ]
+   },
+   {
+    "n": "Poeti",
+    "w": [
+     "PETRARCA",
+     "LEOPARDI",
+     "PASCOLI",
+     "UNGARETTI"
+    ]
+   },
+   {
+    "n": "Registi",
+    "w": [
+     "FELLINI",
+     "VISCONTI",
+     "ANTONIONI",
+     "PASOLINI"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Animali della fattoria",
+    "w": [
+     "MUCCA",
+     "MAIALE",
+     "PECORA",
+     "GALLINA"
+    ]
+   },
+   {
+    "n": "Animali della savana",
+    "w": [
+     "ZEBRA",
+     "GIRAFFA",
+     "IPPOPOTAMO",
+     "RINOCERONTE"
+    ]
+   },
+   {
+    "n": "Animali marini",
+    "w": [
+     "DELFINO",
+     "ORCA",
+     "MEDUSA",
+     "POLPO"
+    ]
+   },
+   {
+    "n": "Animali notturni",
+    "w": [
+     "GUFO",
+     "PIPISTRELLO",
+     "CIVETTA",
+     "TASSO"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Frutti di bosco",
+    "w": [
+     "MIRTILLO",
+     "LAMPONE",
+     "MORA",
+     "RIBES"
+    ]
+   },
+   {
+    "n": "Agrumi",
+    "w": [
+     "ARANCIA",
+     "LIMONE",
+     "MANDARINO",
+     "POMPELMO"
+    ]
+   },
+   {
+    "n": "Frutta tropicale",
+    "w": [
+     "ANANAS",
+     "MANGO",
+     "PAPAYA",
+     "COCCO"
+    ]
+   },
+   {
+    "n": "Frutta secca",
+    "w": [
+     "NOCE",
+     "NOCCIOLA",
+     "MANDORLA",
+     "PISTACCHIO"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Erbe aromatiche",
+    "w": [
+     "BASILICO",
+     "ROSMARINO",
+     "SALVIA",
+     "TIMO"
+    ]
+   },
+   {
+    "n": "Spezie",
+    "w": [
+     "PEPE",
+     "CANNELLA",
+     "NOCE MOSCATA",
+     "ZAFFERANO"
+    ]
+   },
+   {
+    "n": "Legumi",
+    "w": [
+     "CECI",
+     "LENTICCHIE",
+     "FAGIOLI",
+     "PISELLI"
+    ]
+   },
+   {
+    "n": "Cereali",
+    "w": [
+     "GRANO",
+     "RISO",
+     "ORZO",
+     "AVENA"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Pasta corta",
+    "w": [
+     "PENNE",
+     "RIGATONI",
+     "FUSILLI",
+     "ORECCHIETTE"
+    ]
+   },
+   {
+    "n": "Pasta lunga",
+    "w": [
+     "SPAGHETTI",
+     "LINGUINE",
+     "BUCATINI",
+     "TAGLIATELLE"
+    ]
+   },
+   {
+    "n": "Pasta ripiena",
+    "w": [
+     "TORTELLINI",
+     "RAVIOLI",
+     "AGNOLOTTI",
+     "CAPPELLETTI"
+    ]
+   },
+   {
+    "n": "Sughi",
+    "w": [
+     "RAGÙ",
+     "PESTO",
+     "AMATRICIANA",
+     "CARBONARA"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Città toscane",
+    "w": [
+     "FIRENZE",
+     "SIENA",
+     "LUCCA",
+     "PISA"
+    ]
+   },
+   {
+    "n": "Città siciliane",
+    "w": [
+     "PALERMO",
+     "CATANIA",
+     "SIRACUSA",
+     "TRAPANI"
+    ]
+   },
+   {
+    "n": "Città venete",
+    "w": [
+     "VERONA",
+     "PADOVA",
+     "VICENZA",
+     "TREVISO"
+    ]
+   },
+   {
+    "n": "Città pugliesi",
+    "w": [
+     "BARI",
+     "LECCE",
+     "TARANTO",
+     "BRINDISI"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Parti del corpo",
+    "w": [
+     "GOMITO",
+     "GINOCCHIO",
+     "CAVIGLIA",
+     "SPALLA"
+    ]
+   },
+   {
+    "n": "Organi",
+    "w": [
+     "CUORE",
+     "FEGATO",
+     "POLMONE",
+     "RENE"
+    ]
+   },
+   {
+    "n": "Ossa",
+    "w": [
+     "FEMORE",
+     "TIBIA",
+     "OMERO",
+     "STERNO"
+    ]
+   },
+   {
+    "n": "Sensi",
+    "w": [
+     "VISTA",
+     "UDITO",
+     "OLFATTO",
+     "TATTO"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Cose che si accendono",
+    "w": [
+     "LUCE",
+     "FUOCO",
+     "MOTORE",
+     "COMPUTER"
+    ]
+   },
+   {
+    "n": "Cose che si aprono",
+    "w": [
+     "PORTA",
+     "FINESTRA",
+     "OMBRELLO",
+     "LIBRO"
+    ]
+   },
+   {
+    "n": "Cose che si allacciano",
+    "w": [
+     "SCARPE",
+     "CINTURA",
+     "GREMBIULE",
+     "CASCO"
+    ]
+   },
+   {
+    "n": "Cose che si pelano",
+    "w": [
+     "PATATA",
+     "BANANA",
+     "CAROTA",
+     "MELA"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Social network",
+    "w": [
+     "FACEBOOK",
+     "INSTAGRAM",
+     "TIKTOK",
+     "LINKEDIN"
+    ]
+   },
+   {
+    "n": "Marche di auto italiane",
+    "w": [
+     "FIAT",
+     "FERRARI",
+     "LANCIA",
+     "MASERATI"
+    ]
+   },
+   {
+    "n": "Marche di moda italiane",
+    "w": [
+     "GUCCI",
+     "PRADA",
+     "ARMANI",
+     "VERSACE"
+    ]
+   },
+   {
+    "n": "Squadre di Serie A storiche",
+    "w": [
+     "JUVENTUS",
+     "INTER",
+     "MILAN",
+     "ROMA"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Mari d'Italia",
+    "w": [
+     "ADRIATICO",
+     "TIRRENO",
+     "IONIO",
+     "LIGURE"
+    ]
+   },
+   {
+    "n": "Oceani",
+    "w": [
+     "ATLANTICO",
+     "PACIFICO",
+     "INDIANO",
+     "ARTICO"
+    ]
+   },
+   {
+    "n": "Deserti",
+    "w": [
+     "SAHARA",
+     "GOBI",
+     "KALAHARI",
+     "ATACAMA"
+    ]
+   },
+   {
+    "n": "Catene montuose",
+    "w": [
+     "ALPI",
+     "APPENNINI",
+     "ANDE",
+     "PIRENEI"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Giochi di carte",
+    "w": [
+     "SCOPA",
+     "BRISCOLA",
+     "BURRACO",
+     "POKER"
+    ]
+   },
+   {
+    "n": "Giochi da tavolo",
+    "w": [
+     "MONOPOLI",
+     "RISIKO",
+     "SCARABEO",
+     "CLUEDO"
+    ]
+   },
+   {
+    "n": "Giochi da cortile",
+    "w": [
+     "NASCONDINO",
+     "CAMPANA",
+     "MOSCA CIECA",
+     "ACCHIAPPINO"
+    ]
+   },
+   {
+    "n": "Semi delle carte italiane",
+    "w": [
+     "COPPE",
+     "DENARI",
+     "SPADE",
+     "BASTONI"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Supereroi Marvel",
+    "w": [
+     "HULK",
+     "THOR",
+     "IRON MAN",
+     "SPIDER-MAN"
+    ]
+   },
+   {
+    "n": "Supereroi DC",
+    "w": [
+     "BATMAN",
+     "SUPERMAN",
+     "FLASH",
+     "AQUAMAN"
+    ]
+   },
+   {
+    "n": "Personaggi di Star Wars",
+    "w": [
+     "YODA",
+     "LEIA",
+     "CHEWBACCA",
+     "DARTH VADER"
+    ]
+   },
+   {
+    "n": "Maghi famosi",
+    "w": [
+     "MERLINO",
+     "GANDALF",
+     "SILENTE",
+     "HARRY POTTER"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Cose che hanno le ali",
+    "w": [
+     "AEREO",
+     "FARFALLA",
+     "ANGELO",
+     "MULINO A VENTO"
+    ]
+   },
+   {
+    "n": "Cose che hanno le ruote",
+    "w": [
+     "BICICLETTA",
+     "CARRIOLA",
+     "SKATEBOARD",
+     "PASSEGGINO"
+    ]
+   },
+   {
+    "n": "Cose che hanno i tasti",
+    "w": [
+     "PIANOFORTE",
+     "TELECOMANDO",
+     "TASTIERA",
+     "CALCOLATRICE"
+    ]
+   },
+   {
+    "n": "Cose che hanno le lancette",
+    "w": [
+     "OROLOGIO",
+     "SVEGLIA",
+     "BAROMETRO",
+     "TACHIMETRO"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Modi di servire il gelato",
+    "w": [
+     "CONO",
+     "COPPETTA",
+     "GHIACCIOLO",
+     "SEMIFREDDO"
+    ]
+   },
+   {
+    "n": "Tipi di caffè",
+    "w": [
+     "ESPRESSO",
+     "MACCHIATO",
+     "CORRETTO",
+     "RISTRETTO"
+    ]
+   },
+   {
+    "n": "Tipi di pane",
+    "w": [
+     "CIABATTA",
+     "ROSETTA",
+     "FOCACCIA",
+     "GRISSINO"
+    ]
+   },
+   {
+    "n": "Tipi di birra",
+    "w": [
+     "LAGER",
+     "STOUT",
+     "PILS",
+     "WEISS"
+    ]
+   }
+  ],
+  [
+   {
+    "n": "Mestieri con il camice",
+    "w": [
+     "MEDICO",
+     "FARMACISTA",
+     "CHIMICO",
+     "DENTISTA"
+    ]
+   },
+   {
+    "n": "Mestieri con l'uniforme",
+    "w": [
+     "POLIZIOTTO",
+     "POMPIERE",
+     "PILOTA",
+     "MARINAIO"
+    ]
+   },
+   {
+    "n": "Mestieri all'aperto",
+    "w": [
+     "GIARDINIERE",
+     "PASTORE",
+     "CONTADINO",
+     "PESCATORE"
+    ]
+   },
+   {
+    "n": "Mestieri artistici",
+    "w": [
+     "PITTORE",
+     "SCULTORE",
+     "ATTORE",
+     "BALLERINO"
+    ]
+   }
+  ]
+ ],
+ "bluff": [
+  {
+   "s": "Nel 1386 in Francia un ____ fu processato e giustiziato per omicidio.",
+   "a": "maiale",
+   "al": []
+  },
+  {
+   "s": "Il primo oggetto venduto su eBay fu un ____ rotto.",
+   "a": "puntatore laser",
+   "al": [
+    "laser"
+   ]
+  },
+  {
+   "s": "In Svizzera è vietato possedere un solo ____, perché si sentirebbe solo.",
+   "a": "porcellino d'India",
+   "al": [
+    "cavia",
+    "porcellino"
+   ]
+  },
+  {
+   "s": "Il nome originale di Google era ____.",
+   "a": "BackRub",
+   "al": [
+    "Back Rub"
+   ]
+  },
+  {
+   "s": "Gli astronauti dell'Apollo 11 non potevano permettersi un'assicurazione, così firmarono migliaia di ____.",
+   "a": "autografi",
+   "al": [
+    "autografo"
+   ]
+  },
+  {
+   "s": "Nell'antica Roma un colore molto costoso si otteneva da un tipo di ____.",
+   "a": "lumaca di mare",
+   "al": [
+    "murice",
+    "lumaca",
+    "mollusco"
+   ]
+  },
+  {
+   "s": "Il nome \"Lego\" viene dall'espressione danese che significa ____.",
+   "a": "gioca bene",
+   "al": [
+    "giocare bene",
+    "gioca bene"
+   ]
+  },
+  {
+   "s": "L'animale nazionale della Scozia è ____.",
+   "a": "l'unicorno",
+   "al": [
+    "unicorno"
+   ]
+  },
+  {
+   "s": "In Giappone esistono caffè dove si può passare il tempo con dei ____.",
+   "a": "gufi",
+   "al": [
+    "gufo",
+    "civette"
+   ]
+  },
+  {
+   "s": "Il cuore di una balenottera azzurra è grande più o meno come ____.",
+   "a": "un'automobile piccola",
+   "al": [
+    "automobile",
+    "auto",
+    "macchina",
+    "utilitaria"
+   ]
+  },
+  {
+   "s": "Il primo videogioco mai giocato nello spazio è stato ____.",
+   "a": "Tetris",
+   "al": []
+  },
+  {
+   "s": "Napoleone fu una volta attaccato da un'orda di ____.",
+   "a": "conigli",
+   "al": [
+    "coniglio"
+   ]
+  },
+  {
+   "s": "La Coca-Cola, nella sua prima ricetta, conteneva ____.",
+   "a": "cocaina",
+   "al": [
+    "coca",
+    "foglie di coca"
+   ]
+  },
+  {
+   "s": "La parola \"gelosia\" in italiano indica anche un tipo di ____.",
+   "a": "persiana",
+   "al": [
+    "tapparella",
+    "imposta"
+   ]
+  },
+  {
+   "s": "Il Monte Everest cresce ogni anno di circa ____.",
+   "a": "4 millimetri",
+   "al": [
+    "4 mm",
+    "qualche millimetro",
+    "pochi millimetri"
+   ]
+  },
+  {
+   "s": "Nel Medioevo in Europa si usava come anestetico anche ____.",
+   "a": "la mandragora",
+   "al": [
+    "mandragora"
+   ]
+  },
+  {
+   "s": "Le lontre di mare dormono tenendosi ____.",
+   "a": "per mano",
+   "al": [
+    "la mano",
+    "le zampe"
+   ]
+  },
+  {
+   "s": "Il primo gelato confezionato su stecco fu inventato per sbaglio da un bambino di ____ anni.",
+   "a": "11",
+   "al": [
+    "undici"
+   ]
+  },
+  {
+   "s": "Lo sciroppo d'acero più famoso viene dalla regione canadese del ____.",
+   "a": "Québec",
+   "al": [
+    "quebec"
+   ]
+  },
+  {
+   "s": "La città di Venezia poggia su milioni di pali di ____.",
+   "a": "legno",
+   "al": [
+    "larice",
+    "rovere",
+    "quercia"
+   ]
+  },
+  {
+   "s": "Il papà di Pinocchio, prima di diventare Geppetto nel libro, è soprannominato ____ dai ragazzi.",
+   "a": "Polendina",
+   "al": []
+  },
+  {
+   "s": "Il cane del presidente americano Franklin Roosevelt si chiamava ____.",
+   "a": "Fala",
+   "al": []
+  },
+  {
+   "s": "Nell'antica Roma i flamingo venivano mangiati soprattutto per la loro ____.",
+   "a": "lingua",
+   "al": [
+    "lingue"
+   ]
+  },
+  {
+   "s": "In Corea del Sud c'è la diffusa paura di morire a causa di un ____ acceso di notte.",
+   "a": "ventilatore",
+   "al": []
+  },
+  {
+   "s": "Il nome \"Wikipedia\" deriva dalla parola hawaiana \"wiki\", che significa ____.",
+   "a": "veloce",
+   "al": [
+    "rapido",
+    "svelto"
+   ]
+  },
+  {
+   "s": "Gli Oscar sono fatti di bronzo placcato d'oro, ma durante la Seconda guerra mondiale erano fatti di ____.",
+   "a": "gesso",
+   "al": [
+    "gesso dipinto"
+   ]
+  },
+  {
+   "s": "Il primo prodotto venduto con il codice a barre fu un pacchetto di ____.",
+   "a": "gomme da masticare",
+   "al": [
+    "chewing gum",
+    "gomme",
+    "gomma da masticare"
+   ]
+  },
+  {
+   "s": "Gli astronauti sulla Stazione spaziale non possono piangere bene perché le lacrime ____.",
+   "a": "non cadono",
+   "al": [
+    "restano sugli occhi",
+    "galleggiano"
+   ]
+  },
+  {
+   "s": "Il nome del colore \"magenta\" viene da una ____.",
+   "a": "battaglia",
+   "al": [
+    "battaglia di Magenta"
+   ]
+  },
+  {
+   "s": "La carota originariamente non era arancione, ma ____.",
+   "a": "viola",
+   "al": [
+    "viola o gialla",
+    "violacea"
+   ]
+  },
+  {
+   "s": "Il primo ristorante a portare la pizza negli Stati Uniti aprì a ____ nel 1905.",
+   "a": "New York",
+   "al": []
+  },
+  {
+   "s": "La forchetta arrivò a Venezia grazie a una principessa ____.",
+   "a": "bizantina",
+   "al": [
+    "greca",
+    "di Bisanzio"
+   ]
+  },
+  {
+   "s": "Nel 1945 un pollo americano visse 18 mesi senza ____.",
+   "a": "testa",
+   "al": [
+    "la testa"
+   ]
+  },
+  {
+   "s": "L'espressione \"fare il portoghese\" nascerebbe da un fatto avvenuto in un ____ di Roma.",
+   "a": "teatro",
+   "al": []
+  },
+  {
+   "s": "Il Tour de France del 1904 fu segnato da corridori che prendevano il ____.",
+   "a": "treno",
+   "al": []
+  },
+  {
+   "s": "I panda passano fino a ____ ore al giorno a mangiare.",
+   "a": "14",
+   "al": [
+    "quattordici",
+    "12",
+    "16"
+   ]
+  },
+  {
+   "s": "Il pianeta Urano fu inizialmente chiamato dal suo scopritore \"Stella di ____\".",
+   "a": "Giorgio",
+   "al": [
+    "re Giorgio",
+    "George"
+   ]
+  },
+  {
+   "s": "Il dentifricio nell'antico Egitto si faceva anche con ____.",
+   "a": "gusci d'uovo",
+   "al": [
+    "uova",
+    "gusci",
+    "cenere"
+   ]
+  },
+  {
+   "s": "Nei primi anni del Novecento un farmaco chiamato ____ veniva venduto in farmacia come cura per la tosse.",
+   "a": "eroina",
+   "al": []
+  },
+  {
+   "s": "La regina Elisabetta II aveva una passione per i cani di razza ____.",
+   "a": "corgi",
+   "al": [
+    "corgi gallese"
+   ]
+  },
+  {
+   "s": "La parola \"ciao\" deriva dal veneziano \"s'ciavo\", che significa ____.",
+   "a": "schiavo",
+   "al": [
+    "servo",
+    "sono tuo schiavo"
+   ]
+  },
+  {
+   "s": "Un gruppo di fenicotteri in inglese si chiama ____.",
+   "a": "flamboyance",
+   "al": []
+  },
+  {
+   "s": "L'inventore della bottiglia di Pringles chiese di essere sepolto in ____.",
+   "a": "un tubo di Pringles",
+   "al": [
+    "tubo di Pringles",
+    "barattolo",
+    "confezione di Pringles"
+   ]
+  },
+  {
+   "s": "In Svezia esiste un hotel costruito interamente di ____ che viene ricostruito ogni anno.",
+   "a": "ghiaccio",
+   "al": [
+    "neve"
+   ]
+  },
+  {
+   "s": "Il fiume Amazzoni non ha nemmeno un ____ lungo tutto il suo corso principale.",
+   "a": "ponte",
+   "al": []
+  },
+  {
+   "s": "Le prime palline da golf erano fatte di legno, poi di cuoio riempito di ____.",
+   "a": "piume",
+   "al": [
+    "piume d'oca"
+   ]
+  }
+ ],
+ "impostor": [
+  [
+   "Pizza",
+   "Focaccia"
+  ],
+  [
+   "Spiaggia",
+   "Piscina"
+  ],
+  [
+   "Treno",
+   "Metropolitana"
+  ],
+  [
+   "Chitarra",
+   "Violino"
+  ],
+  [
+   "Gatto",
+   "Tigre"
+  ],
+  [
+   "Caffè",
+   "Tè"
+  ],
+  [
+   "Natale",
+   "Capodanno"
+  ],
+  [
+   "Ospedale",
+   "Farmacia"
+  ],
+  [
+   "Mare",
+   "Lago"
+  ],
+  [
+   "Montagna",
+   "Collina"
+  ],
+  [
+   "Neve",
+   "Grandine"
+  ],
+  [
+   "Sole",
+   "Luna"
+  ],
+  [
+   "Pioggia",
+   "Doccia"
+  ],
+  [
+   "Cane",
+   "Lupo"
+  ],
+  [
+   "Cavallo",
+   "Asino"
+  ],
+  [
+   "Leone",
+   "Tigre"
+  ],
+  [
+   "Delfino",
+   "Squalo"
+  ],
+  [
+   "Ape",
+   "Vespa"
+  ],
+  [
+   "Farfalla",
+   "Falena"
+  ],
+  [
+   "Gallina",
+   "Anatra"
+  ],
+  [
+   "Topo",
+   "Criceto"
+  ],
+  [
+   "Pinguino",
+   "Foca"
+  ],
+  [
+   "Elefante",
+   "Rinoceronte"
+  ],
+  [
+   "Pizza",
+   "Piadina"
+  ],
+  [
+   "Pasta",
+   "Riso"
+  ],
+  [
+   "Gelato",
+   "Sorbetto"
+  ],
+  [
+   "Cioccolato",
+   "Nutella"
+  ],
+  [
+   "Panettone",
+   "Pandoro"
+  ],
+  [
+   "Vino",
+   "Birra"
+  ],
+  [
+   "Latte",
+   "Yogurt"
+  ],
+  [
+   "Mela",
+   "Pera"
+  ],
+  [
+   "Arancia",
+   "Mandarino"
+  ],
+  [
+   "Fragola",
+   "Ciliegia"
+  ],
+  [
+   "Pomodoro",
+   "Peperone"
+  ],
+  [
+   "Patata",
+   "Carota"
+  ],
+  [
+   "Hamburger",
+   "Panino"
+  ],
+  [
+   "Sushi",
+   "Sashimi"
+  ],
+  [
+   "Torta",
+   "Crostata"
+  ],
+  [
+   "Medico",
+   "Infermiere"
+  ],
+  [
+   "Cuoco",
+   "Cameriere"
+  ],
+  [
+   "Pilota",
+   "Hostess"
+  ],
+  [
+   "Insegnante",
+   "Preside"
+  ],
+  [
+   "Poliziotto",
+   "Carabiniere"
+  ],
+  [
+   "Avvocato",
+   "Giudice"
+  ],
+  [
+   "Idraulico",
+   "Elettricista"
+  ],
+  [
+   "Calciatore",
+   "Allenatore"
+  ],
+  [
+   "Cantante",
+   "Ballerino"
+  ],
+  [
+   "Pittore",
+   "Scultore"
+  ],
+  [
+   "Scuola",
+   "Università"
+  ],
+  [
+   "Ospedale",
+   "Ambulatorio"
+  ],
+  [
+   "Chiesa",
+   "Cattedrale"
+  ],
+  [
+   "Museo",
+   "Galleria"
+  ],
+  [
+   "Cinema",
+   "Teatro"
+  ],
+  [
+   "Ristorante",
+   "Pizzeria"
+  ],
+  [
+   "Bar",
+   "Pub"
+  ],
+  [
+   "Supermercato",
+   "Mercato"
+  ],
+  [
+   "Stazione",
+   "Aeroporto"
+  ],
+  [
+   "Biblioteca",
+   "Libreria"
+  ],
+  [
+   "Aereo",
+   "Elicottero"
+  ],
+  [
+   "Nave",
+   "Traghetto"
+  ],
+  [
+   "Bicicletta",
+   "Monopattino"
+  ],
+  [
+   "Moto",
+   "Scooter"
+  ],
+  [
+   "Autobus",
+   "Tram"
+  ],
+  [
+   "Calcio",
+   "Rugby"
+  ],
+  [
+   "Tennis",
+   "Ping pong"
+  ],
+  [
+   "Basket",
+   "Pallavolo"
+  ],
+  [
+   "Nuoto",
+   "Tuffi"
+  ],
+  [
+   "Sci",
+   "Snowboard"
+  ],
+  [
+   "Pianoforte",
+   "Organo"
+  ],
+  [
+   "Chitarra",
+   "Basso"
+  ],
+  [
+   "Tromba",
+   "Sassofono"
+  ],
+  [
+   "Batteria",
+   "Tamburo"
+  ],
+  [
+   "Microfono",
+   "Altoparlante"
+  ],
+  [
+   "Telefono",
+   "Tablet"
+  ],
+  [
+   "Computer",
+   "Televisore"
+  ],
+  [
+   "Lavatrice",
+   "Lavastoviglie"
+  ],
+  [
+   "Frigorifero",
+   "Congelatore"
+  ],
+  [
+   "Forno",
+   "Microonde"
+  ],
+  [
+   "Letto",
+   "Divano"
+  ],
+  [
+   "Sedia",
+   "Sgabello"
+  ],
+  [
+   "Tavolo",
+   "Scrivania"
+  ],
+  [
+   "Armadio",
+   "Cassettiera"
+  ],
+  [
+   "Lampada",
+   "Candela"
+  ],
+  [
+   "Matrimonio",
+   "Fidanzamento"
+  ],
+  [
+   "Compleanno",
+   "Anniversario"
+  ],
+  [
+   "Halloween",
+   "Carnevale"
+  ],
+  [
+   "Pasqua",
+   "Natale"
+  ],
+  [
+   "Vacanza",
+   "Gita"
+  ],
+  [
+   "Re",
+   "Principe"
+  ],
+  [
+   "Castello",
+   "Palazzo"
+  ],
+  [
+   "Drago",
+   "Dinosauro"
+  ],
+  [
+   "Fantasma",
+   "Zombie"
+  ],
+  [
+   "Strega",
+   "Fata"
+  ],
+  [
+   "Pirata",
+   "Corsaro"
+  ],
+  [
+   "Cowboy",
+   "Sceriffo"
+  ],
+  [
+   "Ninja",
+   "Samurai"
+  ],
+  [
+   "Astronauta",
+   "Alieno"
+  ],
+  [
+   "Robot",
+   "Cyborg"
+  ],
+  [
+   "Ombrello",
+   "Impermeabile"
+  ],
+  [
+   "Occhiali",
+   "Lenti a contatto"
+  ],
+  [
+   "Cappello",
+   "Berretto"
+  ],
+  [
+   "Guanti",
+   "Sciarpa"
+  ],
+  [
+   "Scarpe",
+   "Stivali"
+  ],
+  [
+   "Orologio",
+   "Sveglia"
+  ],
+  [
+   "Libro",
+   "Giornale"
+  ],
+  [
+   "Penna",
+   "Matita"
+  ],
+  [
+   "Zaino",
+   "Valigia"
+  ],
+  [
+   "Chiave",
+   "Lucchetto"
+  ],
+  [
+   "Caffè",
+   "Cappuccino"
+  ],
+  [
+   "Spiaggia",
+   "Deserto"
+  ],
+  [
+   "Foresta",
+   "Giungla"
+  ],
+  [
+   "Fiume",
+   "Cascata"
+  ],
+  [
+   "Isola",
+   "Penisola"
+  ],
+  [
+   "Roma",
+   "Milano"
+  ],
+  [
+   "Parigi",
+   "Londra"
+  ],
+  [
+   "Venezia",
+   "Amsterdam"
+  ],
+  [
+   "Italia",
+   "Spagna"
+  ],
+  [
+   "Giappone",
+   "Cina"
+  ]
+ ],
+ "categories": [
+  "Nome",
+  "Città",
+  "Animale",
+  "Cosa",
+  "Frutta o verdura",
+  "Mestiere",
+  "Paese",
+  "Marca",
+  "Fiume",
+  "Monte o vulcano",
+  "Cantante",
+  "Attore o attrice",
+  "Sport",
+  "Strumento musicale",
+  "Film",
+  "Personaggio storico",
+  "Piatto o cibo",
+  "Bevanda",
+  "Colore",
+  "Parte del corpo",
+  "Oggetto di casa",
+  "Capo d'abbigliamento",
+  "Squadra di calcio",
+  "Calciatore",
+  "Scrittore",
+  "Pittore",
+  "Pianta o fiore",
+  "Uccello",
+  "Pesce",
+  "Insetto",
+  "Regione o provincia italiana",
+  "Capitale",
+  "Parola inglese",
+  "Verbo",
+  "Aggettivo",
+  "Cosa che si trova in cucina",
+  "Cosa che si porta in vacanza",
+  "Mezzo di trasporto",
+  "Malattia",
+  "Supereroe o personaggio",
+  "Videogioco",
+  "Gioco",
+  "Cartone animato",
+  "Lingua",
+  "Formaggio",
+  "Dolce",
+  "Nome di cane",
+  "Cosa che fa paura",
+  "Negozio",
+  "Materia scolastica"
+ ],
+ "letters": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "F",
+  "G",
+  "L",
+  "M",
+  "N",
+  "P",
+  "R",
+  "S",
+  "T",
+  "V"
+ ],
+ "wordle": [
+  "CARTA",
+  "MONTE",
+  "PIANO",
+  "LIBRO",
+  "SEDIA",
+  "PORTA",
+  "TRENO",
+  "FIUME",
+  "NOTTE",
+  "CUORE",
+  "ACQUA",
+  "ALBUM",
+  "ALTRO",
+  "AMICO",
+  "AMORE",
+  "ANIMA",
+  "BAGNO",
+  "BANCA",
+  "BARCA",
+  "BASSO",
+  "BELLO",
+  "BIRRA",
+  "BOCCA",
+  "BORDO",
+  "BRAVO",
+  "BREVE",
+  "BUONO",
+  "CALDO",
+  "CAMPO",
+  "CANTO",
+  "CARNE",
+  "CARTE",
+  "CAUSA",
+  "CENTO",
+  "CERTO",
+  "CIELO",
+  "CLIMA",
+  "COLPO",
+  "CONTO",
+  "CORPO",
+  "CORSA",
+  "CORSO",
+  "COSTA",
+  "CREMA",
+  "DANNO",
+  "DENTE",
+  "DIECI",
+  "DISCO",
+  "DOLCE",
+  "DONNA",
+  "EPOCA",
+  "ESAME",
+  "FALSO",
+  "FESTA",
+  "FIORE",
+  "FONDO",
+  "FORMA",
+  "FORNO",
+  "FORTE",
+  "FORZA",
+  "FRASE",
+  "FUOCO",
+  "GENTE",
+  "GIOCO",
+  "GIOIA",
+  "GRADO",
+  "GRANO",
+  "GUSTO",
+  "ISOLA",
+  "LARGO",
+  "LATTE",
+  "LEGGE",
+  "LEGNO",
+  "LETTO",
+  "LIBRI",
+  "LINEA",
+  "LUNGO",
+  "MADRE",
+  "MAGIA",
+  "MAPPA",
+  "MARZO",
+  "MEDIO",
+  "METRO",
+  "MEZZO",
+  "MILLE",
+  "MONDO",
+  "MORTE",
+  "MUSEO",
+  "NONNA",
+  "NONNO",
+  "NORMA",
+  "NUOVO",
+  "OMBRA",
+  "OPERA",
+  "PADRE",
+  "PAESE",
+  "PALCO",
+  "PALLA",
+  "PANCA",
+  "PARCO",
+  "PARTE",
+  "PASSO",
+  "PAURA",
+  "PELLE",
+  "PESCE",
+  "PEZZO",
+  "PIEDE",
+  "PIENO",
+  "PISTA",
+  "PIZZA",
+  "POETA",
+  "PONTE",
+  "PORTO",
+  "POSTA",
+  "POSTO",
+  "PRATO",
+  "PRIMO",
+  "PROVA",
+  "PUNTO",
+  "RADIO",
+  "REGNO",
+  "RESTO",
+  "RICCO",
+  "RITMO",
+  "ROSSO",
+  "RUOLO",
+  "SACCO",
+  "SALTO",
+  "SANTO",
+  "SCALA",
+  "SCENA",
+  "SCOPO",
+  "SEGNO",
+  "SENSO",
+  "SERIE",
+  "SETTE",
+  "SFIDA",
+  "SOGNO",
+  "SOLDI",
+  "SONNO",
+  "SOPRA",
+  "SORTE",
+  "SPESA",
+  "SPORT",
+  "STILE",
+  "SUONO",
+  "TARDI",
+  "TASSA",
+  "TEMPO",
+  "TERRA",
+  "TESTA",
+  "TESTO",
+  "TORRE",
+  "TORTA",
+  "TRAMA",
+  "TURNO",
+  "UNICO",
+  "UTILE",
+  "VENTO",
+  "VERDE",
+  "VETRO",
+  "VIDEO",
+  "VISTA",
+  "VOLTO",
+  "VUOTO",
+  "ZUPPA",
+  "BANDA",
+  "CALMA",
+  "CANNA",
+  "CARRO",
+  "COPPA",
+  "CUOCO",
+  "DRAGO",
+  "FOLLA",
+  "FRENO",
+  "GALLO",
+  "GATTO",
+  "GOMMA",
+  "GUIDA",
+  "LAMPO",
+  "LARGA",
+  "MAREA",
+  "MELMA",
+  "MENTA",
+  "MIELE",
+  "MOSCA",
+  "OLIVA",
+  "PALMA",
+  "PANNA",
+  "PERLA",
+  "PIUMA",
+  "POLLO",
+  "RAGNO",
+  "RAMPA",
+  "RENNA",
+  "ROCCA",
+  "RUOTA",
+  "SALSA",
+  "SERPE",
+  "SPADA",
+  "STUFA",
+  "TAZZA",
+  "TIGRE",
+  "TROTA",
+  "VALLE",
+  "VASCA",
+  "VERME",
+  "ZEBRA",
+  "ZAINO",
+  "AEREO",
+  "AGLIO",
+  "AMACA",
+  "ANSIA",
+  "ARENA",
+  "ARIDO",
+  "ASILO",
+  "ASINO",
+  "ASTRO",
+  "ATOMO",
+  "BACIO",
+  "BAFFI",
+  "BALLO",
+  "BARBA",
+  "BASTA",
+  "BECCO",
+  "BOSCO",
+  "BORSA",
+  "BOTTE",
+  "BRACE",
+  "BRANO",
+  "BRINA",
+  "BRUCO",
+  "BUSTA",
+  "CACAO",
+  "CALCE",
+  "CALDA",
+  "CANNE",
+  "CAPRA",
+  "CASSA",
+  "CEDRO",
+  "CERVO",
+  "CESTO",
+  "CIGNO",
+  "CINTA",
+  "CIRCO",
+  "CLOWN",
+  "COLLE",
+  "COLLO",
+  "CONCA",
+  "CONTE",
+  "CORDA",
+  "CORNO",
+  "CORTE",
+  "COZZA",
+  "CREPA",
+  "CROCE",
+  "CURVA",
+  "DARDO",
+  "DIETA",
+  "DITTA",
+  "DOSSO",
+  "DUOMO",
+  "EBANO",
+  "FARRO",
+  "FATTO",
+  "FERRO",
+  "FIABA",
+  "FICHI",
+  "FIERA",
+  "FIOCO",
+  "FOLLE",
+  "FONTE",
+  "FRATE",
+  "FUNGO",
+  "GAMBA",
+  "GRIDO",
+  "LATTA",
+  "LEONE",
+  "LISTA",
+  "MAGRO",
+  "MANGO",
+  "MANTO",
+  "MARMO",
+  "MASSO",
+  "MATTO",
+  "MERLO",
+  "MESSA",
+  "MIRTO",
+  "MORSO",
+  "MUCCA",
+  "NERVO",
+  "ORATA",
+  "PANNO",
+  "PASTA",
+  "PATTO",
+  "PERNO",
+  "PESCA",
+  "POLSO",
+  "PRETE",
+  "PUGNO",
+  "QUOTA",
+  "RAZZO",
+  "ROTTA",
+  "SASSO",
+  "SAUNA",
+  "SCUDO",
+  "SECCO",
+  "SELLA",
+  "SIEPE",
+  "SPINA",
+  "TACCO",
+  "TALPA",
+  "TENDA",
+  "TORSO",
+  "TRAVE",
+  "VERSO",
+  "VIALE",
+  "VIGNA",
+  "VILLA",
+  "VIOLA",
+  "VOLPE",
+  "ZAPPA"
+ ],
+ "datasets": [
+  {
+   "id": "peak",
+   "higher": "Quale montagna è più alta?",
+   "order": "Dalla più alta alla più bassa",
+   "unit": "m",
+   "minRatio": 1.06,
+   "minDiff": 0,
+   "format": null,
+   "items": [
+    [
+     "Everest",
+     8849
+    ],
+    [
+     "K2",
+     8611
+    ],
+    [
+     "Aconcagua",
+     6961
+    ],
+    [
+     "Denali",
+     6190
+    ],
+    [
+     "Kilimanjaro",
+     5895
+    ],
+    [
+     "Elbrus",
+     5642
+    ],
+    [
+     "Monte Bianco",
+     4806
+    ],
+    [
+     "Monte Rosa",
+     4634
+    ],
+    [
+     "Cervino",
+     4478
+    ],
+    [
+     "Fuji",
+     3776
+    ],
+    [
+     "Etna",
+     3357
+    ],
+    [
+     "Olimpo",
+     2918
+    ],
+    [
+     "Vesuvio",
+     1281
+    ],
+    [
+     "Kangchenjunga",
+     8586
+    ],
+    [
+     "Lhotse",
+     8516
+    ],
+    [
+     "Ararat",
+     5137
+    ],
+    [
+     "Monte Kenya",
+     5199
+    ],
+    [
+     "Massiccio Vinson",
+     4892
+    ],
+    [
+     "Kosciuszko",
+     2228
+    ],
+    [
+     "Teide",
+     3715
+    ],
+    [
+     "Mulhacén",
+     3479
+    ],
+    [
+     "Grossglockner",
+     3798
+    ],
+    [
+     "Zugspitze",
+     2962
+    ],
+    [
+     "Gran Paradiso",
+     4061
+    ],
+    [
+     "Marmolada",
+     3343
+    ],
+    [
+     "Corno Grande (Gran Sasso)",
+     2912
+    ],
+    [
+     "Stromboli",
+     924
+    ],
+    [
+     "Monte Amiata",
+     1738
+    ],
+    [
+     "Ben Nevis",
+     1345
+    ],
+    [
+     "Chimborazo",
+     6263
+    ],
+    [
+     "Popocatépetl",
+     5426
+    ],
+    [
+     "Mont Ventoux",
+     1909
+    ],
+    [
+     "Monte Cimone",
+     2165
+    ],
+    [
+     "Monte Terminillo",
+     2217
+    ]
+   ]
+  },
+  {
+   "id": "river",
+   "higher": "Quale fiume è più lungo?",
+   "order": "Dal più lungo al più corto",
+   "unit": "km",
+   "minRatio": 1.15,
+   "minDiff": 0,
+   "format": null,
+   "items": [
+    [
+     "Nilo",
+     6650
+    ],
+    [
+     "Yangtze",
+     6300
+    ],
+    [
+     "Mississippi",
+     3730
+    ],
+    [
+     "Volga",
+     3530
+    ],
+    [
+     "Danubio",
+     2850
+    ],
+    [
+     "Reno",
+     1230
+    ],
+    [
+     "Loira",
+     1006
+    ],
+    [
+     "Senna",
+     777
+    ],
+    [
+     "Po",
+     652
+    ],
+    [
+     "Tevere",
+     405
+    ],
+    [
+     "Tamigi",
+     346
+    ],
+    [
+     "Arno",
+     241
+    ],
+    [
+     "Congo",
+     4700
+    ],
+    [
+     "Niger",
+     4180
+    ],
+    [
+     "Mekong",
+     4350
+    ],
+    [
+     "Gange",
+     2525
+    ],
+    [
+     "Indo",
+     3180
+    ],
+    [
+     "Ebro",
+     930
+    ],
+    [
+     "Rodano",
+     812
+    ],
+    [
+     "Elba",
+     1094
+    ],
+    [
+     "Vistola",
+     1047
+    ],
+    [
+     "Dnepr",
+     2201
+    ],
+    [
+     "Garonna",
+     529
+    ],
+    [
+     "Tago",
+     1007
+    ],
+    [
+     "Adige",
+     410
+    ],
+    [
+     "Piave",
+     220
+    ],
+    [
+     "Ticino",
+     248
+    ],
+    [
+     "Amur",
+     2824
+    ],
+    [
+     "Murray",
+     2508
+    ],
+    [
+     "Zambesi",
+     2574
+    ],
+    [
+     "Yukon",
+     3185
+    ]
+   ]
+  },
+  {
+   "id": "year",
+   "higher": "Quale evento è più recente?",
+   "order": "Dal più recente al più antico",
+   "unit": "",
+   "minRatio": 1.15,
+   "minDiff": 15.0,
+   "format": "year",
+   "items": [
+    [
+     "Fondazione di Roma",
+     -753
+    ],
+    [
+     "Caduta dell'Impero romano d'Occidente",
+     476
+    ],
+    [
+     "Stampa a caratteri mobili di Gutenberg",
+     1455
+    ],
+    [
+     "Arrivo di Colombo in America",
+     1492
+    ],
+    [
+     "Rivoluzione francese",
+     1789
+    ],
+    [
+     "Unità d'Italia",
+     1861
+    ],
+    [
+     "Affondamento del Titanic",
+     1912
+    ],
+    [
+     "Scoperta della penicillina",
+     1928
+    ],
+    [
+     "Primo uomo sulla Luna",
+     1969
+    ],
+    [
+     "Caduta del muro di Berlino",
+     1989
+    ],
+    [
+     "Arrivo dell'euro in tasca",
+     2002
+    ],
+    [
+     "Primo iPhone",
+     2007
+    ],
+    [
+     "Battaglia di Waterloo",
+     1815
+    ],
+    [
+     "Breccia di Porta Pia",
+     1870
+    ],
+    [
+     "Inizio della Prima guerra mondiale",
+     1914
+    ],
+    [
+     "Fine della Seconda guerra mondiale",
+     1945
+    ],
+    [
+     "Nascita della Repubblica italiana",
+     1946
+    ],
+    [
+     "Nascita di Dante",
+     1265
+    ],
+    [
+     "Morte di Giulio Cesare",
+     -44
+    ],
+    [
+     "Battaglia di Lepanto",
+     1571
+    ],
+    [
+     "Rivoluzione russa",
+     1917
+    ],
+    [
+     "Primo volo dei fratelli Wright",
+     1903
+    ],
+    [
+     "Primo Mondiale di calcio",
+     1930
+    ],
+    [
+     "Prime Olimpiadi moderne",
+     1896
+    ],
+    [
+     "Peste nera in Europa",
+     1347
+    ],
+    [
+     "Incoronazione di Carlo Magno",
+     800
+    ],
+    [
+     "Prima crociata",
+     1096
+    ],
+    [
+     "Magna Carta",
+     1215
+    ],
+    [
+     "Sacco di Roma dei Lanzichenecchi",
+     1527
+    ],
+    [
+     "Lancio dello Sputnik",
+     1957
+    ],
+    [
+     "Attentato alle Torri Gemelle",
+     2001
+    ],
+    [
+     "Nascita di Mozart",
+     1756
+    ],
+    [
+     "Dichiarazione d'indipendenza americana",
+     1776
+    ],
+    [
+     "Eruzione del Vesuvio che distrusse Pompei",
+     79
+    ],
+    [
+     "Nascita di Leonardo da Vinci",
+     1452
+    ],
+    [
+     "Fondazione di Google",
+     1998
+    ],
+    [
+     "Invenzione del telefono di Bell",
+     1876
+    ],
+    [
+     "Concilio di Trento (inizio)",
+     1545
+    ]
+   ]
+  }
+ ]
+}

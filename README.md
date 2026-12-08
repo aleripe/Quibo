@@ -62,6 +62,12 @@ L'host compone la partita nella lobby: sceglie i round (modalità + numero di sf
 
 Le sfide le **genera l'host** e le manda intere (senza soluzione, tranne i rompicapo); le modalità sociali hanno una seconda fase (voto o scommessa) e l'Impostore riceve la parola in un messaggio privato.
 
+## Lingue
+
+- **Interfaccia**: segue la lingua del telefono. I testi stanno in `lib/l10n/app_<lingua>.arb` (template: `app_it.arb`); per una nuova lingua basta aggiungere il file ARB.
+- **Contenuti**: li sceglie l'host in lobby, per partita. Stanno in `assets/content/<lingua>/` (`strings.json`, `pack.json`, `geo.json`, `words5.txt`) e vanno registrati in `contentLanguages` (`lib/game/content/pack.dart`). Le modalità senza contenuti in quella lingua vengono nascoste.
+- Oggi: italiano completo; inglese completo per interfaccia, geografia, rompicapo, Più o meno, In ordine, Impostore e Nomi cose città.
+
 ## Dati
 
 I dati geografici si rigenerano con gli script in `tool/` (`geo.js`, `gen_geo.py`, `curate.py`) a partire da pacchetti npm con licenza aperta: GeoNames (CC BY 4.0) per le città, Natural Earth (pubblico dominio) per confini e sagome, flag-icons (MIT) per le bandiere, i18n-iso-countries (MIT) per i nomi. Popolazione e superficie dei paesi sono curati a mano in `tool/curate.py`.

@@ -68,6 +68,8 @@ Challenge generateChallenge(GameMode mode, GenContext g) => switch (mode) {
       GameMode.wordle => _wordle(g),
       GameMode.memory => _memory(g),
       GameMode.jigsaw => _jigsaw(g),
+      GameMode.slide => _slide(g),
+      GameMode.simon => _simon(g),
       GameMode.bluff => _bluff(g),
       GameMode.impostor => _impostor(g),
       GameMode.wager => _estimate(g, GameMode.wager),
@@ -421,6 +423,42 @@ Challenge _jigsaw(GenContext g) {
     timeMs: n == 3 ? 120000 : 180000,
   );
 }
+
+/// Gioco del 15 (o dell'8): si mescola con mosse casuali partendo dalla soluzione,
+/// così lo schema è sempre risolvibile.
+Challenge _slide(GenContext g) {
+  final n = g.rng.nextInt(5) < 3 ? 3 : 4;
+  final tiles = List.generate(n * n, (i) => (i + 1) % (n * n)); // 0 = casella vuota, in fondo
+  var empty = n * n - 1;
+  var prev = -1;
+  for (var k = 0; k < (n == 3 ? 120 : 200); k++) {
+    final r = empty ~/ n, c = empty % n;
+    final moves = [
+      if (r > 0) empty - n,
+      if (r < n - 1) empty + n,
+      if (c > 0) empty - 1,
+      if (c < n - 1) empty + 1,
+    ]..remove(prev);
+    final m = moves[g.rng.nextInt(moves.length)];
+    tiles[empty] = tiles[m];
+    tiles[m] = 0;
+    prev = empty;
+    empty = m;
+  }
+  return Challenge(
+    mode: GameMode.slide,
+    prompt: 'Rimetti in ordine i numeri',
+    visual: {'type': 'slide', 'n': n, 'tiles': tiles},
+    timeMs: n == 3 ? 120000 : 240000,
+  );
+}
+
+Challenge _simon(GenContext g) => Challenge(
+      mode: GameMode.simon,
+      prompt: 'Ripeti la sequenza',
+      visual: {'type': 'simon', 'seed': g.rng.nextInt(1 << 30)},
+      timeMs: 150000,
+    );
 
 // ------------------------------------------------------------------ sociali
 

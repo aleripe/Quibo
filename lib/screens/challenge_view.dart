@@ -146,6 +146,8 @@ class ChallengeView extends StatelessWidget {
           'wordle' => WordleGame(key: ValueKey(s.seq), s: s, c: c),
           'memory' => MemoryGame(key: ValueKey(s.seq), s: s, c: c),
           'jigsaw' => JigsawGame(key: ValueKey(s.seq), s: s, c: c),
+          'slide' => SlideGame(key: ValueKey(s.seq), s: s, c: c),
+          'simon' => SimonGame(key: ValueKey(s.seq), s: s, c: c),
           _ => ConnectionsGame(key: ValueKey(s.seq), s: s, c: c),
         };
       case AnswerKind.categories:

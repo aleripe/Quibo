@@ -55,7 +55,7 @@ L'host compone la partita nella lobby: sceglie i round (modalità + numero di sf
 | Parole | Chi sono? (53) | Testo; 5 indizi progressivi, meno indizi = più punti |
 | Parole | Connessioni (29), Parola segreta (~320) | Rompicapo risolto sul proprio telefono |
 | Parole | Nomi, cose, città (50 categorie) | Testo per categoria, verifica dell'host |
-| Rompicapo | Memory (7 temi, 8 o 10 coppie), Puzzle (immagini generate, 3×3 o 4×4) | Sul proprio telefono: vince chi usa meno mosse, poi chi è più veloce |
+| Rompicapo | Memory (7 temi, 8 o 10 coppie), Puzzle (immagini generate, 3×3 o 4×4), Gioco del 15 (3×3 o 4×4), Simon | Sul proprio telefono: vince chi usa meno mosse, poi chi è più veloce |
 | Sociali | Bluff (46) | Si scrive una bugia, poi si vota la verità |
 | Sociali | Impostore (108 coppie) | Parola segreta, discussione a voce, voto |
 | Sociali | Scommessa | Numero, poi scommessa sulla risposta migliore |

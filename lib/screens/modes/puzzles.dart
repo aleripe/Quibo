@@ -411,6 +411,8 @@ class PuzzleResults extends StatelessWidget {
         'wordle' => ok ? 'In ${m['steps']} tentativi · ${secs}s' : 'Non trovata',
         'memory' => ok ? 'In ${m['steps']} mosse · ${secs}s' : 'Non finito',
         'jigsaw' => ok ? 'In ${m['steps']} scambi · ${secs}s' : 'Non finito',
+        'slide' => ok ? 'In ${m['steps']} mosse · ${secs}s' : 'Non finito',
+        'simon' => ok ? 'Livello ${100 - (m['steps'] as int)}' : 'Livello 0',
         _ => ok ? 'Risolto con ${m['steps']} errori · ${secs}s' : '${m['progress']} gruppi su 4',
       };
     }
@@ -773,6 +775,272 @@ class _JigsawGameState extends State<JigsawGame> with AutoSubmit {
           ),
         ),
       ),
+    );
+  }
+}
+
+// ================================================================== Gioco del 15
+
+class SlideGame extends StatefulWidget {
+  const SlideGame({super.key, required this.s, required this.c});
+
+  final GameSession s;
+  final Challenge c;
+
+  @override
+  State<SlideGame> createState() => _SlideGameState();
+}
+
+class _SlideGameState extends State<SlideGame> with AutoSubmit {
+  late final int _n = widget.c.visual?['n'] as int? ?? 3;
+
+  /// _tiles[cella] = numero (0 = casella vuota).
+  late final List<int> _tiles = [for (final x in (widget.c.visual?['tiles'] as List? ?? const [])) x as int];
+  int _moves = 0;
+
+  @override
+  GameSession get session => widget.s;
+
+  @override
+  void initState() {
+    super.initState();
+    armAutoSubmit();
+  }
+
+  int get _inPlace => [for (var i = 0; i < _tiles.length - 1; i++) _tiles[i] == i + 1].where((x) => x).length;
+  bool get _solved => _inPlace == _tiles.length - 1;
+
+  @override
+  void onDeadline() => widget.s.submit({
+        'ok': false,
+        'steps': _moves,
+        'ms': widget.s.elapsedMs,
+        'progress': (_inPlace * 4 ~/ max(1, _tiles.length - 1)).clamp(0, 3),
+      });
+
+  /// Toccando una tessera sulla stessa riga o colonna della casella vuota, scorre tutta la fila.
+  void _tap(int cell) {
+    if (widget.s.myAnswer != null) return;
+    final empty = _tiles.indexOf(0);
+    final er = empty ~/ _n, ec = empty % _n, r = cell ~/ _n, c = cell % _n;
+    if ((er != r && ec != c) || cell == empty) return;
+    final step = er == r ? (c > ec ? 1 : -1) : (r > er ? _n : -_n);
+    setState(() {
+      var e = empty;
+      while (e != cell) {
+        _tiles[e] = _tiles[e + step];
+        e += step;
+        _moves++;
+      }
+      _tiles[cell] = 0;
+    });
+    HapticFeedback.selectionClick();
+    if (_solved) {
+      HapticFeedback.mediumImpact();
+      widget.s.submit({'ok': true, 'steps': _moves, 'ms': widget.s.elapsedMs, 'progress': 4});
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final done = widget.s.myAnswer != null;
+    return Column(
+      children: [
+        Text('Mosse: $_moves · Al posto giusto: $_inPlace/${_tiles.length - 1}',
+            style: const TextStyle(fontWeight: FontWeight.w700, color: Q.textDim)),
+        const SizedBox(height: 10),
+        Expanded(
+          child: Center(
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(color: const Color(0xFF14002B), borderRadius: BorderRadius.circular(18)),
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    final cell = box.maxWidth / _n;
+                    return Stack(
+                      children: [
+                        for (var i = 0; i < _tiles.length; i++)
+                          if (_tiles[i] != 0)
+                            AnimatedPositioned(
+                              key: ValueKey(_tiles[i]),
+                              duration: const Duration(milliseconds: 120),
+                              left: (i % _n) * cell,
+                              top: (i ~/ _n) * cell,
+                              width: cell,
+                              height: cell,
+                              child: GestureDetector(
+                                onTap: () => _tap(i),
+                                child: Container(
+                                  margin: const EdgeInsets.all(3),
+                                  decoration: BoxDecoration(
+                                    color: _tiles[i] == i + 1 ? Q.green : Q.yellow,
+                                    borderRadius: BorderRadius.circular(12),
+                                    boxShadow: [
+                                      BoxShadow(color: Q.darker(_tiles[i] == i + 1 ? Q.green : Q.yellow), offset: const Offset(0, 4)),
+                                    ],
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: Text('${_tiles[i]}',
+                                      style: TextStyle(
+                                          fontSize: cell * 0.4, fontWeight: FontWeight.w700, color: const Color(0xFF240046))),
+                                ),
+                              ),
+                            ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          done
+              ? (_solved ? 'Fatto in $_moves mosse! Aspettiamo gli altri…' : 'Aspettiamo gli altri…')
+              : 'Tocca una tessera vicina alla casella vuota per farla scorrere',
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: Q.textDim),
+        ),
+      ],
+    );
+  }
+}
+
+// ================================================================== Simon
+
+class SimonGame extends StatefulWidget {
+  const SimonGame({super.key, required this.s, required this.c});
+
+  final GameSession s;
+  final Challenge c;
+
+  @override
+  State<SimonGame> createState() => _SimonGameState();
+}
+
+class _SimonGameState extends State<SimonGame> with AutoSubmit {
+  static const _colors = [Color(0xFF06D6A0), Color(0xFFFF4D6D), Color(0xFFFFC300), Color(0xFF4CC9F0)];
+  static const maxLevel = 40;
+
+  /// Stessa sequenza per tutti: dipende solo dal seme dell'host.
+  late final List<int> _seq = () {
+    final r = Random(widget.c.visual?['seed'] as int? ?? 1);
+    return [for (var i = 0; i < maxLevel; i++) r.nextInt(4)];
+  }();
+
+  int _level = 1; // lunghezza della sequenza in corso
+  int _pos = 0; // quanti colori ha già ripetuto in questo livello
+  int? _lit;
+  bool _showing = true;
+  bool _failed = false;
+
+  @override
+  GameSession get session => widget.s;
+
+  @override
+  void initState() {
+    super.initState();
+    armAutoSubmit();
+    _play();
+  }
+
+  /// Livelli completati: si invia come "passi" (meno = meglio) per riusare la classifica dei rompicapo.
+  void _send() {
+    if (widget.s.myAnswer != null) return;
+    final done = _level - 1;
+    widget.s.submit(done <= 0
+        ? {'ok': false, 'steps': 0, 'ms': widget.s.elapsedMs, 'progress': 0}
+        : {'ok': true, 'steps': 100 - done, 'ms': widget.s.elapsedMs, 'progress': 4});
+  }
+
+  @override
+  void onDeadline() => _send();
+
+  Future<void> _play() async {
+    setState(() => _showing = true);
+    await Future<void>.delayed(const Duration(milliseconds: 700));
+    // Più si va avanti, più la sequenza è veloce.
+    final on = max(220, 520 - _level * 18);
+    for (var i = 0; i < _level; i++) {
+      if (!mounted) return;
+      setState(() => _lit = _seq[i]);
+      await Future<void>.delayed(Duration(milliseconds: on));
+      if (!mounted) return;
+      setState(() => _lit = null);
+      await Future<void>.delayed(Duration(milliseconds: on ~/ 2));
+    }
+    if (mounted) setState(() => _showing = false);
+  }
+
+  Future<void> _tap(int k) async {
+    if (_showing || _failed || widget.s.myAnswer != null) return;
+    HapticFeedback.selectionClick();
+    setState(() => _lit = k);
+    Future<void>.delayed(const Duration(milliseconds: 180), () {
+      if (mounted && _lit == k) setState(() => _lit = null);
+    });
+    if (_seq[_pos] != k) {
+      HapticFeedback.heavyImpact();
+      setState(() => _failed = true);
+      _send();
+      return;
+    }
+    _pos++;
+    if (_pos == _level) {
+      _pos = 0;
+      _level++;
+      if (_level > maxLevel) {
+        _send();
+        return;
+      }
+      await _play();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final done = widget.s.myAnswer != null;
+    final status = _failed
+        ? 'Sbagliato! Sei arrivato al livello ${_level - 1}'
+        : done
+            ? 'Aspettiamo gli altri…'
+            : (_showing ? 'Guarda… (livello $_level)' : 'Tocca a te! ${_pos + 1}/$_level');
+    return Column(
+      children: [
+        Text(status, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 12),
+        Expanded(
+          child: Center(
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: GridView.count(
+                crossAxisCount: 2,
+                mainAxisSpacing: 14,
+                crossAxisSpacing: 14,
+                physics: const NeverScrollableScrollPhysics(),
+                children: [
+                  for (var k = 0; k < 4; k++)
+                    Listener(
+                      onPointerDown: (_) => _tap(k),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 90),
+                        decoration: BoxDecoration(
+                          color: _lit == k ? Color.lerp(_colors[k], Colors.white, 0.55) : _colors[k].withValues(alpha: 0.55),
+                          borderRadius: BorderRadius.circular(28),
+                          boxShadow: _lit == k ? [BoxShadow(color: _colors[k], blurRadius: 30, spreadRadius: 4)] : null,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        if (done && !_failed && _level > maxLevel) const Text('Sequenza completata! 🏆', style: TextStyle(color: Q.yellow)),
+      ],
     );
   }
 }

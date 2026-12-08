@@ -136,6 +136,27 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [Icon(Icons.qr_code_scanner_rounded), SizedBox(width: 10), Text('Entra in una partita')],
               ),
             ),
+            const SizedBox(height: 20),
+            TextButton(
+              onPressed: () => showDialog<void>(
+                context: context,
+                builder: (context) => AlertDialog(
+                  title: const Text('Crediti'),
+                  content: const SingleChildScrollView(
+                    child: Text(
+                      'Città e coordinate: GeoNames (geonames.org), licenza CC BY 4.0.\n\n'
+                      'Confini e sagome dei paesi: Natural Earth, pubblico dominio.\n\n'
+                      'Bandiere: flag-icons, licenza MIT.\n\n'
+                      'Nomi dei paesi: i18n-iso-countries, licenza MIT.\n\n'
+                      'Dizionario di Parola segreta: an-array-of-italian-words, licenza MIT.\n\n'
+                      'Font Fredoka: SIL Open Font License.',
+                    ),
+                  ),
+                  actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Chiudi'))],
+                ),
+              ),
+              child: const Text('Crediti', style: TextStyle(color: Q.textDim)),
+            ),
           ],
         ),
       ),

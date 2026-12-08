@@ -40,23 +40,30 @@ Alla prima partita iOS chiede il permesso "Rete locale": va accettato su tutti g
 
 ## Modalità
 
-L'host compone la partita nella lobby: sceglie i round (modalità + numero di sfide), li riordina trascinandoli oppure usa una partita pronta (Veloce, Classica, Party, Sprint, A caso). Tutte le modalità si giocano in contemporanea, quindi non c'è un limite di giocatori.
+L'host compone la partita nella lobby: sceglie i round (modalità + numero di sfide), li riordina trascinandoli oppure usa una partita pronta (Classica, Giramondo, Italia, Cervelli, Serata, A caso). Tutte le modalità si giocano in contemporanea, quindi non c'è un limite di giocatori (l'Impostore richiede almeno 3 persone, Bluff e Scommessa almeno 2).
 
-| Famiglia | Modalità | Come si risponde | Ispirazione |
-|---|---|---|---|
-| Cultura | Quiz, Bandiere (tessere), Vero o falso, L'intruso, Emoji rebus, Anagramma | Scelta multipla, bonus velocità | Kahoot, Trivial |
-| Cultura | Il più vicino | Numero: classifica per distanza | Wits & Wagers |
-| Cultura | Più o meno | Scelta tra due, con i valori alla rivelazione | Higher or Lower |
-| Cultura | In ordine | Si toccano 4 elementi in sequenza | Timeline |
-| Velocità | Riflessi | Tocco al verde, tempo misurato sul telefono | Reaction time |
-| Velocità | Colore traditore | Scelta del colore dell'inchiostro | Effetto Stroop |
-| Velocità | Calcolo lampo, Conta veloce, Memoria | Scelta multipla dopo una fase "guarda" | Brain training |
-| Party | Gregge, Pecora nera | Voto: vince la maggioranza / la minoranza | Herd Mentality |
-| Party | Chi è più probabile | Voto su un giocatore | Most likely to |
+| Famiglia | Modalità | Come si risponde |
+|---|---|---|
+| Cultura | Quiz (280), Vero o falso (163), L'intruso (94) | Scelta, con bonus velocità |
+| Cultura | Il più vicino (106) | Numero, classifica per distanza |
+| Cultura | Più o meno, In ordine | Scelta tra due / ordinamento, da 11 tabelle di dati |
+| Geografia | Bandiere (236) | Scelta, la bandiera si scopre a tessere |
+| Geografia | Capitali | Testo libero, tollerante agli errori di battitura |
+| Geografia | Dov'è? Italia / Europa / Mondo (455 città) | Tocco sulla mappa muta, punti per distanza |
+| Geografia | Sagome, Quanti km? | Testo libero / numero |
+| Parole | Anagramma (~190) | Si ricompone toccando le lettere |
+| Parole | Chi sono? (53) | Testo; 5 indizi progressivi, meno indizi = più punti |
+| Parole | Connessioni (29), Parola segreta (~320) | Rompicapo risolto sul proprio telefono |
+| Parole | Nomi, cose, città (50 categorie) | Testo per categoria, verifica dell'host |
+| Sociali | Bluff (46) | Si scrive una bugia, poi si vota la verità |
+| Sociali | Impostore (108 coppie) | Parola segreta, discussione a voce, voto |
+| Sociali | Scommessa | Numero, poi scommessa sulla risposta migliore |
 
-Le sfide le **genera l'host** e le manda intere (senza soluzione), quindi i contenuti possono essere dinamici: calcoli, griglie, sequenze, colori. Contenuti in `game/content/`, generatori in `game/generators.dart`, punteggi in `game/scoring.dart`.
+Le sfide le **genera l'host** e le manda intere (senza soluzione, tranne i rompicapo); le modalità sociali hanno una seconda fase (voto o scommessa) e l'Impostore riceve la parola in un messaggio privato.
 
-Per aggiungere una modalità: un valore in `GameMode`, un generatore e, se serve un nuovo tipo di risposta, un `AnswerKind` con il suo widget in `screens/challenge_view.dart`.
+## Dati
+
+I dati geografici si rigenerano con gli script in `tool/` (`geo.js`, `gen_geo.py`, `curate.py`) a partire da pacchetti npm con licenza aperta: GeoNames (CC BY 4.0) per le città, Natural Earth (pubblico dominio) per confini e sagome, flag-icons (MIT) per le bandiere, i18n-iso-countries (MIT) per i nomi. Popolazione e superficie dei paesi sono curati a mano in `tool/curate.py`.
 
 ## Struttura
 

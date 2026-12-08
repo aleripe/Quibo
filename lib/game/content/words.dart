@@ -65,7 +65,7 @@ const connectionsBank = <List<(String, List<String>)>>[
   [
     ('Pianeti', ['MARTE', 'VENERE', 'GIOVE', 'SATURNO']),
     ('Giorni della settimana', ['LUNEDÌ', 'MERCOLEDÌ', 'SABATO', 'DOMENICA']),
-    ('Dei romani', ['NETTUNO', 'PLUTONE', 'VULCANO', 'MINERVA']),
+    ('Dei greci', ['ZEUS', 'ERA', 'ATENA', 'APOLLO']),
     ('Formati di pasta', ['PENNE', 'FUSILLI', 'RIGATONI', 'FARFALLE']),
   ],
   [

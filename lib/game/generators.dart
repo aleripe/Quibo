@@ -5,8 +5,13 @@ import 'content/cities.dart';
 import 'content/countries.dart';
 import 'content/datasets.dart';
 import 'content/facts.dart';
+import 'content/facts_more.dart';
 import 'content/geo_types.dart';
+import 'content/quiz_more.dart';
+import 'content/truefalse_more.dart';
+import 'content/whoami_more.dart';
 import 'content/words.dart';
+import 'content/words_more.dart';
 import 'modes.dart';
 import 'questions.dart';
 
@@ -68,14 +73,21 @@ Challenge generateChallenge(GameMode mode, GenContext g) => switch (mode) {
 
 // ------------------------------------------------------------------ cultura
 
+final List<(String, List<String>, int)> _quizAll = [
+  for (final q in questionBank) (q.text, q.options, q.correct),
+  ...quizMore,
+];
+
 Challenge _quiz(GenContext g) {
-  final q = g.pickFrom('quiz', questionBank);
-  final (opts, ans) = g.shuffle(q.options, q.correct);
-  return Challenge(mode: GameMode.quiz, prompt: q.text, options: opts, answer: ans);
+  final (text, options, correct) = g.pickFrom('quiz', _quizAll);
+  final (opts, ans) = g.shuffle(options, correct);
+  return Challenge(mode: GameMode.quiz, prompt: text, options: opts, answer: ans);
 }
 
+final _tfAll = [...trueFalseBank, ...trueFalseMore];
+
 Challenge _trueFalse(GenContext g) {
-  final (text, isTrue, note) = g.pickFrom('tf', trueFalseBank);
+  final (text, isTrue, note) = g.pickFrom('tf', _tfAll);
   return Challenge(
     mode: GameMode.trueFalse,
     prompt: text,
@@ -86,8 +98,10 @@ Challenge _trueFalse(GenContext g) {
   );
 }
 
+final _estimateAll = [...estimateBank, ...estimateMore];
+
 Challenge _estimate(GenContext g, GameMode mode) {
-  final (text, value, unit) = g.pickFrom('est', estimateBank);
+  final (text, value, unit) = g.pickFrom('est', _estimateAll);
   return Challenge(mode: mode, prompt: text, answer: value, unit: unit, timeMs: 20000, stage2TimeMs: 20000);
 }
 
@@ -182,8 +196,10 @@ Challenge _order(GenContext g) {
   );
 }
 
+final _intruderAll = [...intruderBank, ...intruderMore];
+
 Challenge _intruder(GenContext g) {
-  final (opts, odd, note) = g.pickFrom('odd', intruderBank);
+  final (opts, odd, note) = g.pickFrom('odd', _intruderAll);
   final (shuffled, ans) = g.shuffle(opts, odd);
   return Challenge(mode: GameMode.intruder, prompt: 'Chi è l\'intruso?', options: shuffled, answer: ans, note: note);
 }
@@ -287,8 +303,10 @@ Challenge _distance(GenContext g) {
 
 // ------------------------------------------------------------------ parole e deduzione
 
+final _anagramAll = {...anagramWords, ...anagramMore}.toList();
+
 Challenge _anagram(GenContext g) {
-  final word = g.pickFrom('anagram', anagramWords);
+  final word = g.pickFrom('anagram', _anagramAll);
   final letters = word.split('');
   var scrambled = word;
   for (var t = 0; t < 30 && scrambled == word; t++) {
@@ -305,8 +323,10 @@ Challenge _anagram(GenContext g) {
   );
 }
 
+final _whoAll = [...whoAmIBank, ...whoAmIMore];
+
 Challenge _whoAmI(GenContext g) {
-  final (answer, aliases, clues) = g.pickFrom('who', whoAmIBank);
+  final (answer, aliases, clues) = g.pickFrom('who', _whoAll);
   const clueMs = 7000;
   return Challenge(
     mode: GameMode.whoAmI,
@@ -318,8 +338,10 @@ Challenge _whoAmI(GenContext g) {
   );
 }
 
+final _connAll = [...connectionsBank, ...connectionsMore];
+
 Challenge _connections(GenContext g) {
-  final groups = g.pickFrom('conn', connectionsBank);
+  final groups = g.pickFrom('conn', _connAll);
   return Challenge(
     mode: GameMode.connections,
     prompt: 'Trova i 4 gruppi',
@@ -334,7 +356,7 @@ Challenge _connections(GenContext g) {
 
 Challenge _categories(GenContext g) {
   final letter = categoryLetters[g.rng.nextInt(categoryLetters.length)];
-  final cats = (List.of(categoryBank)..shuffle(g.rng)).take(5).toList();
+  final cats = ([...categoryBank, ...categoryMore]..shuffle(g.rng)).take(5).toList();
   return Challenge(
     mode: GameMode.categories,
     prompt: 'Lettera $letter',
@@ -344,8 +366,10 @@ Challenge _categories(GenContext g) {
   );
 }
 
+final _wordleAll = {...wordleTargets, ...wordleMore}.toList();
+
 Challenge _wordle(GenContext g) {
-  final word = g.pickFrom('wordle', wordleTargets);
+  final word = g.pickFrom('wordle', _wordleAll);
   return Challenge(
     mode: GameMode.wordle,
     prompt: 'Indovina la parola',
@@ -357,8 +381,10 @@ Challenge _wordle(GenContext g) {
 
 // ------------------------------------------------------------------ sociali
 
+final _bluffAll = [...bluffBank, ...bluffMore];
+
 Challenge _bluff(GenContext g) {
-  final (text, truth, aliases) = g.pickFrom('bluff', bluffBank);
+  final (text, truth, aliases) = g.pickFrom('bluff', _bluffAll);
   return Challenge(
     mode: GameMode.bluff,
     prompt: text,
@@ -369,8 +395,10 @@ Challenge _bluff(GenContext g) {
   );
 }
 
+final _impostorAll = [...impostorBank, ...impostorMore];
+
 Challenge _impostor(GenContext g) {
-  final (word, fake) = g.pickFrom('impostor', impostorBank);
+  final (word, fake) = g.pickFrom('impostor', _impostorAll);
   final impostor = g.players.isEmpty ? '' : g.players[g.rng.nextInt(g.players.length)].$1;
   return Challenge(
     mode: GameMode.impostor,

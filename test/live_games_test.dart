@@ -126,9 +126,10 @@ void main() {
 
   test('Rischia o scappa: chi esce da solo prende tutto quello che resta', () {
     final ctx = FakeContext(Random(1), 2, 1);
-    final g = createLiveGame(GameMode.diamant, ctx)! as dynamic;
-    ctx.game = g as LiveGame;
-    g.start();
+    final game = createLiveGame(GameMode.diamant, ctx)!;
+    ctx.game = game;
+    final dynamic g = game;
+    game.start();
     // Avanza finché c'è una scelta da fare.
     while (g.step != 'decide' && ctx.result == null) {
       ctx.fire();

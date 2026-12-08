@@ -105,7 +105,7 @@ class ChallengeView extends StatelessWidget {
             if (hasVisual) Expanded(child: visual),
             if (hasVisual) const SizedBox(height: 12),
             if (!showPhase)
-              _ChoiceAnswers(
+              ChoiceAnswers(
                 options: c.options,
                 selected: s.myAnswer as int?,
                 correct: revealed ? s.reveal!.answer as int? : null,
@@ -184,8 +184,8 @@ class ChallengeView extends StatelessWidget {
 
 // ------------------------------------------------------------------ scelta multipla
 
-class _ChoiceAnswers extends StatelessWidget {
-  const _ChoiceAnswers({required this.options, required this.selected, required this.correct, required this.neutral, required this.onPick});
+class ChoiceAnswers extends StatelessWidget {
+  const ChoiceAnswers({required this.options, required this.selected, required this.correct, required this.neutral, required this.onPick});
 
   final List<String> options;
   final int? selected;

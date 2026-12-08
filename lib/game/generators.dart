@@ -73,6 +73,15 @@ Challenge generateChallenge(GameMode mode, GenContext g) => switch (mode) {
       GameMode.bluff => _bluff(g),
       GameMode.impostor => _impostor(g),
       GameMode.wager => _estimate(g, GameMode.wager),
+      GameMode.diamant ||
+      GameMode.doubleOrNothing ||
+      GameMode.deal ||
+      GameMode.hotPotato ||
+      GameMode.lastStanding ||
+      GameMode.battleship ||
+      GameMode.merchant ||
+      GameMode.conquest =>
+        throw StateError('${mode.name} è un gioco lungo: non genera sfide'),
     };
 
 // ------------------------------------------------------------------ cultura

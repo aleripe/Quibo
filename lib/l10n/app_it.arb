@@ -517,5 +517,498 @@
       }
     }
   },
-  "len_single": "una partita"
+  "len_single": "una partita",
+  "liveMissing": "Ne mancano {n}…",
+  "@liveMissing": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "diamantExp": "Spedizione {n} di {total}",
+  "@diamantExp": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "diamantDecide": "Resti o torni al campo?",
+  "diamantSafe": "Sei al sicuro al campo 🏕️",
+  "diamantReveal": "Chi resta e chi torna…",
+  "diamantCollapse": "{hazard} di nuovo! La grotta crolla!",
+  "@diamantCollapse": {
+    "placeholders": {
+      "hazard": {
+        "type": "String"
+      }
+    }
+  },
+  "diamantCamp": "Tutti al campo: si riparte!",
+  "diamantEnd": "Fine delle spedizioni",
+  "diamantGems": "{n} 💎 al campo",
+  "@diamantGems": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "diamantStay": "Resto 🔦",
+  "diamantLeave": "Torno 🏕️",
+  "diamantBag": "Nello zaino: {n} 💎",
+  "@diamantBag": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "diamantAtCamp": "Sei al campo",
+  "diamantTent": "Al sicuro al campo: {n} 💎",
+  "@diamantTent": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "donProgress": "Domanda {n} di {total}",
+  "@donProgress": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "donAtStake": "In palio: {value}",
+  "@donAtStake": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "donDecide": "Lasci o raddoppi?",
+  "donNext": "Se rispondi giusto alla prossima: {value}",
+  "@donNext": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "donCash": "Lascio 💰",
+  "donGo": "Raddoppio! 🔥",
+  "donRight": "Giusto! Raddoppiato",
+  "donBust": "Hai perso tutto 💥",
+  "donCashed": "Incassato: {value}",
+  "@donCashed": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "donWatching": "Guardi gli altri rischiare",
+  "donEnd": "Fine della partita",
+  "dealPick": "Scegli il tuo pacco",
+  "dealOpen": "Apri ancora {n} pacchi",
+  "@dealOpen": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "dealOffer": "Squilla il telefono… è il dottore!",
+  "dealOfferIs": "Il dottore ti offre {value}",
+  "@dealOfferIs": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "dealAccept": "Accetto 🤝",
+  "dealRefuse": "No grazie",
+  "dealSwap": "Tieni il tuo pacco o lo cambi con l'ultimo?",
+  "dealKeep": "Tengo il mio",
+  "dealChange": "Cambio! 🔄",
+  "dealRound": "Giro {n} di {total}",
+  "@dealRound": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "dealWatching": "Hai accettato {value}: ora guardi gli altri",
+  "@dealWatching": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "dealEnd": "Apriamo i pacchi!",
+  "dealYourBox": "Nel tuo pacco c'erano {value}",
+  "@dealYourBox": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "dealTook": "Ha accettato {offer} (nel pacco {box})",
+  "@dealTook": {
+    "placeholders": {
+      "offer": {
+        "type": "String"
+      },
+      "box": {
+        "type": "String"
+      }
+    }
+  },
+  "dealKept": "Ha vinto {value}",
+  "@dealKept": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "potatoBomb": "Bomba {n} di {total}",
+  "@potatoBomb": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "potatoBoom": "BOOM! È scoppiata in mano a {name}",
+  "@potatoBoom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "potatoHolder": "La bomba ce l'ha {name}!",
+  "@potatoHolder": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "potatoAnswer": "Hai la bomba! Rispondi giusto per lanciarla",
+  "potatoWrong": "Sbagliato! Eccone un'altra…",
+  "potatoRight": "Giusto! Ma sei solo: ritorna a te",
+  "potatoThrow": "Lanciala a…",
+  "potatoEnd": "Fine delle bombe",
+  "potatoBooms": "Esplosioni: {n}",
+  "@potatoBooms": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "lastQuestion": "Domanda {n}",
+  "@lastQuestion": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "lastAlive": "Ancora in gioco: {n}",
+  "@lastAlive": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "lastOut": "Fuori: {names}",
+  "@lastOut": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "lastNobodyOut": "Nessuno esce!",
+  "lastSabotaged": "😈 Sabotaggio di {names}!",
+  "@lastSabotaged": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "lastSabotage": "Sei fuori, ma puoi sabotare!",
+  "lastSabSent": "Sabotaggio lanciato 😈",
+  "lastSabTarget": "Scegli il sabotaggio, poi tocca chi colpire",
+  "sabFog": "🌫️ Nebbia",
+  "sabShuffle": "🔀 Mescola",
+  "sabTiny": "🔍 Minuscolo",
+  "lastWinner": "{name} è l'ultimo in piedi! 👑",
+  "@lastWinner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lastEnd": "Fine della sfida",
+  "lastSurvived": "Sopravvissuto 👑",
+  "lastOutAt": "Fuori alla domanda {n}",
+  "@lastOutAt": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shipsPlace": "Ecco la tua flotta",
+  "shipsPlaceHint": "Rimescola finché ti piace, poi tocca Pronto",
+  "shipsShuffle": "Rimescola 🔀",
+  "shipsReady": "Pronto ⚓",
+  "shipsAim": "Tocca dove sparare",
+  "shipsAllMiss": "Tutti in acqua 💦",
+  "shipsHits": "Colpi a segno: {n} 💥",
+  "@shipsHits": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shipsRound": "Turno {n}",
+  "@shipsRound": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shipsPirates": "pirati in mare 🏴‍☠️",
+  "shipsEnd": "Fine della battaglia",
+  "shipsAfloat": "Flotta a galla 🚢",
+  "shipsSunk": "Flotta affondata ☠️",
+  "merchantLot": "Carta {n} di {total} · piatto {pot}",
+  "@merchantLot": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "pot": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantBid": "Quanto offri? Buste chiuse!",
+  "merchantBidSent": "Hai offerto {value}",
+  "@merchantBidSent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantSold": "Va a {name} per {price}",
+  "@merchantSold": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantUnsold": "Nessuna offerta: invenduta",
+  "merchantPass": "Passo",
+  "merchantOffer": "Offro {value}",
+  "@merchantOffer": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantYouHave": "Hai {value}",
+  "@merchantYouHave": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantDrawStart": "Si estrae! Le carte uscite vengono eliminate",
+  "merchantDrawn": "Esce {card}",
+  "@merchantDrawn": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantPrizes": "Premi: {values}",
+  "@merchantPrizes": {
+    "placeholders": {
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantBankSale": "{name} vende {card} al banco per {price}",
+  "@merchantBankSale": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "card": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantNoCards": "Non hai più carte in gioco",
+  "merchantSellHint": "Tieni premuta una carta per venderla al banco per {price}",
+  "@merchantSellHint": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantSell": "tieni premuto",
+  "merchantReveal": "Le carte vincenti sono…",
+  "merchantWins": "Vince {name}!",
+  "@merchantWins": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantNobody": "Nessuno la teneva",
+  "merchantEnd": "Chiude la fiera",
+  "conquestQuestion": "Domanda {n} di {total}",
+  "@conquestQuestion": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "conquestAnswerFast": "Rispondi giusto e in fretta per conquistare",
+  "conquestNobody": "Nessuno ha risposto giusto",
+  "conquestClaim": "Tocca una regione da conquistare",
+  "conquestClaimed": "Hai puntato su: {region}",
+  "@conquestClaimed": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "conquestClaiming": "Conquistano: {names}",
+  "@conquestClaiming": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "conquestNoChange": "Nessuna conquista",
+  "conquestTook": "{name} conquista {region}",
+  "@conquestTook": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "conquestStole": "{name} prende {region} a {from}",
+  "@conquestStole": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "region": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "conquestEnd": "Il mondo è stato diviso",
+  "conquestRegions": "{regions} regioni · {continents} continenti interi",
+  "@conquestRegions": {
+    "placeholders": {
+      "regions": {
+        "type": "String"
+      },
+      "continents": {
+        "type": "String"
+      }
+    }
+  },
+  "reg_na_can": "Canada e Groenlandia",
+  "reg_na_usa": "Stati Uniti",
+  "reg_na_mex": "Messico, Centro America e Caraibi",
+  "reg_sa_north": "Sud America del nord",
+  "reg_sa_bra": "Brasile",
+  "reg_sa_south": "Cono Sud",
+  "reg_eu_brit": "Isole britanniche e Islanda",
+  "reg_eu_iber": "Penisola iberica",
+  "reg_eu_west": "Francia e Benelux",
+  "reg_eu_central": "Europa centrale",
+  "reg_eu_nord": "Scandinavia",
+  "reg_eu_south": "Italia e Balcani",
+  "reg_eu_east": "Europa orientale",
+  "reg_ru": "Russia",
+  "reg_af_north": "Nord Africa",
+  "reg_af_west": "Africa occidentale",
+  "reg_af_central": "Africa centrale",
+  "reg_af_east": "Africa orientale",
+  "reg_af_south": "Africa australe",
+  "reg_me": "Medio Oriente e Caucaso",
+  "reg_as_central": "Asia centrale",
+  "reg_as_south": "Asia meridionale",
+  "reg_as_china": "Cina e Mongolia",
+  "reg_as_east": "Giappone e Corea",
+  "reg_as_se": "Sud-est asiatico",
+  "reg_oc_ind": "Indonesia e Pacifico",
+  "reg_oc_aus": "Australia e Nuova Zelanda"
 }

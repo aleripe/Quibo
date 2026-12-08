@@ -27,7 +27,7 @@ final List<City> _foreignCities = [for (final c in cities) if (c.scope & 6 != 0 
 
 String _cont(ContentPack p, Cont c) => p.s('cont_${c.name}');
 
-Map<String, Object?> _place(String text, [String? flag]) => {'type': 'place', 'text': text, if (flag != null) 'flag': flag};
+Map<String, Object?> _place(String text, [String? flag]) => {'type': 'place', 'text': text, 'flag': ?flag};
 
 /// [n] paesi diversi da [c], preferendo lo stesso continente (così non basta la zona del mondo).
 List<Country> _neighbours(GenContext g, Country c, List<Country> pool, int n) {

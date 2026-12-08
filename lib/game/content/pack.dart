@@ -194,6 +194,10 @@ class ContentPack {
         GameMode.whereItaly || GameMode.whereEurope || GameMode.whereWorld => _cities.isNotEmpty,
         GameMode.higherLower || GameMode.order => datasets.isNotEmpty,
         GameMode.memory || GameMode.jigsaw || GameMode.slide || GameMode.simon => true,
+        // Giochi lunghi: quelli con le domande usano le stesse fonti del Quiz.
+        GameMode.diamant || GameMode.deal || GameMode.battleship || GameMode.merchant => true,
+        GameMode.doubleOrNothing || GameMode.hotPotato || GameMode.lastStanding || GameMode.conquest =>
+          _countries.isNotEmpty && _cities.isNotEmpty,
       })
         m,
   };

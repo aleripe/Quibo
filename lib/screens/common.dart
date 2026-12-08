@@ -9,11 +9,14 @@ import '../l10n/l10n.dart';
 
 /// Numero con i punti delle migliaia, all'italiana.
 String fmtNum(num v) {
-  if (v != v.roundToDouble()) return v.toString().replaceAll('.', ',');
+  // Separatori della lingua dell'interfaccia: 1.234,5 in italiano, 1,234.5 in inglese.
+  final en = tr.localeName.startsWith('en');
+  final th = en ? ',' : '.';
+  if (v != v.roundToDouble()) return en ? v.toString() : v.toString().replaceAll('.', ',');
   final s = v.round().abs().toString();
   final b = StringBuffer(v < 0 ? '-' : '');
   for (var i = 0; i < s.length; i++) {
-    if (i > 0 && (s.length - i) % 3 == 0) b.write('.');
+    if (i > 0 && (s.length - i) % 3 == 0) b.write(th);
     b.write(s[i]);
   }
   return b.toString();
@@ -117,7 +120,7 @@ num? parseNumber(String raw, String lang) {
   } else if (hasDot || hasComma) {
     final sep = hasDot ? '.' : ',';
     final thousands = lang == 'en' ? ',' : '.';
-    final grouped = RegExp('^-?\\d{1,3}(\\${sep}\\d{3})+\$').hasMatch(t);
+    final grouped = RegExp('^-?\\d{1,3}(\\$sep\\d{3})+\$').hasMatch(t);
     t = grouped && (sep == thousands || t.split(sep).length > 2) ? t.replaceAll(sep, '') : t.replaceAll(',', '.');
   }
   return num.tryParse(t);

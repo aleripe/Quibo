@@ -5,6 +5,7 @@ import '../../game/game_session.dart';
 import '../../net/host_session.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
+import '../../l10n/l10n.dart';
 
 /// Nomi, cose, città: un campo per categoria.
 class CategoriesForm extends StatefulWidget {
@@ -43,7 +44,7 @@ class _CategoriesFormState extends State<CategoriesForm> {
       WidgetsBinding.instance.addPostFrameCallback((_) => widget.s.submit([for (final c in _ctrls) c.text.trim()]));
     }
     if (widget.s.myAnswer != null) {
-      return const Center(child: Text('Inviato! Aspettiamo gli altri…', style: TextStyle(color: Q.textDim, fontSize: 18)));
+      return Center(child: Text(tr.sentWaiting, style: const TextStyle(color: Q.textDim, fontSize: 18)));
     }
     return Column(
       children: [
@@ -76,7 +77,7 @@ class _CategoriesFormState extends State<CategoriesForm> {
             ],
           ),
         ),
-        ChunkyButton(onTap: _send, child: const Text('Ho finito!')),
+        ChunkyButton(onTap: _send, child: Text(tr.categoriesDone)),
       ],
     );
   }
@@ -95,14 +96,14 @@ class CategoriesReview extends StatelessWidget {
     return Column(
       children: [
         Text(
-          host != null ? 'Tocca le risposte da scartare, poi conferma' : "L'host sta controllando le risposte",
+          host != null ? tr.reviewHost : tr.reviewClient,
           style: const TextStyle(color: Q.textDim),
         ),
         const SizedBox(height: 8),
         Expanded(child: CategoriesTable(s: s, c: c, onTap: host?.toggleReject)),
         if (host != null) ...[
           const SizedBox(height: 8),
-          ChunkyButton(onTap: host.confirmReview, child: const Text('Conferma punteggi')),
+          ChunkyButton(onTap: host.confirmReview, child: Text(tr.confirmScores)),
         ],
       ],
     );

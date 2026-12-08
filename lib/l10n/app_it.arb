@@ -1,0 +1,471 @@
+{
+  "@@locale": "it",
+  "send": "Invia",
+  "confirm": "Conferma",
+  "exit": "Esci",
+  "stay": "Resta",
+  "close": "Chiudi",
+  "refresh": "Aggiorna",
+  "clear": "Cancella",
+  "waitingOthers": "Aspettiamo gli altri…",
+  "answerSent": "Risposta inviata!",
+  "sentWaiting": "Inviato! Aspettiamo gli altri…",
+  "yourAnswer": "La tua risposta",
+  "exactAnswer": "Risposta esatta",
+  "answer": "Risposta",
+  "timeUp": "Tempo scaduto ⏰",
+  "challengeUnavailable": "Sfida non disponibile",
+  "lookCarefully": "Guarda bene! 👀",
+  "writeAnswer": "Scrivi la risposta",
+  "tagline": "Sfide tra amici allo stesso tavolo.\nSenza internet.",
+  "chooseAvatar": "Scegli il tuo avatar",
+  "yourName": "Il tuo nome",
+  "createGame": "Crea partita",
+  "joinGame": "Entra in una partita",
+  "credits": "Crediti",
+  "creditsText": "Città e coordinate: GeoNames (geonames.org), licenza CC BY 4.0.\n\nConfini e sagome dei paesi: Natural Earth, pubblico dominio.\n\nBandiere: flag-icons, licenza MIT.\n\nNomi dei paesi: i18n-iso-countries, licenza MIT.\n\nDizionario di Parola segreta: an-array-of-italian-words, licenza MIT.\n\nFont Fredoka: SIL Open Font License.",
+  "cannotStart": "Impossibile avviare la partita: {error}",
+  "@cannotStart": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "joinTitle": "Entra in partita",
+  "scanHint": "Inquadra il QR code sul telefono di chi ha creato la partita",
+  "ipHint": "Oppure l'IP: 192.168.43.1",
+  "joinButton": "Entra",
+  "connectionFailed": "Connessione fallita: {error}",
+  "@connectionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveTitle": "Uscire dalla partita?",
+  "leaveHost": "Sei l'host: la partita finirà per tutti.",
+  "leaveClient": "Non potrai rientrare in questa partita.",
+  "titleHostLobby": "La tua partita",
+  "titleLobby": "Sala d'attesa",
+  "titleLeaderboard": "Classifica",
+  "titleFinished": "Fine partita",
+  "titleDisconnected": "Disconnesso",
+  "roundProgress": "Round {round}/{rounds} · sfida {challenge}/{count}",
+  "@roundProgress": {
+    "placeholders": {
+      "round": {
+        "type": "String"
+      },
+      "rounds": {
+        "type": "String"
+      },
+      "challenge": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "roundOf": "ROUND {round} DI {rounds}",
+  "@roundOf": {
+    "placeholders": {
+      "round": {
+        "type": "String"
+      },
+      "rounds": {
+        "type": "String"
+      }
+    }
+  },
+  "nChallenges": "{n} sfide",
+  "@nChallenges": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "players": "Giocatori",
+  "theGame": "La partita",
+  "gameSummary": "{rounds} round · {challenges} sfide · ~{minutes} min",
+  "@gameSummary": {
+    "placeholders": {
+      "rounds": {
+        "type": "String"
+      },
+      "challenges": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "startSolo": "Inizia (da solo per provare)",
+  "startGame": "Inizia la partita!",
+  "youreIn": "Sei dentro!",
+  "waitHost": "Aspetta che l'host faccia partire la partita.",
+  "noNetwork": "Nessuna rete trovata. Attiva l'hotspot o collegati a un Wi-Fi, poi aggiorna.",
+  "inviteTitle": "Fate entrare gli amici",
+  "inviteHint": "Scansionate il QR dall'app, sulla stessa rete o hotspot.",
+  "randomRounds": "A caso",
+  "addRound": "Aggiungi round",
+  "fromPlayers": "da {n} giocatori",
+  "@fromPlayers": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseMode": "Scegli una modalità",
+  "contentLanguage": "Lingua dei contenuti",
+  "contentIn": "Contenuti in: {language}",
+  "@contentIn": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "preset_classic": "Classica",
+  "preset_world": "Giramondo",
+  "preset_italy": "Italia",
+  "preset_brains": "Cervelli",
+  "preset_puzzles": "Rompicapo",
+  "preset_evening": "Serata",
+  "afterRounds": "DOPO {n} ROUND SU {total}",
+  "@afterRounds": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "nextMode": "Prossimo: {mode}",
+  "@nextMode": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "wins": "{name} vince!",
+  "@wins": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newGame": "Nuova partita",
+  "connectionLost": "Connessione persa",
+  "hostLeft": "L'host si è disconnesso o è uscito dalla rete.",
+  "backHome": "Torna alla home",
+  "stageWager": "Su quale risposta scommetti?",
+  "stageImpostor": "Chi è l'impostore?",
+  "bluffVote": "Qual è la risposta vera?",
+  "bluffWrite": "Scrivi una risposta FALSA ma credibile: gli altri dovranno sceglierla al posto di quella vera.",
+  "bluffHint": "La tua bugia",
+  "wagerVote": "Chi ci è andato più vicino? Scommetti!",
+  "impostorVote": "Vota chi secondo te ha la parola diversa",
+  "orderHint": "Tocca in ordine, dal primo all'ultimo",
+  "whoAmIHint": "Chi sono?",
+  "nextClue": "Prossimo indizio tra {seconds}s · ora vale {points} punti",
+  "@nextClue": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "locatedIn": "Si trova in: {place}",
+  "@locatedIn": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "pinPlaced": "Puntina piazzata! Aspettiamo gli altri…",
+  "tapMap": "Tocca la mappa",
+  "categoriesDone": "Ho finito!",
+  "reviewHost": "Tocca le risposte da scartare, poi conferma",
+  "reviewClient": "L'host sta controllando le risposte",
+  "confirmScores": "Conferma punteggi",
+  "yours": "la tua",
+  "wroteTruth": "🎯 {names} ha scritto la verità!",
+  "@wroteTruth": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "byAuthors": "di {names}",
+  "@byAuthors": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "truth": "VERITÀ",
+  "impostorIntro": "Tutti hanno la stessa parola tranne uno, che ne ha una simile. Anche tu potresti essere l'impostore!",
+  "tapToSee": "Tocca per vedere la tua parola",
+  "dontShow": "(non farla vedere agli altri)",
+  "takeTurns": "A turno, ognuno dice ad alta voce una parola legata alla propria.",
+  "readyToVote": "Pronto a votare",
+  "impostorWas": "L'impostore era",
+  "caught": "Scoperto! 🎉",
+  "notCaught": "Non l'avete scoperto! 😈",
+  "votes": "{n} voti",
+  "@votes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "connAlmost": "Quasi! Ne manca una",
+  "connNo": "No, non sono un gruppo",
+  "connOut": "Errori finiti!",
+  "mistakes": "Errori: ",
+  "solvedWaiting": "Risolto! Aspettiamo gli altri…",
+  "shuffle": "Mescola",
+  "tryGroup": "Prova",
+  "need5": "Servono 5 lettere",
+  "notInDict": "Parola non nel dizionario",
+  "foundIn": "Trovata in {n}! Aspettiamo gli altri…",
+  "@foundIn": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "wordWas": "Era {word}",
+  "@wordWas": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "theWordWas": "La parola era",
+  "memoryStatus": "Mosse: {moves} · Coppie: {pairs}/{total}",
+  "@memoryStatus": {
+    "placeholders": {
+      "moves": {
+        "type": "String"
+      },
+      "pairs": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "doneInMoves": "Fatto in {n} mosse! Aspettiamo gli altri…",
+  "@doneInMoves": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "jigsawStatus": "Scambi: {moves} · Al posto giusto: {inPlace}/{total}",
+  "@jigsawStatus": {
+    "placeholders": {
+      "moves": {
+        "type": "String"
+      },
+      "inPlace": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "holdToPeek": "Tieni premuto",
+  "jigsawDone": "Ricomposto in {n} scambi! Aspettiamo gli altri…",
+  "@jigsawDone": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "jigsawHint": "Tocca due tessere per scambiarle",
+  "slideStatus": "Mosse: {moves} · Al posto giusto: {inPlace}/{total}",
+  "@slideStatus": {
+    "placeholders": {
+      "moves": {
+        "type": "String"
+      },
+      "inPlace": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "slideHint": "Tocca una tessera vicina alla casella vuota per farla scorrere",
+  "simonFail": "Sbagliato! Sei arrivato al livello {n}",
+  "@simonFail": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "simonWatch": "Guarda… (livello {n})",
+  "@simonWatch": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "simonTurn": "Tocca a te! {pos}/{level}",
+  "@simonTurn": {
+    "placeholders": {
+      "pos": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "simonDone": "Sequenza completata! 🏆",
+  "resWordleOk": "In {steps} tentativi · {secs}s",
+  "@resWordleOk": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      },
+      "secs": {
+        "type": "String"
+      }
+    }
+  },
+  "resWordleNo": "Non trovata",
+  "resMovesOk": "In {steps} mosse · {secs}s",
+  "@resMovesOk": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      },
+      "secs": {
+        "type": "String"
+      }
+    }
+  },
+  "resSwapsOk": "In {steps} scambi · {secs}s",
+  "@resSwapsOk": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      },
+      "secs": {
+        "type": "String"
+      }
+    }
+  },
+  "resNotFinished": "Non finito",
+  "resLevel": "Livello {n}",
+  "@resLevel": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "resConnOk": "Risolto con {steps} errori · {secs}s",
+  "@resConnOk": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      },
+      "secs": {
+        "type": "String"
+      }
+    }
+  },
+  "resConnNo": "{n} gruppi su 4",
+  "@resConnNo": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "family_knowledge": "Cultura",
+  "family_geography": "Geografia",
+  "family_words": "Deduzione e parole",
+  "family_puzzles": "Rompicapo",
+  "family_social": "Sociali",
+  "mode_quiz": "Quiz",
+  "modeDesc_quiz": "Domande a risposta multipla di ogni genere. Più sei veloce, più punti fai.",
+  "mode_trueFalse": "Vero o falso",
+  "modeDesc_trueFalse": "Un'affermazione, due tasti, pochi secondi. Attenti ai falsi miti!",
+  "mode_estimate": "Il più vicino",
+  "modeDesc_estimate": "Scrivi un numero. Nessuno lo sa di preciso: vince chi ci va più vicino.",
+  "mode_higherLower": "Più o meno",
+  "modeDesc_higherLower": "Due paesi, città, montagne o eventi a confronto: quale ha di più?",
+  "mode_order": "In ordine",
+  "modeDesc_order": "Metti in ordine quattro elementi: per data, grandezza o popolazione.",
+  "mode_intruder": "L'intruso",
+  "modeDesc_intruder": "Quattro elementi, uno non c'entra. Trovalo!",
+  "mode_flags": "Bandiere",
+  "modeDesc_flags": "Tutte le bandiere del mondo, che si scoprono una tessera alla volta.",
+  "mode_capitals": "Capitali",
+  "modeDesc_capitals": "Scrivi la capitale del paese, o il paese della capitale. Gli errori di battitura piccoli sono perdonati.",
+  "mode_whereItaly": "Dov'è? Italia",
+  "modeDesc_whereItaly": "Tocca la città sulla mappa muta dell'Italia. Più ci vai vicino, più punti.",
+  "mode_whereEurope": "Dov'è? Europa",
+  "modeDesc_whereEurope": "Tocca la città sulla mappa muta dell'Europa.",
+  "mode_whereWorld": "Dov'è? Mondo",
+  "modeDesc_whereWorld": "Tocca la città sul planisfero. Si può zoomare con due dita.",
+  "mode_shapes": "Sagome",
+  "modeDesc_shapes": "Solo il contorno di un paese: riconoscilo e scrivi il nome.",
+  "mode_distance": "Quanti km?",
+  "modeDesc_distance": "Quanti km in linea d'aria tra due città? Vince chi ci va più vicino.",
+  "mode_anagram": "Anagramma",
+  "modeDesc_anagram": "Le lettere sono mescolate: ricomponi la parola toccandole nell'ordine giusto.",
+  "mode_whoAmI": "Chi sono?",
+  "modeDesc_whoAmI": "Personaggi, luoghi e opere da indovinare con cinque indizi, dal più difficile al più facile. Prima rispondi, più punti.",
+  "mode_connections": "Connessioni",
+  "modeDesc_connections": "16 parole da dividere in 4 gruppi di 4. Hai 4 errori a disposizione: vince chi finisce prima.",
+  "mode_categories": "Nomi, cose, città",
+  "modeDesc_categories": "Esce una lettera: una parola per ogni categoria. Le risposte uguali valgono metà.",
+  "mode_wordle": "Parola segreta",
+  "modeDesc_wordle": "Indovina la parola di 5 lettere in 6 tentativi. Verde: lettera giusta al posto giusto, giallo: al posto sbagliato.",
+  "mode_memory": "Memory",
+  "modeDesc_memory": "Gira le carte due alla volta e ritrova tutte le coppie. Vince chi usa meno mosse.",
+  "mode_jigsaw": "Puzzle",
+  "modeDesc_jigsaw": "Un'immagine tagliata a tessere e mescolata: tocca due tessere per scambiarle e ricomponila.",
+  "mode_slide": "Gioco del 15",
+  "modeDesc_slide": "Le tessere numerate sono mescolate: falle scorrere nella casella vuota per rimetterle in ordine.",
+  "mode_simon": "Simon",
+  "modeDesc_simon": "Guarda la sequenza di colori e ripetila. Ogni volta si allunga di uno: chi arriva più lontano vince.",
+  "mode_bluff": "Bluff",
+  "modeDesc_bluff": "Inventa una risposta falsa ma credibile, poi trova quella vera tra tutte. Punti per chi indovina e per chi inganna.",
+  "mode_impostor": "Impostore",
+  "modeDesc_impostor": "Tutti hanno la stessa parola tranne uno. Descrivetela a voce a turno, poi votate l'impostore. Da 3 giocatori.",
+  "mode_wager": "Scommessa",
+  "modeDesc_wager": "Rispondi con un numero, poi scommetti su chi ci è andato più vicino: si vince anche senza sapere la risposta."
+}

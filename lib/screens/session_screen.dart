@@ -9,6 +9,7 @@ import '../ui/widgets.dart';
 import 'challenge_view.dart';
 import 'lobby_view.dart';
 import 'standings_views.dart';
+import '../l10n/l10n.dart';
 
 /// Schermata unica della partita: mostra la vista giusta in base alla fase.
 /// È proprietaria della sessione e la chiude quando si esce.
@@ -52,11 +53,11 @@ class _SessionScreenState extends State<SessionScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Uscire dalla partita?'),
-        content: Text(s.isHost ? 'Sei l\'host: la partita finirà per tutti.' : 'Non potrai rientrare in questa partita.'),
+        title: Text(tr.leaveTitle),
+        content: Text(s.isHost ? tr.leaveHost : tr.leaveClient),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Resta')),
-          TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Esci')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tr.stay)),
+          TextButton(onPressed: () => Navigator.pop(context, true), child: Text(tr.exit)),
         ],
       ),
     );
@@ -130,15 +131,15 @@ class _TopBar extends StatelessWidget {
     final round = s.currentRound;
     final me = s.me;
     final title = switch (s.phase) {
-      Phase.lobby => s is HostSession ? 'La tua partita' : 'Sala d\'attesa',
-      Phase.leaderboard => 'Classifica',
-      Phase.finished => 'Fine partita',
-      Phase.disconnected => 'Disconnesso',
-      _ => round == null ? '' : '${round.mode.emoji} ${round.mode.label}',
+      Phase.lobby => s is HostSession ? tr.titleHostLobby : tr.titleLobby,
+      Phase.leaderboard => tr.titleLeaderboard,
+      Phase.finished => tr.titleFinished,
+      Phase.disconnected => tr.titleDisconnected,
+      _ => round == null ? '' : '${round.mode.emoji} ${round.mode.title}',
     };
     final subtitle = switch (s.phase) {
       Phase.question || Phase.reveal || Phase.review when round != null =>
-        'Round ${s.roundIndex + 1}/${s.rounds.length} · sfida ${s.indexInRound + 1}/${round.count}',
+        tr.roundProgress('${s.roundIndex + 1}', '${s.rounds.length}', '${s.indexInRound + 1}', '${round.count}'),
       _ => null,
     };
     return Padding(
@@ -191,7 +192,7 @@ class RoundIntroView extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text('ROUND ${s.roundIndex + 1} DI ${s.rounds.length}',
+          Text(tr.roundOf('${s.roundIndex + 1}', '${s.rounds.length}'),
               style: const TextStyle(letterSpacing: 3, fontWeight: FontWeight.w700, color: Q.textDim)),
           const SizedBox(height: 20),
           TweenAnimationBuilder<double>(
@@ -212,11 +213,11 @@ class RoundIntroView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 28),
-          BigTitle(m.label, size: 42, shadow: Q.darker(m.color, 0.1)),
+          BigTitle(m.title, size: 42, shadow: Q.darker(m.color, 0.1)),
           const SizedBox(height: 12),
-          Text(m.description, textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, color: Q.textDim)),
+          Text(m.desc, textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, color: Q.textDim)),
           const SizedBox(height: 20),
-          Text('${round.count} sfide', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Q.yellow)),
+          Text(tr.nChallenges('${round.count}'), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Q.yellow)),
         ],
       ),
     );

@@ -6,13 +6,14 @@ import '../../game/game_session.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 import '../common.dart';
+import '../../l10n/l10n.dart';
 
 /// Risposta scritta: campo di testo e invio. A tempo scaduto manda quanto scritto.
 class TextAnswer extends StatefulWidget {
-  const TextAnswer({super.key, required this.s, this.hint = 'Scrivi la risposta', this.maxLength = 40});
+  const TextAnswer({super.key, required this.s, this.hint, this.maxLength = 40});
 
   final GameSession s;
-  final String hint;
+  final String? hint;
   final int maxLength;
 
   @override
@@ -63,11 +64,11 @@ class _TextAnswerState extends State<TextAnswer> with AutoSubmit {
           textAlign: TextAlign.center,
           textCapitalization: TextCapitalization.sentences,
           style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: Colors.white),
-          decoration: InputDecoration(hintText: widget.hint, counterText: ''),
+          decoration: InputDecoration(hintText: widget.hint ?? tr.writeAnswer, counterText: ''),
           onSubmitted: (_) => _send(),
         ),
         const SizedBox(height: 12),
-        ChunkyButton(onTap: _send, child: const Text('Invia')),
+        ChunkyButton(onTap: _send, child: Text(tr.send)),
       ],
     );
   }
@@ -162,11 +163,11 @@ class _LetterComposerState extends State<LetterComposer> with AutoSubmit {
                 foreground: Colors.white,
                 depth: 4,
                 onTap: _used.isEmpty ? null : () => setState(_used.clear),
-                child: const Text('Cancella'),
+                child: Text(tr.clear),
               ),
             ),
             const SizedBox(width: 12),
-            Expanded(child: ChunkyButton(onTap: complete ? () => widget.s.submit(_word) : null, child: const Text('Invia'))),
+            Expanded(child: ChunkyButton(onTap: complete ? () => widget.s.submit(_word) : null, child: Text(tr.send))),
           ],
         ),
       ],
@@ -203,7 +204,7 @@ class TextResults extends StatelessWidget {
     final entries = rv.answers.entries.toList()..sort((a, b) => (rv.points[b.key] ?? 0).compareTo(rv.points[a.key] ?? 0));
     return Column(
       children: [
-        const Text('Risposta', style: TextStyle(color: Q.textDim, fontSize: 16)),
+        Text(tr.answer, style: const TextStyle(color: Q.textDim, fontSize: 16)),
         BigTitle(rv.answer?.toString() ?? '', size: 36, color: Q.yellow),
         const SizedBox(height: 12),
         Expanded(

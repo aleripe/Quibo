@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'l10n/l10n.dart';
 import 'screens/home_screen.dart';
 import 'ui/theme.dart';
 
@@ -19,8 +20,13 @@ class QuiboApp extends StatelessWidget {
       title: 'Quibo',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
-      // Lo sfondo animato sta sotto a tutte le schermate.
-      builder: (context, child) => GameBackground(child: child ?? const SizedBox()),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      // Lo sfondo animato sta sotto a tutte le schermate; qui si aggiorna anche la lingua dei testi.
+      builder: (context, child) {
+        tr = AppLocalizations.of(context);
+        return GameBackground(child: child ?? const SizedBox());
+      },
       home: const HomeScreen(),
     );
   }

@@ -13,6 +13,7 @@ import 'modes/puzzles.dart';
 import 'modes/social_views.dart';
 import 'modes/text_answer.dart';
 import 'visuals.dart';
+import '../l10n/l10n.dart';
 
 /// Una sfida in corso, in verifica o appena rivelata. La forma della risposta dipende da [AnswerKind].
 class ChallengeView extends StatelessWidget {
@@ -23,7 +24,7 @@ class ChallengeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = s.challenge;
-    if (c == null) return Center(child: Text(s.error ?? 'Sfida non disponibile'));
+    if (c == null) return Center(child: Text(s.error ?? tr.challengeUnavailable));
     final revealed = s.phase == Phase.reveal && s.reveal != null;
     final review = s.phase == Phase.review;
     final showPhase = s.inShowPhase && !revealed;
@@ -59,7 +60,7 @@ class ChallengeView extends StatelessWidget {
           if (!compactPrompt) ...[
             const SizedBox(height: 6),
             Text(
-              showPhase ? 'Guarda bene! 👀' : _stagePrompt(c),
+              showPhase ? tr.lookCarefully : _stagePrompt(c),
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: c.prompt.length > 70 ? 21 : 25, fontWeight: FontWeight.w700, height: 1.15),
             ),
@@ -79,8 +80,8 @@ class ChallengeView extends StatelessWidget {
     if (s.stage == 1) {
       return switch (c.kind) {
         AnswerKind.bluff => c.prompt,
-        AnswerKind.wager => 'Su quale risposta scommetti?',
-        AnswerKind.impostor => 'Chi è l\'impostore?',
+        AnswerKind.wager => tr.stageWager,
+        AnswerKind.impostor => tr.stageImpostor,
         _ => c.prompt,
       };
     }
@@ -135,7 +136,7 @@ class ChallengeView extends StatelessWidget {
                 ),
               )
             else
-              TextAnswer(key: ValueKey(s.seq), s: s, hint: c.mode == GameMode.whoAmI ? 'Chi sono?' : 'Scrivi la risposta'),
+              TextAnswer(key: ValueKey(s.seq), s: s, hint: c.mode == GameMode.whoAmI ? tr.whoAmIHint : tr.writeAnswer),
           ],
         );
       case AnswerKind.map:
@@ -154,25 +155,24 @@ class ChallengeView extends StatelessWidget {
         return revealed ? CategoriesResults(s: s, c: c) : CategoriesForm(key: ValueKey(s.seq), s: s, c: c);
       case AnswerKind.bluff:
         if (revealed) return BluffResults(s: s, c: c);
-        if (s.stage == 1) return StageVote(s: s, title: 'Qual è la risposta vera?', disabled: s.stageMine);
+        if (s.stage == 1) return StageVote(s: s, title: tr.bluffVote, disabled: s.stageMine);
         return Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('Scrivi una risposta FALSA ma credibile: gli altri dovranno sceglierla al posto di quella vera.',
-                textAlign: TextAlign.center, style: TextStyle(color: Q.textDim)),
+            Text(tr.bluffWrite, textAlign: TextAlign.center, style: const TextStyle(color: Q.textDim)),
             const SizedBox(height: 14),
-            TextAnswer(key: ValueKey('b${s.seq}'), s: s, hint: 'La tua bugia'),
+            TextAnswer(key: ValueKey('b${s.seq}'), s: s, hint: tr.bluffHint),
           ],
         );
       case AnswerKind.wager:
         if (revealed) return WagerResults(s: s, c: c);
-        if (s.stage == 1) return StageVote(s: s, title: 'Chi ci è andato più vicino? Scommetti!');
+        if (s.stage == 1) return StageVote(s: s, title: tr.wagerVote);
         return _NumberInput(key: ValueKey(s.seq), s: s, unit: c.unit);
       case AnswerKind.impostor:
         if (revealed) return ImpostorResults(s: s, c: c);
         if (s.stage == 1) {
           final myIdx = s.players.where((p) => p.connected).toList().indexWhere((p) => p.id == s.myId);
-          return StageVote(s: s, title: 'Vota chi secondo te ha la parola diversa', disabled: myIdx);
+          return StageVote(s: s, title: tr.impostorVote, disabled: myIdx);
         }
         return SecretCard(s: s);
     }
@@ -306,11 +306,11 @@ class _NumberInputState extends State<_NumberInput> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('La tua risposta', style: TextStyle(color: Q.textDim, fontSize: 18)),
+            Text(tr.yourAnswer, style: const TextStyle(color: Q.textDim, fontSize: 18)),
             BigTitle(fmtNum(sent as num), size: 56, color: Q.yellow),
             if (widget.unit != null) Text(widget.unit!, style: const TextStyle(fontSize: 20)),
             const SizedBox(height: 12),
-            const Text('Aspettiamo gli altri…', style: TextStyle(color: Q.textDim)),
+            Text(tr.waitingOthers, style: const TextStyle(color: Q.textDim)),
           ],
         ),
       );
@@ -329,7 +329,7 @@ class _NumberInputState extends State<_NumberInput> {
           onSubmitted: (_) => _send(),
         ),
         const SizedBox(height: 16),
-        ChunkyButton(onTap: _send, child: const Text('Invia')),
+        ChunkyButton(onTap: _send, child: Text(tr.send)),
       ],
     );
   }
@@ -349,7 +349,7 @@ class _NumberResults extends StatelessWidget {
       ..sort((a, b) => ((a.value as num) - target).abs().compareTo(((b.value as num) - target).abs()));
     return Column(
       children: [
-        const Text('Risposta esatta', style: TextStyle(color: Q.textDim, fontSize: 16)),
+        Text(tr.exactAnswer, style: const TextStyle(color: Q.textDim, fontSize: 16)),
         BigTitle('${fmtNum(target)}${c.unit == null ? '' : ' ${c.unit}'}', size: 40, color: Q.yellow),
         const SizedBox(height: 12),
         Expanded(
@@ -391,7 +391,7 @@ class _OrderInputState extends State<_OrderInput> {
     return Column(
       children: [
         if (!widget.revealed)
-          Text(sent == null ? 'Tocca in ordine, dal primo all\'ultimo' : 'Inviato! Aspettiamo gli altri…',
+          Text(sent == null ? tr.orderHint : tr.sentWaiting,
               style: const TextStyle(color: Q.textDim)),
         const SizedBox(height: 8),
         Expanded(
@@ -405,7 +405,7 @@ class _OrderInputState extends State<_OrderInput> {
           const SizedBox(height: 8),
           ChunkyButton(
             onTap: _picked.length == c.options.length ? () => widget.s.submit(List<int>.of(_picked)) : null,
-            child: const Text('Conferma'),
+            child: Text(tr.confirm),
           ),
         ],
       ],
@@ -494,7 +494,7 @@ class _RevealFooter extends StatelessWidget {
         Center(
           child: played
               ? PointsPop(points: pts)
-              : const Text('Tempo scaduto ⏰', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+              : Text(tr.timeUp, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
         ),
       ],
     );

@@ -13,6 +13,8 @@ dependencies:
     sdk: flutter
 
 flutter:
+  # Genera le classi di traduzione dai file ARB in lib/l10n.
+  generate: true
   # Include il font delle icone Material: senza, le icone diventano caratteri a caso.
   uses-material-design: true
 

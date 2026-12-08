@@ -6,6 +6,7 @@ import '../net/host_session.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'session_screen.dart';
+import '../l10n/l10n.dart';
 
 class JoinScreen extends StatefulWidget {
   const JoinScreen({super.key, required this.name, required this.avatar});
@@ -36,7 +37,7 @@ class _JoinScreenState extends State<JoinScreen> {
       );
     } on Object catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Connessione fallita: $e')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr.connectionFailed('$e'))));
       setState(() => _connecting = false);
     }
   }
@@ -69,15 +70,15 @@ class _JoinScreenState extends State<JoinScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Entra in partita')),
+      appBar: AppBar(title: Text(tr.joinTitle)),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
-                "Inquadra il QR code sul telefono di chi ha creato la partita",
+              Text(
+                tr.scanHint,
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 17, color: Q.textDim),
               ),
@@ -118,14 +119,14 @@ class _JoinScreenState extends State<JoinScreen> {
                       controller: _ip,
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
                       style: const TextStyle(color: Colors.white, fontSize: 18),
-                      decoration: const InputDecoration(hintText: "Oppure l'IP: 192.168.43.1"),
+                      decoration: InputDecoration(hintText: tr.ipHint),
                       onSubmitted: (_) => _manual(),
                     ),
                   ),
                   const SizedBox(width: 12),
                   SizedBox(
                     width: 100,
-                    child: ChunkyButton(height: 56, onTap: _connecting ? null : _manual, child: const Text('Entra')),
+                    child: ChunkyButton(height: 56, onTap: _connecting ? null : _manual, child: Text(tr.joinButton)),
                   ),
                 ],
               ),

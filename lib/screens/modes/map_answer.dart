@@ -10,6 +10,7 @@ import '../../game/game_session.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 import '../common.dart';
+import '../../l10n/l10n.dart';
 
 /// Mappa caricata dagli asset (Natural Earth): riquadro e anelli lon/lat.
 class GeoMap {
@@ -182,7 +183,7 @@ class _MapPickerState extends State<MapPicker> with AutoSubmit {
         final color = me == null ? Q.pink : Q.playerColor(me.id);
         return Column(
           children: [
-            if (hint != null) Text('Si trova in: $hint', style: const TextStyle(color: Q.textDim)),
+            if (hint != null) Text(tr.locatedIn(hint), style: const TextStyle(color: Q.textDim)),
             const SizedBox(height: 6),
             Expanded(
               child: ClipRRect(
@@ -213,11 +214,11 @@ class _MapPickerState extends State<MapPicker> with AutoSubmit {
             ),
             const SizedBox(height: 10),
             if (sent)
-              const Text('Puntina piazzata! Aspettiamo gli altri…', style: TextStyle(color: Q.textDim, fontSize: 16))
+              Text(tr.pinPlaced, style: const TextStyle(color: Q.textDim, fontSize: 16))
             else
               ChunkyButton(
                 onTap: _pick == null ? null : () => widget.s.submit([_pick!.$1, _pick!.$2]),
-                child: Text(_pick == null ? 'Tocca la mappa' : 'Conferma'),
+                child: Text(_pick == null ? tr.tapMap : tr.confirm),
               ),
           ],
         );

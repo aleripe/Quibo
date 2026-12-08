@@ -6,6 +6,7 @@ import '../../game/game_session.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 import '../common.dart';
+import '../../l10n/l10n.dart';
 
 /// Lista di opzioni da votare nella seconda fase. [disabled]: opzione non votabile.
 class StageVote extends StatelessWidget {
@@ -46,7 +47,7 @@ class StageVote extends StatelessWidget {
                         child: Row(
                           children: [
                             Expanded(child: Text(s.stageOptions[i], style: const TextStyle(fontSize: 18))),
-                            if (i == disabled) const Text('la tua', style: TextStyle(fontSize: 13)),
+                            if (i == disabled) Text(tr.yours, style: const TextStyle(fontSize: 13)),
                           ],
                         ),
                       ),
@@ -87,7 +88,7 @@ class BluffResults extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Text(
-              '🎯 ${found.map((id) => s.playerById(id)?.name ?? '?').join(', ')} ha scritto la verità!',
+              tr.wroteTruth(found.map((id) => s.playerById(id)?.name ?? '?').join(', ')),
               textAlign: TextAlign.center,
               style: const TextStyle(fontWeight: FontWeight.w700, color: Q.yellow),
             ),
@@ -105,9 +106,9 @@ class BluffResults extends StatelessWidget {
                     children: [
                       Expanded(child: Text(options[i], style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
                       if (i == truth)
-                        const Text('VERITÀ', style: TextStyle(fontWeight: FontWeight.w700, color: Q.green))
+                        Text(tr.truth, style: const TextStyle(fontWeight: FontWeight.w700, color: Q.green))
                       else
-                        Text('di ${authors[i].map((id) => s.playerById(id)?.name ?? '?').join(', ')}',
+                        Text(tr.byAuthors(authors[i].map((id) => s.playerById(id)?.name ?? '?').join(', ')),
                             style: const TextStyle(color: Q.textDim)),
                     ],
                   ),
@@ -147,7 +148,7 @@ class WagerResults extends StatelessWidget {
     final counts = rv.counts ?? List.filled(options.length, 0);
     return Column(
       children: [
-        const Text('Risposta esatta', style: TextStyle(color: Q.textDim)),
+        Text(tr.exactAnswer, style: const TextStyle(color: Q.textDim)),
         BigTitle('${fmtNum(rv.answer as num)}${c.unit == null ? '' : ' ${c.unit}'}', size: 38, color: Q.yellow),
         const SizedBox(height: 10),
         Expanded(
@@ -196,10 +197,10 @@ class _SecretCardState extends State<SecretCard> {
     final ready = widget.s.myAnswer == true;
     return Column(
       children: [
-        const Text(
-          'Tutti hanno la stessa parola tranne uno, che ne ha una simile. Anche tu potresti essere l\'impostore!',
+        Text(
+          tr.impostorIntro,
           textAlign: TextAlign.center,
-          style: TextStyle(color: Q.textDim),
+          style: const TextStyle(color: Q.textDim),
         ),
         const SizedBox(height: 16),
         Expanded(
@@ -210,12 +211,12 @@ class _SecretCardState extends State<SecretCard> {
               child: Center(
                 child: _visible
                     ? BigTitle(word ?? '…', size: 44, color: Q.yellow)
-                    : const Column(
+                    : Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text('🤫', style: TextStyle(fontSize: 56)),
-                          Text('Tocca per vedere la tua parola', style: TextStyle(fontSize: 18)),
-                          Text('(non farla vedere agli altri)', style: TextStyle(color: Q.textDim)),
+                          const Text('🤫', style: TextStyle(fontSize: 56)),
+                          Text(tr.tapToSee, style: const TextStyle(fontSize: 18)),
+                          Text(tr.dontShow, style: const TextStyle(color: Q.textDim)),
                         ],
                       ),
               ),
@@ -223,11 +224,11 @@ class _SecretCardState extends State<SecretCard> {
           ),
         ),
         const SizedBox(height: 14),
-        const Text('A turno, ognuno dice ad alta voce una parola legata alla propria.', textAlign: TextAlign.center),
+        Text(tr.takeTurns, textAlign: TextAlign.center),
         const SizedBox(height: 10),
         ChunkyButton(
           onTap: ready ? null : () => widget.s.submit(true),
-          child: Text(ready ? 'Aspettiamo gli altri…' : 'Pronto a votare'),
+          child: Text(ready ? tr.waitingOthers : tr.readyToVote),
         ),
       ],
     );
@@ -250,12 +251,12 @@ class ImpostorResults extends StatelessWidget {
     final counts = rv.counts ?? List.filled(options.length, 0);
     return Column(
       children: [
-        const Text("L'impostore era", style: TextStyle(color: Q.textDim, fontSize: 18)),
+        Text(tr.impostorWas, style: const TextStyle(color: Q.textDim, fontSize: 18)),
         const SizedBox(height: 8),
         if (impostor != null) AvatarBubble(player: impostor, size: 80, ring: true),
         if (impostor != null) BigTitle(impostor.name, size: 36),
         const SizedBox(height: 6),
-        Text(caught ? 'Scoperto! 🎉' : 'Non l\'avete scoperto! 😈',
+        Text(caught ? tr.caught : tr.notCaught,
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: caught ? Q.green : Q.red)),
         if (rv.note != null) ...[
           const SizedBox(height: 6),
@@ -273,7 +274,7 @@ class ImpostorResults extends StatelessWidget {
                     child: Row(
                       children: [
                         Expanded(child: Text(options[i], style: const TextStyle(fontSize: 17))),
-                        Text('${counts.length > i ? counts[i] : 0} voti', style: const TextStyle(fontWeight: FontWeight.w700)),
+                        Text(tr.votes('${counts.length > i ? counts[i] : 0}'), style: const TextStyle(fontWeight: FontWeight.w700)),
                       ],
                     ),
                   ),

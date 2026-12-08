@@ -8,6 +8,7 @@ import '../../game/game_session.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 import '../common.dart';
+import '../../l10n/l10n.dart';
 
 const _groupColors = [Color(0xFFFFC300), Color(0xFF06D6A0), Color(0xFF4CC9F0), Color(0xFFB388FF)];
 
@@ -82,9 +83,9 @@ class _ConnectionsGameState extends State<ConnectionsGame> with AutoSubmit {
     final found = _solved.length;
     setState(() {
       _mistakes++;
-      _message = best == 3 ? 'Quasi! Ne manca una' : 'No, non sono un gruppo';
+      _message = best == 3 ? tr.connAlmost : tr.connNo;
       if (_mistakes >= maxMistakes) {
-        _message = 'Errori finiti!';
+        _message = tr.connOut;
         for (var gi = 0; gi < _groups.length; gi++) {
           if (!_solved.contains(gi)) _solved.add(gi);
         }
@@ -154,7 +155,7 @@ class _ConnectionsGameState extends State<ConnectionsGame> with AutoSubmit {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('Errori: ', style: TextStyle(color: Q.textDim)),
+            Text(tr.mistakes, style: const TextStyle(color: Q.textDim)),
             for (var i = 0; i < maxMistakes; i++)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 3),
@@ -165,7 +166,7 @@ class _ConnectionsGameState extends State<ConnectionsGame> with AutoSubmit {
         if (_message != null) Text(_message!, style: const TextStyle(fontWeight: FontWeight.w700, color: Q.yellow)),
         const SizedBox(height: 6),
         if (done)
-          Text(_solved.length == _groups.length && _mistakes < maxMistakes ? 'Risolto! Aspettiamo gli altri…' : 'Aspettiamo gli altri…',
+          Text(_solved.length == _groups.length && _mistakes < maxMistakes ? tr.solvedWaiting : tr.waitingOthers,
               style: const TextStyle(color: Q.textDim))
         else
           Row(
@@ -177,12 +178,12 @@ class _ConnectionsGameState extends State<ConnectionsGame> with AutoSubmit {
                   depth: 4,
                   height: 52,
                   onTap: () => setState(() => _words.shuffle()),
-                  child: const Text('Mescola'),
+                  child: Text(tr.shuffle),
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: ChunkyButton(height: 52, onTap: _selected.length == 4 ? _check : null, child: const Text('Prova')),
+                child: ChunkyButton(height: 52, onTap: _selected.length == 4 ? _check : null, child: Text(tr.tryGroup)),
               ),
             ],
           ),
@@ -279,9 +280,9 @@ class _WordleGameState extends State<WordleGame> with AutoSubmit {
         if (_current.isNotEmpty) _current = _current.substring(0, _current.length - 1);
       } else if (k == 'INVIO') {
         if (_current.length < 5) {
-          _message = 'Servono 5 lettere';
+          _message = tr.need5;
         } else if (_dict != null && !_dict!.contains(_current) && _current != _word) {
-          _message = 'Parola non nel dizionario';
+          _message = tr.notInDict;
         } else {
           _guesses.add(_current);
           _current = '';
@@ -329,7 +330,7 @@ class _WordleGameState extends State<WordleGame> with AutoSubmit {
         SizedBox(
           height: 24,
           child: Text(
-            _message ?? (_over ? (_won ? 'Trovata in ${_guesses.length}! Aspettiamo gli altri…' : 'Era $_word') : ''),
+            _message ?? (_over ? (_won ? tr.foundIn('${_guesses.length}') : tr.wordWas(_word)) : ''),
             style: const TextStyle(fontWeight: FontWeight.w700, color: Q.yellow),
           ),
         ),
@@ -411,19 +412,18 @@ class PuzzleResults extends StatelessWidget {
       final secs = ((m['ms'] as int? ?? 0) / 1000).round();
       final ok = m['ok'] == true;
       return switch (type) {
-        'wordle' => ok ? 'In ${m['steps']} tentativi · ${secs}s' : 'Non trovata',
-        'memory' => ok ? 'In ${m['steps']} mosse · ${secs}s' : 'Non finito',
-        'jigsaw' => ok ? 'In ${m['steps']} scambi · ${secs}s' : 'Non finito',
-        'slide' => ok ? 'In ${m['steps']} mosse · ${secs}s' : 'Non finito',
-        'simon' => ok ? 'Livello ${100 - (m['steps'] as int)}' : 'Livello 0',
-        _ => ok ? 'Risolto con ${m['steps']} errori · ${secs}s' : '${m['progress']} gruppi su 4',
+        'wordle' => ok ? tr.resWordleOk('${m['steps']}', '$secs') : tr.resWordleNo,
+        'memory' || 'slide' => ok ? tr.resMovesOk('${m['steps']}', '$secs') : tr.resNotFinished,
+        'jigsaw' => ok ? tr.resSwapsOk('${m['steps']}', '$secs') : tr.resNotFinished,
+        'simon' => tr.resLevel(ok ? '${100 - (m['steps'] as int)}' : '0'),
+        _ => ok ? tr.resConnOk('${m['steps']}', '$secs') : tr.resConnNo('${m['progress']}'),
       };
     }
 
     return Column(
       children: [
         if (wordle) ...[
-          const Text('La parola era', style: TextStyle(color: Q.textDim)),
+          Text(tr.theWordWas, style: const TextStyle(color: Q.textDim)),
           BigTitle(c.visual?['word'] as String? ?? '', size: 40, color: Q.yellow),
           const SizedBox(height: 10),
         ],
@@ -511,7 +511,7 @@ class _MemoryGameState extends State<MemoryGame> with AutoSubmit {
     final done = widget.s.myAnswer != null;
     return Column(
       children: [
-        Text('Mosse: $_moves · Coppie: ${_matched.length ~/ 2}/${_cards.length ~/ 2}',
+        Text(tr.memoryStatus('$_moves', '${_matched.length ~/ 2}', '${_cards.length ~/ 2}'),
             style: const TextStyle(fontWeight: FontWeight.w700, color: Q.textDim)),
         const SizedBox(height: 8),
         Expanded(
@@ -530,7 +530,7 @@ class _MemoryGameState extends State<MemoryGame> with AutoSubmit {
         ),
         const SizedBox(height: 8),
         if (done)
-          Text(_matched.length == _cards.length ? 'Fatto in $_moves mosse! Aspettiamo gli altri…' : 'Aspettiamo gli altri…',
+          Text(_matched.length == _cards.length ? tr.doneInMoves('$_moves') : tr.waitingOthers,
               style: const TextStyle(color: Q.textDim)),
       ],
     );
@@ -697,7 +697,7 @@ class _JigsawGameState extends State<JigsawGame> with AutoSubmit {
         Row(
           children: [
             Expanded(
-              child: Text('Scambi: $_moves · Al posto giusto: $_inPlace/${_order.length}',
+              child: Text(tr.jigsawStatus('$_moves', '$_inPlace', '${_order.length}'),
                   style: const TextStyle(fontWeight: FontWeight.w700, color: Q.textDim)),
             ),
             GestureDetector(
@@ -707,9 +707,9 @@ class _JigsawGameState extends State<JigsawGame> with AutoSubmit {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(color: Q.card, borderRadius: BorderRadius.circular(20)),
-                child: const Row(
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
-                  children: [Icon(Icons.visibility_rounded, size: 18, color: Colors.white), SizedBox(width: 6), Text('Tieni premuto')],
+                  children: [const Icon(Icons.visibility_rounded, size: 18, color: Colors.white), const SizedBox(width: 6), Text(tr.holdToPeek)],
                 ),
               ),
             ),
@@ -749,10 +749,10 @@ class _JigsawGameState extends State<JigsawGame> with AutoSubmit {
         ),
         const SizedBox(height: 8),
         if (done)
-          Text(_inPlace == _order.length ? 'Ricomposto in $_moves scambi! Aspettiamo gli altri…' : 'Aspettiamo gli altri…',
+          Text(_inPlace == _order.length ? tr.jigsawDone('$_moves') : tr.waitingOthers,
               style: const TextStyle(color: Q.textDim))
         else
-          const Text('Tocca due tessere per scambiarle', style: TextStyle(color: Q.textDim)),
+          Text(tr.jigsawHint, style: const TextStyle(color: Q.textDim)),
       ],
     );
   }
@@ -849,7 +849,7 @@ class _SlideGameState extends State<SlideGame> with AutoSubmit {
     final done = widget.s.myAnswer != null;
     return Column(
       children: [
-        Text('Mosse: $_moves · Al posto giusto: $_inPlace/${_tiles.length - 1}',
+        Text(tr.slideStatus('$_moves', '$_inPlace', '${_tiles.length - 1}'),
             style: const TextStyle(fontWeight: FontWeight.w700, color: Q.textDim)),
         const SizedBox(height: 10),
         Expanded(
@@ -902,8 +902,8 @@ class _SlideGameState extends State<SlideGame> with AutoSubmit {
         const SizedBox(height: 8),
         Text(
           done
-              ? (_solved ? 'Fatto in $_moves mosse! Aspettiamo gli altri…' : 'Aspettiamo gli altri…')
-              : 'Tocca una tessera vicina alla casella vuota per farla scorrere',
+              ? (_solved ? tr.doneInMoves('$_moves') : tr.waitingOthers)
+              : tr.slideHint,
           textAlign: TextAlign.center,
           style: const TextStyle(color: Q.textDim),
         ),
@@ -1007,10 +1007,10 @@ class _SimonGameState extends State<SimonGame> with AutoSubmit {
   Widget build(BuildContext context) {
     final done = widget.s.myAnswer != null;
     final status = _failed
-        ? 'Sbagliato! Sei arrivato al livello ${_level - 1}'
+        ? tr.simonFail('${_level - 1}')
         : done
-            ? 'Aspettiamo gli altri…'
-            : (_showing ? 'Guarda… (livello $_level)' : 'Tocca a te! ${_pos + 1}/$_level');
+            ? tr.waitingOthers
+            : (_showing ? tr.simonWatch('$_level') : tr.simonTurn('${_pos + 1}', '$_level'));
     return Column(
       children: [
         Text(status, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
@@ -1042,7 +1042,7 @@ class _SimonGameState extends State<SimonGame> with AutoSubmit {
             ),
           ),
         ),
-        if (done && !_failed && _level > maxLevel) const Text('Sequenza completata! 🏆', style: TextStyle(color: Q.yellow)),
+        if (done && !_failed && _level > maxLevel) Text(tr.simonDone, style: const TextStyle(color: Q.yellow)),
       ],
     );
   }

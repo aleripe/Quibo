@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../game/game_session.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
+import '../l10n/l10n.dart';
 
 /// Numero con i punti delle migliaia, all'italiana.
 String fmtNum(num v) {
@@ -80,9 +81,9 @@ mixin AutoSubmit<T extends StatefulWidget> on State<T> {
 
 /// Messaggio di attesa dopo aver risposto.
 class WaitingOthers extends StatelessWidget {
-  const WaitingOthers({super.key, this.title = 'Risposta inviata!', this.value});
+  const WaitingOthers({super.key, this.title, this.value});
 
-  final String title;
+  final String? title;
   final String? value;
 
   @override
@@ -91,13 +92,13 @@ class WaitingOthers extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Text('✅', style: TextStyle(fontSize: 48)),
-            Text(title, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+            Text(title ?? tr.answerSent, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
             if (value != null) ...[
               const SizedBox(height: 8),
               BigTitle(value!, size: 34, color: Q.yellow),
             ],
             const SizedBox(height: 8),
-            const Text('Aspettiamo gli altri…', style: TextStyle(color: Q.textDim)),
+            Text(tr.waitingOthers, style: const TextStyle(color: Q.textDim)),
           ],
         ),
       );

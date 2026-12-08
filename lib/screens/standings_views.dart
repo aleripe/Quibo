@@ -4,6 +4,7 @@ import '../game/game_session.dart';
 import '../net/host_session.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
+import '../l10n/l10n.dart';
 
 /// Classifica tra un round e l'altro, con i punti fatti nel round.
 class LeaderboardView extends StatelessWidget {
@@ -18,7 +19,7 @@ class LeaderboardView extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
-          Text('DOPO ${s.roundIndex} ROUND SU ${s.rounds.length}',
+          Text(tr.afterRounds('${s.roundIndex}', '${s.rounds.length}'),
               style: const TextStyle(letterSpacing: 2, fontWeight: FontWeight.w700, color: Q.textDim)),
           const SizedBox(height: 12),
           Expanded(
@@ -39,7 +40,7 @@ class LeaderboardView extends StatelessWidget {
             ),
           ),
           if (s.roundIndex < s.rounds.length)
-            Text('Prossimo: ${s.rounds[s.roundIndex].mode.emoji} ${s.rounds[s.roundIndex].mode.label}',
+            Text(tr.nextMode('${s.rounds[s.roundIndex].mode.emoji} ${s.rounds[s.roundIndex].mode.title}'),
                 style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Q.yellow)),
         ],
       ),
@@ -107,7 +108,7 @@ class PodiumView extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              if (ranking.isNotEmpty) BigTitle('${ranking.first.name} vince!', size: 36, color: Q.yellow),
+              if (ranking.isNotEmpty) BigTitle(tr.wins(ranking.first.name), size: 36, color: Q.yellow),
               const SizedBox(height: 16),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -152,7 +153,7 @@ class PodiumView extends StatelessWidget {
                 ),
               ),
               if (host != null) ...[
-                ChunkyButton(onTap: host.backToLobby, child: const Text('Nuova partita')),
+                ChunkyButton(onTap: host.backToLobby, child: Text(tr.newGame)),
                 const SizedBox(height: 12),
               ],
               ChunkyButton(
@@ -161,7 +162,7 @@ class PodiumView extends StatelessWidget {
                 depth: 4,
                 height: 54,
                 onTap: onExit,
-                child: const Text('Esci'),
+                child: Text(tr.exit),
               ),
             ],
           ),
@@ -184,11 +185,11 @@ class DisconnectedView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Text('🔌', textAlign: TextAlign.center, style: TextStyle(fontSize: 72)),
-            const BigTitle('Connessione persa', size: 32),
+            BigTitle(tr.connectionLost, size: 32),
             const SizedBox(height: 8),
-            const Text("L'host si è disconnesso o è uscito dalla rete.", textAlign: TextAlign.center, style: TextStyle(color: Q.textDim)),
+            Text(tr.hostLeft, textAlign: TextAlign.center, style: const TextStyle(color: Q.textDim)),
             const SizedBox(height: 24),
-            ChunkyButton(onTap: onExit, child: const Text('Torna alla home')),
+            ChunkyButton(onTap: onExit, child: Text(tr.backHome)),
           ],
         ),
       );

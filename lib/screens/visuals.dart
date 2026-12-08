@@ -6,6 +6,7 @@ import '../ui/theme.dart';
 import '../ui/tile_reveal.dart';
 import '../ui/widgets.dart';
 import 'modes/map_answer.dart';
+import '../l10n/l10n.dart';
 
 /// Disegna la parte grafica di una sfida ([Challenge.visual]).
 /// [progress]: quanto tempo è passato, da 0 a 1 (tessere delle bandiere).
@@ -108,7 +109,7 @@ class ChallengeVisual extends StatelessWidget {
           ),
         if (!revealed && shown < clues.length)
           Text(
-            'Prossimo indizio tra ${((clueMs - elapsedMs % clueMs) / 1000).ceil()}s · ora vale ${1000 - 180 * (shown - 1)} punti',
+            tr.nextClue('${((clueMs - elapsedMs % clueMs) / 1000).ceil()}', '${1000 - 180 * (shown - 1)}'),
             textAlign: TextAlign.center,
             style: const TextStyle(color: Q.textDim),
           ),

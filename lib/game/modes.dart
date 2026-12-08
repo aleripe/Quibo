@@ -112,14 +112,6 @@ enum GameMode {
   }
 }
 
-String familyLabel(ModeFamily f) => switch (f) {
-      ModeFamily.knowledge => 'Cultura',
-      ModeFamily.geography => 'Geografia',
-      ModeFamily.words => 'Deduzione e parole',
-      ModeFamily.puzzles => 'Rompicapo',
-      ModeFamily.social => 'Sociali',
-    };
-
 /// Un round della partita: una modalità e quante sfide.
 class RoundSpec {
   RoundSpec(this.mode, this.count);
@@ -140,34 +132,34 @@ class RoundSpec {
 
 /// Partite pronte, per chi non vuole comporre.
 final Map<String, List<RoundSpec> Function()> presets = {
-  'Classica': () => [
+  'classic': () => [
         RoundSpec(GameMode.quiz, 4),
         RoundSpec(GameMode.flags, 3),
         RoundSpec(GameMode.trueFalse, 4),
         RoundSpec(GameMode.estimate, 3),
         RoundSpec(GameMode.whoAmI, 2),
       ],
-  'Giramondo': () => [
+  'world': () => [
         RoundSpec(GameMode.capitals, 4),
         RoundSpec(GameMode.whereEurope, 3),
         RoundSpec(GameMode.shapes, 3),
         RoundSpec(GameMode.distance, 2),
         RoundSpec(GameMode.whereWorld, 3),
       ],
-  'Italia': () => [
+  'italy': () => [
         RoundSpec(GameMode.whereItaly, 5),
         RoundSpec(GameMode.quiz, 3),
         RoundSpec(GameMode.categories, 1),
         RoundSpec(GameMode.higherLower, 3),
       ],
-  'Cervelli': () => [
+  'brains': () => [
         RoundSpec(GameMode.connections, 1),
         RoundSpec(GameMode.wordle, 1),
         RoundSpec(GameMode.anagram, 4),
         RoundSpec(GameMode.order, 3),
         RoundSpec(GameMode.intruder, 3),
       ],
-  'Rompicapo': () => [
+  'puzzles': () => [
         RoundSpec(GameMode.memory, 2),
         RoundSpec(GameMode.jigsaw, 2),
         RoundSpec(GameMode.slide, 1),
@@ -175,7 +167,7 @@ final Map<String, List<RoundSpec> Function()> presets = {
         RoundSpec(GameMode.connections, 1),
         RoundSpec(GameMode.wordle, 1),
       ],
-  'Serata': () => [
+  'evening': () => [
         RoundSpec(GameMode.bluff, 3),
         RoundSpec(GameMode.wager, 3),
         RoundSpec(GameMode.impostor, 2),

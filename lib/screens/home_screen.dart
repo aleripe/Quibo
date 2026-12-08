@@ -6,6 +6,7 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'join_screen.dart';
 import 'session_screen.dart';
+import '../l10n/l10n.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -23,13 +24,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _host() async {
     setState(() => _busy = true);
-    final session = HostSession(_trimmed, _avatar);
+    final session = HostSession(_trimmed, _avatar, lang: Localizations.localeOf(context).languageCode);
     try {
       await session.start();
     } on Object catch (e) {
       session.dispose();
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Impossibile avviare la partita: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr.cannotStart('$e'))));
         setState(() => _busy = false);
       }
       return;
@@ -65,13 +66,13 @@ class _HomeScreenState extends State<HomeScreen> {
               child: const BigTitle('Quibo', size: 72, color: Q.yellow),
             ),
             const SizedBox(height: 6),
-            const Text(
-              'Sfide tra amici allo stesso tavolo.\nSenza internet.',
+            Text(
+              tr.tagline,
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 17, color: Q.textDim),
             ),
             const SizedBox(height: 32),
-            const Text('Scegli il tuo avatar', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+            Text(tr.chooseAvatar, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
             const SizedBox(height: 10),
             GlassCard(
               padding: const EdgeInsets.all(12),
@@ -109,7 +110,7 @@ class _HomeScreenState extends State<HomeScreen> {
               textCapitalization: TextCapitalization.words,
               style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: Colors.white),
               decoration: InputDecoration(
-                hintText: 'Il tuo nome',
+                hintText: tr.yourName,
                 prefixIcon: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Text(_avatar, style: const TextStyle(fontSize: 26)),
@@ -121,9 +122,9 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 12),
             ChunkyButton(
               onTap: ready ? _host : null,
-              child: const Row(
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [Icon(Icons.wifi_tethering_rounded), SizedBox(width: 10), Text('Crea partita')],
+                children: [const Icon(Icons.wifi_tethering_rounded), const SizedBox(width: 10), Text(tr.createGame)],
               ),
             ),
             const SizedBox(height: 14),
@@ -131,9 +132,9 @@ class _HomeScreenState extends State<HomeScreen> {
               onTap: ready ? _join : null,
               color: Q.pink,
               foreground: Colors.white,
-              child: const Row(
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [Icon(Icons.qr_code_scanner_rounded), SizedBox(width: 10), Text('Entra in una partita')],
+                children: [const Icon(Icons.qr_code_scanner_rounded), const SizedBox(width: 10), Text(tr.joinGame)],
               ),
             ),
             const SizedBox(height: 20),
@@ -141,21 +142,12 @@ class _HomeScreenState extends State<HomeScreen> {
               onPressed: () => showDialog<void>(
                 context: context,
                 builder: (context) => AlertDialog(
-                  title: const Text('Crediti'),
-                  content: const SingleChildScrollView(
-                    child: Text(
-                      'Città e coordinate: GeoNames (geonames.org), licenza CC BY 4.0.\n\n'
-                      'Confini e sagome dei paesi: Natural Earth, pubblico dominio.\n\n'
-                      'Bandiere: flag-icons, licenza MIT.\n\n'
-                      'Nomi dei paesi: i18n-iso-countries, licenza MIT.\n\n'
-                      'Dizionario di Parola segreta: an-array-of-italian-words, licenza MIT.\n\n'
-                      'Font Fredoka: SIL Open Font License.',
-                    ),
-                  ),
-                  actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Chiudi'))],
+                  title: Text(tr.credits),
+                  content: SingleChildScrollView(child: Text(tr.creditsText)),
+                  actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr.close))],
                 ),
               ),
-              child: const Text('Crediti', style: TextStyle(color: Q.textDim)),
+              child: Text(tr.credits, style: const TextStyle(color: Q.textDim)),
             ),
           ],
         ),

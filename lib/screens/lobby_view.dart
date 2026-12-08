@@ -2,10 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../game/game_session.dart';
+import '../game/content/pack.dart';
 import '../game/modes.dart';
 import '../net/host_session.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
+import '../l10n/l10n.dart';
 
 /// Sala d'attesa: chi è dentro, invito con QR (host) e scaletta della partita.
 class LobbyView extends StatefulWidget {
@@ -35,7 +37,7 @@ class _LobbyViewState extends State<LobbyView> {
             children: [
               if (host != null) _invite(host) else _waiting(),
               const SizedBox(height: 20),
-              _sectionTitle('Giocatori', '${s.players.length}'),
+              _sectionTitle(tr.players, '${s.players.length}'),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 12,
@@ -55,7 +57,7 @@ class _LobbyViewState extends State<LobbyView> {
                 ],
               ),
               const SizedBox(height: 24),
-              _sectionTitle('La partita', '${s.rounds.length} round · $totalChallenges sfide · ~$minutes min'),
+              _sectionTitle(tr.theGame, tr.gameSummary('${s.rounds.length}', '$totalChallenges', '$minutes')),
               const SizedBox(height: 10),
               if (host != null) ..._composer(host) else ..._readOnlyRounds(s),
             ],
@@ -67,7 +69,7 @@ class _LobbyViewState extends State<LobbyView> {
             child: ChunkyButton(
               height: 64,
               onTap: s.rounds.isEmpty ? null : host.startGame,
-              child: Text(s.players.length < 2 ? 'Inizia (da solo per provare)' : 'Inizia la partita!'),
+              child: Text(s.players.length < 2 ? tr.startSolo : tr.startGame),
             ),
           ),
       ],
@@ -85,14 +87,16 @@ class _LobbyViewState extends State<LobbyView> {
         ],
       );
 
-  Widget _waiting() => const GlassCard(
+  Widget _waiting() => GlassCard(
         child: Column(
           children: [
-            Text('🎉', style: TextStyle(fontSize: 48)),
-            SizedBox(height: 4),
-            Text('Sei dentro!', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
-            SizedBox(height: 4),
-            Text("Aspetta che l'host faccia partire la partita.", textAlign: TextAlign.center, style: TextStyle(color: Q.textDim)),
+            const Text('🎉', style: TextStyle(fontSize: 48)),
+            const SizedBox(height: 4),
+            Text(tr.youreIn, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 4),
+            Text(tr.waitHost, textAlign: TextAlign.center, style: const TextStyle(color: Q.textDim)),
+            const SizedBox(height: 8),
+            Text(tr.contentIn(contentLanguages[widget.s.contentLang] ?? widget.s.contentLang), style: const TextStyle(color: Q.textDim, fontSize: 13)),
           ],
         ),
       );
@@ -103,11 +107,11 @@ class _LobbyViewState extends State<LobbyView> {
         child: Column(
           children: [
             const Text('📡', style: TextStyle(fontSize: 40)),
-            const Text(
-              "Nessuna rete trovata. Attiva l'hotspot o collegati a un Wi-Fi, poi aggiorna.",
+            Text(
+              tr.noNetwork,
               textAlign: TextAlign.center,
             ),
-            TextButton(onPressed: host.refreshAddresses, child: const Text('Aggiorna')),
+            TextButton(onPressed: host.refreshAddresses, child: Text(tr.refresh)),
           ],
         ),
       );
@@ -126,9 +130,9 @@ class _LobbyViewState extends State<LobbyView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Fate entrare gli amici', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                Text(tr.inviteTitle, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
-                const Text('Scansionate il QR dall\'app, sulla stessa rete o hotspot.', style: TextStyle(color: Q.textDim, fontSize: 13)),
+                Text(tr.inviteHint, style: const TextStyle(color: Q.textDim, fontSize: 13)),
                 const SizedBox(height: 8),
                 Text(ip, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Q.yellow)),
                 if (host.addresses.length > 1)
@@ -147,7 +151,7 @@ class _LobbyViewState extends State<LobbyView> {
                 TextButton.icon(
                   onPressed: host.refreshAddresses,
                   icon: const Icon(Icons.refresh_rounded, size: 18),
-                  label: const Text('Aggiorna'),
+                  label: Text(tr.refresh),
                   style: TextButton.styleFrom(foregroundColor: Q.textDim, padding: EdgeInsets.zero),
                 ),
               ],
@@ -167,6 +171,22 @@ class _LobbyViewState extends State<LobbyView> {
       ];
 
   List<Widget> _composer(HostSession host) => [
+        Row(
+          children: [
+            Text(tr.contentLanguage, style: const TextStyle(color: Q.textDim)),
+            const SizedBox(width: 10),
+            for (final e in contentLanguages.entries)
+              Padding(
+                padding: const EdgeInsets.only(right: 6),
+                child: ChoiceChip(
+                  label: Text(e.value),
+                  selected: host.contentLang == e.key,
+                  onSelected: (_) => host.setLanguage(e.key),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
         SizedBox(
           height: 40,
           child: ListView(
@@ -175,9 +195,9 @@ class _LobbyViewState extends State<LobbyView> {
               for (final name in presets.keys)
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
-                  child: ActionChip(label: Text(name), onPressed: () => host.applyPreset(name)),
+                  child: ActionChip(label: Text(presetText(name)), onPressed: () => host.applyPreset(name)),
                 ),
-              ActionChip(avatar: const Text('🎲'), label: const Text('A caso'), onPressed: host.randomRounds),
+              ActionChip(avatar: const Text('🎲'), label: Text(tr.randomRounds), onPressed: host.randomRounds),
             ],
           ),
         ),
@@ -210,9 +230,9 @@ class _LobbyViewState extends State<LobbyView> {
           height: 54,
           depth: 4,
           onTap: () => _pickMode(host),
-          child: const Row(
+          child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: [Icon(Icons.add_rounded), SizedBox(width: 8), Text('Aggiungi round')],
+            children: [const Icon(Icons.add_rounded), const SizedBox(width: 8), Text(tr.addRound)],
           ),
         ),
       ];
@@ -265,9 +285,9 @@ class _RoundTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(m.label, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                Text(m.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                 Text(
-                  editable ? familyLabel(m.family) + (m.minPlayers > 1 ? ' · da ${m.minPlayers} giocatori' : '') : '${round.count} sfide',
+                  editable ? familyText(m.family) + (m.minPlayers > 1 ? ' · ${tr.fromPlayers('${m.minPlayers}')}' : '') : tr.nChallenges('${round.count}'),
                   style: const TextStyle(color: Q.textDim, fontSize: 13),
                 ),
               ],
@@ -309,11 +329,11 @@ class _ModePicker extends StatelessWidget {
         controller: scroll,
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
         children: [
-          const Text('Scegli una modalità', textAlign: TextAlign.center, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+          Text(tr.chooseMode, textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
           for (final f in ModeFamily.values) ...[
             Padding(
               padding: const EdgeInsets.only(top: 16, bottom: 8),
-              child: Text(familyLabel(f).toUpperCase(), style: const TextStyle(color: Q.textDim, letterSpacing: 1.5, fontWeight: FontWeight.w700)),
+              child: Text(familyText(f).toUpperCase(), style: const TextStyle(color: Q.textDim, letterSpacing: 1.5, fontWeight: FontWeight.w700)),
             ),
             for (final m in GameMode.values.where((m) => m.family == f && available.contains(m)))
               Padding(
@@ -337,8 +357,8 @@ class _ModePicker extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(m.label, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-                              Text(m.description, style: const TextStyle(color: Q.textDim, fontSize: 13)),
+                              Text(m.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                              Text(m.desc, style: const TextStyle(color: Q.textDim, fontSize: 13)),
                             ],
                           ),
                         ),

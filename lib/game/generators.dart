@@ -6,6 +6,7 @@ import 'content/countries.dart';
 import 'content/datasets.dart';
 import 'content/geo_types.dart';
 import 'content/pack.dart';
+import 'generated_questions.dart';
 import 'modes.dart';
 
 /// Stato del generatore per una partita: evita di ripetere i contenuti.
@@ -77,12 +78,14 @@ Challenge generateChallenge(GameMode mode, GenContext g) => switch (mode) {
 // ------------------------------------------------------------------ cultura
 
 Challenge _quiz(GenContext g) {
+  if (useGenerated(g, g.pack.quiz.length)) return generatedQuiz(g);
   final (text, options, correct) = g.pickFrom('quiz', g.pack.quiz);
   final (opts, ans) = g.shuffle(options, correct);
   return Challenge(mode: GameMode.quiz, prompt: text, options: opts, answer: ans);
 }
 
 Challenge _trueFalse(GenContext g) {
+  if (useGenerated(g, g.pack.trueFalse.length)) return generatedTrueFalse(g);
   final (text, isTrue, note) = g.pickFrom('tf', g.pack.trueFalse);
   return Challenge(
     mode: GameMode.trueFalse,
@@ -95,6 +98,7 @@ Challenge _trueFalse(GenContext g) {
 }
 
 Challenge _estimate(GenContext g, GameMode mode) {
+  if (useGenerated(g, g.pack.estimate.length)) return generatedEstimate(g, mode);
   final (text, value, unit) = g.pickFrom('est', g.pack.estimate);
   return Challenge(mode: mode, prompt: text, answer: value, unit: unit, timeMs: 20000, stage2TimeMs: 20000);
 }
@@ -142,6 +146,7 @@ Challenge _order(GenContext g) {
 }
 
 Challenge _intruder(GenContext g) {
+  if (useGenerated(g, g.pack.intruder.length)) return generatedIntruder(g);
   final (opts, odd, note) = g.pickFrom('odd', g.pack.intruder);
   final (shuffled, ans) = g.shuffle(opts, odd);
   return Challenge(mode: GameMode.intruder, prompt: g.pack.s('intruder_prompt'), options: shuffled, answer: ans, note: note);

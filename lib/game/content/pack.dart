@@ -180,10 +180,9 @@ class ContentPack {
   late final Set<GameMode> availableModes = {
     for (final m in GameMode.values)
       if (switch (m) {
-        GameMode.quiz => quiz.isNotEmpty,
-        GameMode.trueFalse => trueFalse.isNotEmpty,
-        GameMode.estimate || GameMode.wager => estimate.isNotEmpty,
-        GameMode.intruder => intruder.isNotEmpty,
+        // Senza domande scritte a mano si usano quelle generate da paesi e città.
+        GameMode.quiz || GameMode.trueFalse || GameMode.estimate || GameMode.wager || GameMode.intruder =>
+          _countries.isNotEmpty && _cities.isNotEmpty,
         GameMode.anagram => anagram.isNotEmpty,
         GameMode.whoAmI => whoAmI.isNotEmpty,
         GameMode.connections => connections.isNotEmpty,

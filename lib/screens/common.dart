@@ -103,3 +103,22 @@ class WaitingOthers extends StatelessWidget {
         ),
       );
 }
+
+/// Legge un numero scritto a mano: "1.234,5", "1,234.5", "2.8", "2,8", "1 000".
+/// Un solo separatore seguito da gruppi di tre cifre vale come migliaia nella convenzione
+/// della lingua dei contenuti (punto in italiano, virgola in inglese); altrimenti è il decimale.
+num? parseNumber(String raw, String lang) {
+  var t = raw.replaceAll(RegExp(r"[\s\u00a0\u202f']"), '');
+  final hasDot = t.contains('.');
+  final hasComma = t.contains(',');
+  if (hasDot && hasComma) {
+    final decimal = t.lastIndexOf('.') > t.lastIndexOf(',') ? '.' : ',';
+    t = t.replaceAll(decimal == '.' ? ',' : '.', '').replaceAll(',', '.');
+  } else if (hasDot || hasComma) {
+    final sep = hasDot ? '.' : ',';
+    final thousands = lang == 'en' ? ',' : '.';
+    final grouped = RegExp('^-?\\d{1,3}(\\${sep}\\d{3})+\$').hasMatch(t);
+    t = grouped && (sep == thousands || t.split(sep).length > 2) ? t.replaceAll(sep, '') : t.replaceAll(',', '.');
+  }
+  return num.tryParse(t);
+}

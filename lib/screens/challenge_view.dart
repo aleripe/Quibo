@@ -292,7 +292,7 @@ class _NumberInputState extends State<_NumberInput> {
   }
 
   void _send() {
-    final v = num.tryParse(_ctrl.text.replaceAll('.', '').replaceAll(',', '.'));
+    final v = parseNumber(_ctrl.text, widget.s.contentLang);
     if (v == null) return;
     FocusScope.of(context).unfocus();
     widget.s.submit(v);

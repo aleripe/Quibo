@@ -66,7 +66,8 @@ Le sfide le **genera l'host** e le manda intere (senza soluzione, tranne i rompi
 
 - **Interfaccia**: segue la lingua del telefono. I testi stanno in `lib/l10n/app_<lingua>.arb` (template: `app_it.arb`); per una nuova lingua basta aggiungere il file ARB.
 - **Contenuti**: li sceglie l'host in lobby, per partita. Stanno in `assets/content/<lingua>/` (`strings.json`, `pack.json`, `geo.json`, `words5.txt`) e vanno registrati in `contentLanguages` (`lib/game/content/pack.dart`). Le modalità senza contenuti in quella lingua vengono nascoste.
-- Oggi: italiano completo; inglese completo per interfaccia, geografia, rompicapo, Più o meno, In ordine, Impostore e Nomi cose città.
+- Quiz, Vero o falso, L'intruso e Il più vicino mescolano alle domande scritte a mano (25%) quelle generate da paesi e città (`lib/game/generated_questions.dart`); in una lingua senza domande scritte usano solo quelle generate.
+- Oggi: italiano completo; in inglese mancano solo Chi sono?, Connessioni, Anagramma, Bluff e Parola segreta.
 
 ## Dati
 

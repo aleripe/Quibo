@@ -1,9 +1,11 @@
+import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 
 import 'challenge.dart';
 import 'modes.dart';
 
-enum Phase { lobby, roundIntro, question, reveal, leaderboard, finished, disconnected }
+enum Phase { lobby, roundIntro, question, review, reveal, leaderboard, finished, disconnected }
 
 /// Avatar tra cui scegliere nella home.
 const avatars = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐧', '🐯', '🐵', '🐨', '🦖', '🐝', '🦉', '🐬', '🐲', '🤖'];
@@ -42,6 +44,22 @@ abstract class GameSession extends ChangeNotifier {
 
   Challenge? challenge;
 
+  /// Fase della sfida: 0 = risposta, 1 = voto/scommessa (Bluff, Scommessa, Impostore).
+  int stage = 0;
+
+  /// Opzioni della seconda fase.
+  List<String> stageOptions = [];
+
+  /// Bluff: indice della propria risposta tra le opzioni (non votabile), -1 se nessuna.
+  int stageMine = -1;
+
+  /// Impostore: la parola segreta di questo telefono.
+  String? secretWord;
+
+  /// Nomi, cose, città: risposte di tutti in verifica e voci scartate dall'host ("id:indice").
+  Map<String, List<String>> reviewAnswers = {};
+  Set<String> rejected = {};
+
   /// Momento (locale) in cui è arrivata la sfida: i timer partono da qui.
   DateTime? questionStart;
   Object? myAnswer;
@@ -64,12 +82,20 @@ abstract class GameSession extends ChangeNotifier {
   int get elapsedMs => questionStart == null ? 0 : DateTime.now().difference(questionStart!).inMilliseconds;
 
   /// Durante la fase iniziale (es. memoria) si guarda e basta.
-  bool get inShowPhase => challenge != null && elapsedMs < challenge!.showMs;
+  bool get inShowPhase => challenge != null && stage == 0 && elapsedMs < challenge!.showMs;
+
+  /// Durata della fase in corso.
+  int get stageTimeMs {
+    final c = challenge;
+    if (c == null) return 0;
+    return stage == 1 ? c.stage2TimeMs : c.timeMs;
+  }
 
   /// Frazione di tempo rimasto per rispondere, da 1 a 0.
   double get timeLeftFraction {
     final c = challenge;
     if (c == null || phase != Phase.question) return 0;
+    if (stage == 1) return (1 - elapsedMs / max(1, c.stage2TimeMs)).clamp(0.0, 1.0);
     final win = c.answerWindowMs;
     if (win <= 0) return 0;
     final used = elapsedMs - c.showMs;
@@ -80,7 +106,7 @@ abstract class GameSession extends ChangeNotifier {
   int get secondsLeft {
     final c = challenge;
     if (c == null) return 0;
-    final left = c.timeMs - elapsedMs;
+    final left = stageTimeMs - elapsedMs;
     return left <= 0 ? 0 : (left / 1000).ceil();
   }
 
@@ -94,6 +120,19 @@ abstract class GameSession extends ChangeNotifier {
   }
 
   Player? get me => myId == null ? null : playerById(myId!);
+
+  /// Azzera lo stato della sfida all'arrivo di una nuova.
+  void resetChallengeState() {
+    stage = 0;
+    stageOptions = [];
+    stageMine = -1;
+    secretWord = null;
+    reviewAnswers = {};
+    rejected = {};
+    myAnswer = null;
+    answered = {};
+    reveal = null;
+  }
 
   void snapshotScores() => scoresBeforeRound = {for (final p in players) p.id: p.score};
 

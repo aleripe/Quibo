@@ -6,7 +6,9 @@ import 'dart:math';
 import '../game/game_session.dart';
 import '../game/generators.dart';
 import '../game/modes.dart';
+import '../game/challenge.dart';
 import '../game/scoring.dart';
+import '../game/text_match.dart';
 
 /// Il telefono host: tiene il server WebSocket, genera le sfide e assegna i punti.
 /// Gioca anche lui, come giocatore con id 'host'. Nessun limite di giocatori.
@@ -144,7 +146,7 @@ class HostSession extends GameSession {
       playerById(id)?.connected = false;
     }
     _lobbyChanged();
-    if (phase == Phase.question) _maybeRevealEarly();
+    if (phase == Phase.question) _maybeEndEarly();
   }
 
   // ---------------------------------------------------------------- partita
@@ -186,34 +188,53 @@ class HostSession extends GameSession {
     seq++;
     _answers.clear();
     _elapsed.clear();
-    answered = {};
-    myAnswer = null;
-    reveal = null;
+    _a0 = {};
+    _e0 = {};
+    _stage2 = null;
+    _foundTruth = {};
+    resetChallengeState();
     questionStart = DateTime.now();
     phase = Phase.question;
     _broadcast({'t': 'q', 'seq': seq, 'r': roundIndex, 'i': indexInRound, 'c': c.toPublicJson()});
+    if (c.kind == AnswerKind.impostor) _sendSecrets(c);
     notifyListeners();
     // Piccolo margine per le risposte arrivate all'ultimo istante.
-    _schedule(Duration(milliseconds: c.timeMs + 700), _reveal);
+    _schedule(Duration(milliseconds: c.timeMs + 700), _endStage);
+  }
+
+  /// Impostore: ognuno riceve la sua parola in privato.
+  void _sendSecrets(Challenge c) {
+    final word = c.accepted[0], fake = c.accepted[1];
+    final impostor = c.answer as String;
+    for (final p in players.where((p) => p.connected)) {
+      final w = p.id == impostor ? fake : word;
+      if (p.id == myId) {
+        secretWord = w;
+      } else {
+        final ws = _sockets[p.id];
+        if (ws != null) _send(ws, {'t': 'secret', 'seq': seq, 'word': w});
+      }
+    }
   }
 
   void _register(String pid, Object? s, Object? a) {
     final c = challenge;
     if (phase != Phase.question || c == null || s != seq || _answers.containsKey(pid)) return;
-    final v = c.validate(a);
+    final v = c.validate(a, stage: stage, stage2Options: stageOptions.length);
     if (v == null) return;
+    if (stage == 1 && c.kind == AnswerKind.bluff && v == _mineOf(pid)) return; // non si vota la propria
     final now = DateTime.now().difference(questionStart!).inMilliseconds;
     _answers[pid] = v;
-    _elapsed[pid] = max(0, now - c.showMs);
+    _elapsed[pid] = max(0, now - (stage == 0 ? c.showMs : 0));
     answered.add(pid);
     _broadcast({'t': 'answered', 'id': pid});
     notifyListeners();
-    _maybeRevealEarly();
+    _maybeEndEarly();
   }
 
-  void _maybeRevealEarly() {
+  void _maybeEndEarly() {
     final active = players.where((p) => p.connected).length;
-    if (_answers.length >= active) _reveal();
+    if (_answers.length >= active) _endStage();
   }
 
   @override
@@ -224,11 +245,162 @@ class HostSession extends GameSession {
     notifyListeners();
   }
 
+  /// Fine della fase in corso: seconda fase, verifica o rivelazione.
+  void _endStage() {
+    final c = challenge;
+    if (phase != Phase.question || c == null) return;
+    _timer?.cancel();
+    if (stage == 0 && c.hasStage2) {
+      _startStage2(c);
+    } else if (stage == 0 && c.kind == AnswerKind.categories) {
+      _startReview();
+    } else {
+      _reveal();
+    }
+  }
+
+  Map<String, Object> _a0 = {};
+  Map<String, int> _e0 = {};
+  Stage2? _stage2;
+  Set<String> _foundTruth = {};
+  final Map<String, int> _mine = {};
+
+  int _mineOf(String pid) => _mine[pid] ?? -1;
+
+  void _startStage2(Challenge c) {
+    _a0 = Map.of(_answers);
+    _e0 = Map.of(_elapsed);
+    _answers.clear();
+    _elapsed.clear();
+    _mine.clear();
+    final s2 = switch (c.kind) {
+      AnswerKind.bluff => _bluffStage(c),
+      AnswerKind.wager => _wagerStage(c),
+      _ => _impostorStage(),
+    };
+    if (s2.options.isEmpty) {
+      _reveal();
+      return;
+    }
+    _stage2 = s2;
+    stage = 1;
+    stageOptions = s2.options;
+    myAnswer = null;
+    answered = {};
+    questionStart = DateTime.now();
+    _broadcast({'t': 'stage', 'seq': seq, 'options': s2.options});
+    // Bluff: ognuno sa qual è la propria risposta, per non poterla votare.
+    if (c.kind == AnswerKind.bluff) {
+      for (var i = 0; i < s2.authors.length; i++) {
+        for (final a in s2.authors[i]) {
+          _mine[a] = i;
+        }
+      }
+      for (final id in _foundTruth) {
+        _mine[id] = s2.correct.first;
+      }
+      stageMine = _mineOf(myId!);
+      _mine.forEach((pid, i) {
+        final ws = _sockets[pid];
+        if (ws != null) _send(ws, {'t': 'mine', 'seq': seq, 'i': i});
+      });
+    }
+    notifyListeners();
+    _schedule(Duration(milliseconds: c.stage2TimeMs + 700), _endStage);
+  }
+
+  Stage2 _bluffStage(Challenge c) {
+    final options = <String>[c.answer as String];
+    final authors = <List<String>>[[]];
+    final byNorm = <String, int>{normalize(c.answer as String): 0};
+    _a0.forEach((pid, a) {
+      final text = a as String;
+      if (matches(text, c.accepted)) {
+        _foundTruth.add(pid);
+        return;
+      }
+      final n = normalize(text);
+      final i = byNorm[n];
+      if (i != null) {
+        authors[i].add(pid);
+      } else {
+        byNorm[n] = options.length;
+        options.add(text);
+        authors.add([pid]);
+      }
+    });
+    final order = List.generate(options.length, (i) => i)..shuffle(_gen.rng);
+    return Stage2(
+      options: [for (final i in order) options[i]],
+      authors: [for (final i in order) authors[i]],
+      correct: {order.indexOf(0)},
+    );
+  }
+
+  Stage2 _wagerStage(Challenge c) {
+    final target = c.answer as num;
+    final byValue = <num, List<String>>{};
+    _a0.forEach((pid, a) => byValue.putIfAbsent(a as num, () => []).add(pid));
+    final values = byValue.keys.toList()..sort();
+    final best = values.isEmpty ? 0 : values.map((v) => (v - target).abs()).reduce(min);
+    return Stage2(
+      options: [
+        for (final v in values)
+          '${_fmtNum(v)}${c.unit == null ? '' : ' ${c.unit}'} · ${byValue[v]!.map((id) => playerById(id)?.name ?? '?').join(', ')}',
+      ],
+      authors: [for (final v in values) byValue[v]!],
+      correct: {for (var i = 0; i < values.length; i++) if ((values[i] - target).abs() == best) i},
+    );
+  }
+
+  Stage2 _impostorStage() {
+    final ps = players.where((p) => p.connected).toList();
+    return Stage2(options: [for (final p in ps) p.name], authors: [for (final p in ps) [p.id]], ids: [for (final p in ps) p.id]);
+  }
+
+  /// Nomi, cose, città: l'host controlla le risposte prima dei punti.
+  void _startReview() {
+    _a0 = Map.of(_answers);
+    reviewAnswers = {for (final e in _a0.entries) e.key: (e.value as List).cast<String>()};
+    rejected = {};
+    phase = Phase.review;
+    _broadcastReview();
+    notifyListeners();
+  }
+
+  void _broadcastReview() => _broadcast({'t': 'review', 'seq': seq, 'answers': reviewAnswers, 'rejected': rejected.toList()});
+
+  void toggleReject(String pid, int index) {
+    if (phase != Phase.review) return;
+    final key = '$pid:$index';
+    if (!rejected.remove(key)) rejected.add(key);
+    _broadcastReview();
+    notifyListeners();
+  }
+
+  void confirmReview() {
+    if (phase != Phase.review) return;
+    phase = Phase.question; // _reveal parte dalla fase di gioco
+    _answers
+      ..clear()
+      ..addAll(_a0);
+    _reveal();
+  }
+
   void _reveal() {
     final c = challenge;
     if (phase != Phase.question || c == null) return;
     _timer?.cancel();
-    final rv = scoreChallenge(c, _answers, _elapsed);
+    final staged = c.hasStage2 && _stage2 != null;
+    final rv = scoreChallenge(
+      c,
+      staged ? _a0 : Map.of(_answers),
+      staged ? _e0 : Map.of(_elapsed),
+      a1: staged ? Map.of(_answers) : const {},
+      stage2: _stage2 ?? (c.hasStage2 ? Stage2(options: const [], authors: const [], ids: const []) : null),
+      rejected: rejected,
+      foundTruth: _foundTruth,
+    );
     rv.points.forEach((id, pts) => playerById(id)?.score += pts);
     reveal = rv;
     phase = Phase.reveal;
@@ -236,9 +408,10 @@ class HostSession extends GameSession {
     notifyListeners();
     indexInRound++;
     final wait = switch (c.kind) {
-      AnswerKind.vote || AnswerKind.players || AnswerKind.number || AnswerKind.order => 6500,
-      AnswerKind.reaction => 4500,
       AnswerKind.choice => c.note == null ? 3500 : 5500,
+      AnswerKind.text => 4500,
+      AnswerKind.map || AnswerKind.number || AnswerKind.order || AnswerKind.puzzle => 7000,
+      AnswerKind.categories || AnswerKind.bluff || AnswerKind.wager || AnswerKind.impostor => 9000,
     };
     _schedule(Duration(milliseconds: wait), _nextChallenge);
   }
@@ -313,6 +486,17 @@ class HostSession extends GameSession {
     final s = (raw is String ? raw : '').trim();
     if (s.isEmpty) return 'Giocatore $_nextId';
     return s.length > 16 ? s.substring(0, 16) : s;
+  }
+
+  String _fmtNum(num v) {
+    if (v != v.roundToDouble()) return v.toString().replaceAll('.', ',');
+    final s = v.round().abs().toString();
+    final b = StringBuffer(v < 0 ? '-' : '');
+    for (var i = 0; i < s.length; i++) {
+      if (i > 0 && (s.length - i) % 3 == 0) b.write('.');
+      b.write(s[i]);
+    }
+    return b.toString();
   }
 
   @override

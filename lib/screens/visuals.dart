@@ -1,21 +1,30 @@
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../game/challenge.dart';
-import '../game/flags.dart';
 import '../ui/theme.dart';
 import '../ui/tile_reveal.dart';
 import '../ui/widgets.dart';
+import 'modes/map_answer.dart';
 
 /// Disegna la parte grafica di una sfida ([Challenge.visual]).
-/// [hidden]: la fase "guarda" è finita e il contenuto va nascosto (memoria, conta).
-/// [progress]: quanto tempo è passato, da 0 a 1 (per le tessere delle bandiere).
+/// [progress]: quanto tempo è passato, da 0 a 1 (tessere delle bandiere).
+/// [elapsedMs]: tempo dall'inizio (indizi di "Chi sono?").
 class ChallengeVisual extends StatelessWidget {
-  const ChallengeVisual({super.key, required this.challenge, required this.hidden, required this.progress, required this.revealed});
+  const ChallengeVisual({
+    super.key,
+    required this.challenge,
+    required this.hidden,
+    required this.progress,
+    required this.revealed,
+    required this.elapsedMs,
+  });
 
   final Challenge challenge;
   final bool hidden;
   final double progress;
   final bool revealed;
+  final int elapsedMs;
 
   @override
   Widget build(BuildContext context) {
@@ -23,56 +32,89 @@ class ChallengeVisual extends StatelessWidget {
     if (v == null) return const SizedBox.shrink();
     return switch (v['type']) {
       'flag' => _flag(v),
-      'stroop' => _stroop(v),
-      'emoji' => _bigText(v['text'] as String? ?? '', 64),
-      'big' => _bigText(v['text'] as String? ?? '', 56),
+      'place' => _place(v),
+      'shape' => ShapeView(code: v['code'] as String? ?? ''),
+      'clues' => _clues(v),
       'letters' => _letters(v['text'] as String? ?? ''),
-      'grid' => hidden && !revealed ? _hiddenCard('Quante ne hai viste?') : _grid(v),
-      'sequence' => _sequence(v, hidden && !revealed),
       _ => const SizedBox.shrink(),
     };
   }
 
   Widget _flag(Map<String, Object?> v) {
-    final flag = flagById(v['id'] as String? ?? '');
-    if (flag == null) return const SizedBox.shrink();
+    final code = (v['code'] as String? ?? '').toLowerCase();
     // Si parte con poche tessere e ci si ferma all'80%: chi aspetta vede di più ma prende meno bonus.
     return Center(
       child: TileReveal(
-        seed: _stableHash(v['id'] as String),
+        aspectRatio: 4 / 3,
+        seed: _stableHash(code),
         progress: revealed ? 1 : 0.08 + 0.72 * progress,
-        child: CustomPaint(painter: FlagPainter(flag)),
+        child: SvgPicture.asset('assets/flags/$code.svg', fit: BoxFit.cover),
       ),
     );
   }
 
-  Widget _stroop(Map<String, Object?> v) => Center(
-        child: GlassCard(
-          color: const Color(0xFF14002B),
-          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
-          child: FittedBox(
-            child: Text(
-              v['word'] as String? ?? '',
-              style: TextStyle(
-                fontSize: 64,
-                fontWeight: FontWeight.w700,
-                color: Color(v['color'] as int? ?? 0xFFFFFFFF),
-                letterSpacing: 2,
+  Widget _place(Map<String, Object?> v) {
+    final flag = v['flag'] as String?;
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (flag != null)
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: SvgPicture.asset('assets/flags/${flag.toLowerCase()}.svg', width: 96, height: 72, fit: BoxFit.cover),
+            ),
+          const SizedBox(height: 12),
+          BigTitle(v['text'] as String? ?? '', size: 40, color: Q.yellow),
+        ],
+      ),
+    );
+  }
+
+  Widget _clues(Map<String, Object?> v) {
+    final clues = [for (final c in (v['clues'] as List? ?? const [])) c.toString()];
+    final clueMs = v['clueMs'] as int? ?? 7000;
+    final shown = revealed ? clues.length : (elapsedMs ~/ clueMs + 1).clamp(1, clues.length);
+    return ListView(
+      children: [
+        for (var i = 0; i < shown; i++)
+          TweenAnimationBuilder<double>(
+            key: ValueKey(i),
+            tween: Tween(begin: 0, end: 1),
+            duration: const Duration(milliseconds: 400),
+            builder: (context, t, child) =>
+                Opacity(opacity: t, child: Transform.translate(offset: Offset(0, 16 * (1 - t)), child: child)),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: GlassCard(
+                padding: const EdgeInsets.all(12),
+                color: i == shown - 1 && !revealed ? Q.cardStrong : Q.card,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 28,
+                      height: 28,
+                      decoration: const BoxDecoration(color: Q.yellow, shape: BoxShape.circle),
+                      alignment: Alignment.center,
+                      child: Text('${i + 1}', style: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF240046))),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(child: Text(clues[i], style: const TextStyle(fontSize: 17))),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-      );
-
-  Widget _bigText(String text, double size) => Center(
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Text(text, style: TextStyle(fontSize: size, fontWeight: FontWeight.w700, color: Colors.white)),
+        if (!revealed && shown < clues.length)
+          Text(
+            'Prossimo indizio tra ${((clueMs - elapsedMs % clueMs) / 1000).ceil()}s · ora vale ${1000 - 180 * (shown - 1)} punti',
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Q.textDim),
           ),
-        ),
-      );
+      ],
+    );
+  }
 
   Widget _letters(String word) => Center(
         child: Wrap(
@@ -80,93 +122,15 @@ class ChallengeVisual extends StatelessWidget {
           spacing: 6,
           runSpacing: 6,
           children: [
-            for (final (i, ch) in word.split('').indexed)
-              Transform.rotate(
-                angle: (i.isEven ? 1 : -1) * 0.06,
-                child: Container(
-                  width: 40,
-                  height: 46,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFFE8B0),
-                    borderRadius: BorderRadius.circular(8),
-                    boxShadow: const [BoxShadow(color: Color(0xFFB08A3C), offset: Offset(0, 4))],
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(ch, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: Color(0xFF3B2A06))),
-                ),
+            for (final ch in word.split(''))
+              Container(
+                width: 40,
+                height: 46,
+                decoration: BoxDecoration(color: const Color(0xFFFFE8B0), borderRadius: BorderRadius.circular(8)),
+                alignment: Alignment.center,
+                child: Text(ch, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: Color(0xFF3B2A06))),
               ),
           ],
-        ),
-      );
-
-  Widget _grid(Map<String, Object?> v) {
-    final cells = [for (final c in (v['cells'] as List? ?? const [])) c.toString()];
-    final cols = v['cols'] as int? ?? 6;
-    return Center(
-      child: AspectRatio(
-        aspectRatio: cols / (cells.length / cols).ceil(),
-        child: GlassCard(
-          padding: const EdgeInsets.all(8),
-          child: GridView.count(
-            crossAxisCount: cols,
-            physics: const NeverScrollableScrollPhysics(),
-            children: [for (final c in cells) Center(child: FittedBox(child: Text(c, style: const TextStyle(fontSize: 34))))],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _sequence(Map<String, Object?> v, bool masked) {
-    final items = [for (final c in (v['items'] as List? ?? const [])) c.toString()];
-    return Center(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          for (final (i, e) in items.indexed)
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(3),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AspectRatio(
-                      aspectRatio: 1,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: masked ? Q.cardStrong : Colors.white,
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        alignment: Alignment.center,
-                        child: FittedBox(
-                          child: Padding(
-                            padding: const EdgeInsets.all(6),
-                            child: Text(masked ? '?' : e, style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: Colors.white)),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text('${i + 1}', style: const TextStyle(color: Q.textDim, fontWeight: FontWeight.w700)),
-                  ],
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  Widget _hiddenCard(String text) => Center(
-        child: GlassCard(
-          padding: const EdgeInsets.all(28),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text('🙈', style: TextStyle(fontSize: 56)),
-              Text(text, style: const TextStyle(fontSize: 18, color: Q.textDim)),
-            ],
-          ),
         ),
       );
 }

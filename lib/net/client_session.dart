@@ -60,11 +60,29 @@ class ClientSession extends GameSession {
         roundIndex = msg['r'] as int;
         indexInRound = msg['i'] as int;
         challenge = c;
+        resetChallengeState();
         questionStart = DateTime.now();
+        phase = Phase.question;
+      case 'secret':
+        if (msg['seq'] == seq) secretWord = msg['word'] as String?;
+      case 'stage':
+        if (msg['seq'] != seq) return;
+        stage = 1;
+        stageOptions = [for (final o in (msg['options'] as List? ?? const [])) o.toString()];
+        stageMine = -1;
         myAnswer = null;
         answered = {};
-        reveal = null;
+        questionStart = DateTime.now();
         phase = Phase.question;
+      case 'mine':
+        if (msg['seq'] == seq) stageMine = msg['i'] as int? ?? -1;
+      case 'review':
+        if (msg['seq'] != seq) return;
+        reviewAnswers = ((msg['answers'] as Map?) ?? {}).map(
+          (k, v) => MapEntry(k as String, [for (final x in (v as List)) x.toString()]),
+        );
+        rejected = {for (final r in (msg['rejected'] as List? ?? const [])) r.toString()};
+        phase = Phase.review;
       case 'answered':
         answered.add(msg['id'] as String);
       case 'reveal':

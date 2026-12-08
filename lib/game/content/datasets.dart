@@ -36,10 +36,10 @@ class Dataset {
     return lo > 0 && hi / lo >= minRatio;
   }
 
-  String show(num v) => format?.call(v) ?? '${_thousands(v)} $unit';
+  String show(num v) => format?.call(v) ?? '${thousands(v)} $unit';
 }
 
-String _thousands(num v) {
+String thousands(num v) {
   final s = v.round().abs().toString();
   final b = StringBuffer(v < 0 ? '-' : '');
   for (var i = 0; i < s.length; i++) {
@@ -53,36 +53,6 @@ String _year(num v) => v < 0 ? '${-v} a.C.' : '$v';
 
 const datasets = <Dataset>[
   Dataset(
-    id: 'pop',
-    higherPrompt: 'Quale paese ha più abitanti?',
-    orderPrompt: 'Dal più popoloso al meno popoloso',
-    unit: 'milioni',
-    items: [
-      ('India', 1441), ('Cina', 1419), ('Stati Uniti', 342), ('Indonesia', 281),
-      ('Pakistan', 251), ('Nigeria', 229), ('Brasile', 212), ('Bangladesh', 174),
-      ('Russia', 144), ('Messico', 130), ('Giappone', 123), ('Egitto', 114),
-      ('Vietnam', 100), ('Germania', 84), ('Francia', 68), ('Regno Unito', 68),
-      ('Italia', 59), ('Spagna', 48), ('Argentina', 46), ('Canada', 40),
-      ('Polonia', 37), ('Australia', 27), ('Paesi Bassi', 18), ('Grecia', 10),
-      ('Svizzera', 9), ('Norvegia', 5.5), ('Irlanda', 5.2), ('Islanda', 0.4),
-    ],
-    format: _millions,
-  ),
-  Dataset(
-    id: 'area',
-    higherPrompt: 'Quale paese è più grande?',
-    orderPrompt: 'Dal più grande al più piccolo',
-    unit: 'km²',
-    items: [
-      ('Russia', 17098000), ('Canada', 9985000), ('Cina', 9597000), ('Brasile', 8516000),
-      ('Australia', 7692000), ('India', 3287000), ('Argentina', 2780000), ('Algeria', 2382000),
-      ('Messico', 1964000), ('Egitto', 1002000), ('Francia', 552000), ('Spagna', 506000),
-      ('Svezia', 450000), ('Giappone', 378000), ('Germania', 357000), ('Italia', 302000),
-      ('Regno Unito', 243000), ('Grecia', 132000), ('Islanda', 103000), ('Portogallo', 92000),
-      ('Austria', 84000), ('Irlanda', 70000), ('Svizzera', 41000), ('Belgio', 31000),
-    ],
-  ),
-  Dataset(
     id: 'peak',
     higherPrompt: 'Quale montagna è più alta?',
     orderPrompt: 'Dalla più alta alla più bassa',
@@ -94,21 +64,6 @@ const datasets = <Dataset>[
       ('Vesuvio', 1281),
     ],
     minRatio: 1.06,
-  ),
-  Dataset(
-    id: 'north',
-    higherPrompt: 'Quale città è più a nord?',
-    orderPrompt: 'Dalla più a nord alla più a sud',
-    unit: '° N',
-    items: [
-      ('Reykjavík', 64.1), ('Helsinki', 60.2), ('Oslo', 59.9), ('Mosca', 55.8),
-      ('Berlino', 52.5), ('Londra', 51.5), ('Parigi', 48.9), ('Milano', 45.5),
-      ('Montréal', 45.5), ('Roma', 41.9), ('New York', 40.7), ('Madrid', 40.4),
-      ('Pechino', 39.9), ('Lisbona', 38.7), ('Atene', 38.0), ('Tokyo', 35.7),
-      ('Il Cairo', 30.0), ('Dubai', 25.2),
-    ],
-    minDiff: 0.6,
-    format: _latitude,
   ),
   Dataset(
     id: 'river',
@@ -138,10 +93,12 @@ const datasets = <Dataset>[
   ),
 ];
 
-String _millions(num v) {
+String millionsLabel(num v) {
   if (v < 1) return '${(v * 1000).round()} mila abitanti';
   if (v != v.roundToDouble()) return '${v.toStringAsFixed(1).replaceAll('.', ',')} milioni';
-  return '${_thousands(v)} milioni';
+  return '${thousands(v)} milioni';
 }
 
-String _latitude(num v) => '${v.toStringAsFixed(1).replaceAll('.', ',')}° N';
+String latitudeLabel(num v) => v >= 0
+    ? '${v.toStringAsFixed(1).replaceAll('.', ',')}° N'
+    : '${(-v).toStringAsFixed(1).replaceAll('.', ',')}° S';

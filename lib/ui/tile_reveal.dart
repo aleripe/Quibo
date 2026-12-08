@@ -12,6 +12,7 @@ class TileReveal extends StatelessWidget {
     required this.seed,
     this.cols = 6,
     this.rows = 4,
+    this.aspectRatio = 3 / 2,
   });
 
   final Widget child;
@@ -21,13 +22,14 @@ class TileReveal extends StatelessWidget {
   final int seed;
   final int cols;
   final int rows;
+  final double aspectRatio;
 
   @override
   Widget build(BuildContext context) {
-    final cover = Theme.of(context).colorScheme.surfaceContainerHighest;
-    final line = Theme.of(context).colorScheme.outlineVariant;
+    const cover = Color(0xFF5A189A);
+    const line = Color(0xFF7B2CBF);
     return AspectRatio(
-      aspectRatio: 3 / 2,
+      aspectRatio: aspectRatio,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
         child: Stack(

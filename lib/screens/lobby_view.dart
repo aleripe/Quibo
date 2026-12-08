@@ -267,7 +267,7 @@ class _RoundTile extends StatelessWidget {
               children: [
                 Text(m.label, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                 Text(
-                  editable ? familyLabel(m.family) : '${round.count} sfide',
+                  editable ? familyLabel(m.family) + (m.minPlayers > 1 ? ' · da ${m.minPlayers} giocatori' : '') : '${round.count} sfide',
                   style: const TextStyle(color: Q.textDim, fontSize: 13),
                 ),
               ],

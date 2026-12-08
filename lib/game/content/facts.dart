@@ -89,44 +89,6 @@ const intruderBank = <(List<String>, int, String)>[
   (['Cubo', 'Sfera', 'Quadrato', 'Piramide'], 2, 'Il quadrato è una figura piana.'),
 ];
 
-enum RebusKind { proverb, place, thing }
-
-/// Emoji rebus: (emoji, soluzione, categoria).
-const rebusBank = <(String, String, RebusKind)>[
-  ('😴🚫🐟', 'Chi dorme non piglia pesci', RebusKind.proverb),
-  ('🌅👄🥇', "Il mattino ha l'oro in bocca", RebusKind.proverb),
-  ('🗣️🛠️🌊', "Tra il dire e il fare c'è di mezzo il mare", RebusKind.proverb),
-  ('🐕🔊🚫🦷', 'Can che abbaia non morde', RebusKind.proverb),
-  ('🔴🌇☀️🙏', 'Rosso di sera bel tempo si spera', RebusKind.proverb),
-  ('🐢✅🛣️', 'Chi va piano va sano e va lontano', RebusKind.proverb),
-  ('🚫🥇✨', "Non è tutto oro quel che luccica", RebusKind.proverb),
-  ('🍎📅👨‍⚕️👋', 'Una mela al giorno toglie il medico di torno', RebusKind.proverb),
-  ('🌿🏡💚', "L'erba del vicino è sempre più verde", RebusKind.proverb),
-  ('🐦🐦1️⃣🫘', 'Prendere due piccioni con una fava', RebusKind.proverb),
-  ('🐱💤🐭💃', 'Quando il gatto non c\'è i topi ballano', RebusKind.proverb),
-  ('🗼🥐', 'Parigi', RebusKind.place),
-  ('🍕🌋', 'Napoli', RebusKind.place),
-  ('🎭🛶', 'Venezia', RebusKind.place),
-  ('🗽🍎', 'New York', RebusKind.place),
-  ('🐨🦘', 'Australia', RebusKind.place),
-  ('🍣🗻', 'Giappone', RebusKind.place),
-  ('🌷🚲🧀', 'Paesi Bassi', RebusKind.place),
-  ('🐫🔺', 'Egitto', RebusKind.place),
-  ('💂🫖☔', 'Londra', RebusKind.place),
-  ('🏟️🗡️🍝', 'Roma', RebusKind.place),
-  ('🍫⌚🏔️', 'Svizzera', RebusKind.place),
-  ('🌧️🌈', 'Arcobaleno', RebusKind.thing),
-  ('☀️🌸', 'Girasole', RebusKind.thing),
-  ('⭐🐟', 'Stella marina', RebusKind.thing),
-  ('🦷🧚', 'Fatina dei denti', RebusKind.thing),
-  ('❄️⛄', 'Pupazzo di neve', RebusKind.thing),
-  ('🐝🏠', 'Alveare', RebusKind.thing),
-  ('🔥🚒', 'Pompieri', RebusKind.thing),
-  ('🌙🍯', 'Luna di miele', RebusKind.thing),
-  ('🐴🦓', 'Zebra', RebusKind.thing),
-  ('🍿🎬', 'Cinema', RebusKind.thing),
-];
-
 /// Parole per gli anagrammi (maiuscole, senza accenti).
 const anagramWords = <String>[
   'GIRAFFA', 'BANANA', 'ELEFANTE', 'CHITARRA', 'MONTAGNA', 'FARFALLA', 'LAVAGNA',
@@ -134,54 +96,4 @@ const anagramWords = <String>[
   'FINESTRA', 'COCCODRILLO', 'LIMONATA', 'PAGLIACCIO', 'SCOIATTOLO', 'CAROTA', 'FORMAGGIO',
   'GELATO', 'CANGURO', 'VULCANO', 'PIANETA', 'TROMBONE', 'CUSCINO', 'LUMACA', 'ARANCIA',
   'DINOSAURO', 'PINGUINO', 'ZAINETTO', 'MATITA', 'SPIAGGIA', 'TEMPORALE', 'GIOSTRA',
-];
-
-/// Gregge e Pecora nera: (domanda, opzioni). Nessuna risposta giusta.
-const opinionBank = <(String, List<String>)>[
-  ('Il gusto di gelato migliore?', ['Cioccolato', 'Pistacchio', 'Fragola', 'Stracciatella']),
-  ('Il momento migliore della giornata?', ['Mattina', 'Pomeriggio', 'Sera', 'Notte fonda']),
-  ('Vacanza ideale?', ['Mare', 'Montagna', 'Città d\'arte', 'Divano di casa']),
-  ('Il condimento perfetto per la pasta?', ['Pomodoro e basilico', 'Pesto', 'Carbonara', 'Ragù']),
-  ('Il superpotere più utile?', ['Volare', 'Teletrasporto', 'Invisibilità', 'Leggere nel pensiero']),
-  ("L'animale domestico ideale?", ['Cane', 'Gatto', 'Pesce rosso', 'Coniglio']),
-  ('La stagione migliore?', ['Primavera', 'Estate', 'Autunno', 'Inverno']),
-  ('Colazione ideale?', ['Dolce', 'Salata', 'Solo caffè', 'Niente']),
-  ('Il mezzo migliore per viaggiare?', ['Treno', 'Aereo', 'Auto', 'Nave']),
-  ('La pizza da ordinare?', ['Margherita', 'Diavola', 'Quattro formaggi', 'Capricciosa']),
-  ('Stasera si guarda…', ['Un film', 'Una serie TV', 'Un documentario', 'Niente, si gioca']),
-  ('Domani parti per…', ['Parigi', 'Tokyo', 'New York', 'Rio de Janeiro']),
-  ('Il dolce italiano migliore?', ['Tiramisù', 'Cannolo', 'Panna cotta', 'Babà']),
-  ('Lo sport più bello da guardare?', ['Calcio', 'Tennis', 'Formula 1', 'Basket']),
-  ('Il numero più simpatico?', ['3', '7', '13', '42']),
-  ('Meglio essere…', ['Ricchi', 'Famosi', 'Saggi', 'Sempre in vacanza']),
-  ('Il colore più bello?', ['Blu', 'Rosso', 'Verde', 'Nero']),
-  ('Se fossi un animale saresti…', ['Un leone', 'Un delfino', 'Un gufo', 'Un bradipo']),
-  ('Senza cosa non potresti vivere?', ['Caffè', 'Musica', 'Telefono', 'Cioccolato']),
-  ('La festa migliore dell\'anno?', ['Natale', 'Capodanno', 'Il mio compleanno', 'Ferragosto']),
-  ('Il lavoro dei sogni?', ['Astronauta', 'Chef', 'Rockstar', 'Esploratore']),
-  ('Sabato sera ideale?', ['Discoteca', 'Cena tra amici', 'Cinema', 'Pigiama e serie']),
-];
-
-/// Chi è più probabile: frasi da completare con un giocatore.
-const mostLikelyBank = <String>[
-  'arrivi in ritardo al proprio matrimonio',
-  'dimentichi il compleanno di un amico',
-  'diventi famoso',
-  'sopravviva più a lungo su un\'isola deserta',
-  "mangi l'ultima fetta di pizza senza chiedere",
-  'pianga guardando un cartone animato',
-  'parta all\'improvviso per un viaggio dall\'altra parte del mondo',
-  'si perda in una città nuova',
-  'risponda al telefono durante una cena',
-  'organizzi la prossima serata',
-  'racconti la battuta peggiore',
-  'vinca alla lotteria e lo tenga segreto',
-  'adotti dieci gatti',
-  'si addormenti al cinema',
-  'scriva un libro',
-  'diventi sindaco',
-  'faccia amicizia con uno sconosciuto in treno',
-  'canti a squarciagola al karaoke',
-  'perda le chiavi di casa questa settimana',
-  'cucini la cena migliore',
 ];

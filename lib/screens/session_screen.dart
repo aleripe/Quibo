@@ -69,7 +69,7 @@ class _SessionScreenState extends State<SessionScreen> {
       listenable: s,
       builder: (context, _) {
         final mode = s.currentRound?.mode;
-        final inGame = s.phase == Phase.question || s.phase == Phase.reveal || s.phase == Phase.roundIntro;
+        final inGame = s.phase == Phase.question || s.phase == Phase.reveal || s.phase == Phase.review || s.phase == Phase.roundIntro;
         return PopScope(
           canPop: _canLeaveFreely,
           onPopInvokedWithResult: (didPop, _) {
@@ -104,7 +104,7 @@ class _SessionScreenState extends State<SessionScreen> {
 
   /// La vista cambia (con animazione) a ogni nuova fase o nuova sfida, non alla rivelazione.
   String get _viewKey => switch (s.phase) {
-        Phase.question || Phase.reveal => 'c${s.seq}',
+        Phase.question || Phase.reveal || Phase.review => 'c${s.seq}',
         Phase.roundIntro => 'r${s.roundIndex}',
         _ => s.phase.name,
       };
@@ -112,7 +112,7 @@ class _SessionScreenState extends State<SessionScreen> {
   Widget _view() => switch (s.phase) {
         Phase.lobby => LobbyView(s),
         Phase.roundIntro => RoundIntroView(s),
-        Phase.question || Phase.reveal => ChallengeView(s),
+        Phase.question || Phase.reveal || Phase.review => ChallengeView(s),
         Phase.leaderboard => LeaderboardView(s),
         Phase.finished => PodiumView(s, onExit: () => Navigator.of(context).pop()),
         Phase.disconnected => DisconnectedView(onExit: () => Navigator.of(context).pop()),
@@ -137,7 +137,7 @@ class _TopBar extends StatelessWidget {
       _ => round == null ? '' : '${round.mode.emoji} ${round.mode.label}',
     };
     final subtitle = switch (s.phase) {
-      Phase.question || Phase.reveal when round != null =>
+      Phase.question || Phase.reveal || Phase.review when round != null =>
         'Round ${s.roundIndex + 1}/${s.rounds.length} · sfida ${s.indexInRound + 1}/${round.count}',
       _ => null,
     };

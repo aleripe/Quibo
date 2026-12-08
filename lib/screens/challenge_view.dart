@@ -6,9 +6,15 @@ import '../game/game_session.dart';
 import '../game/modes.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
+import 'common.dart';
+import 'modes/categories_view.dart';
+import 'modes/map_answer.dart';
+import 'modes/puzzles.dart';
+import 'modes/social_views.dart';
+import 'modes/text_answer.dart';
 import 'visuals.dart';
 
-/// Una sfida in corso o appena rivelata. La forma della risposta dipende da [AnswerKind].
+/// Una sfida in corso, in verifica o appena rivelata. La forma della risposta dipende da [AnswerKind].
 class ChallengeView extends StatelessWidget {
   const ChallengeView(this.s, {super.key});
 
@@ -19,22 +25,30 @@ class ChallengeView extends StatelessWidget {
     final c = s.challenge;
     if (c == null) return Center(child: Text(s.error ?? 'Sfida non disponibile'));
     final revealed = s.phase == Phase.reveal && s.reveal != null;
+    final review = s.phase == Phase.review;
     final showPhase = s.inShowPhase && !revealed;
     final connected = s.players.where((p) => p.connected).length;
+    // I rompicapo e la mappa occupano tutto lo spazio: niente titolone.
+    final compactPrompt = c.kind == AnswerKind.puzzle || c.kind == AnswerKind.categories || c.kind == AnswerKind.impostor;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              if (!revealed && c.kind != AnswerKind.reaction)
-                CountdownRing(fraction: showPhase ? 1 : s.timeLeftFraction, seconds: s.secondsLeft, size: 50)
+              if (!revealed && !review)
+                CountdownRing(fraction: showPhase ? 1 : s.timeLeftFraction, seconds: s.secondsLeft, size: 46)
               else
-                const SizedBox(height: 50),
-              const Spacer(),
-              if (!revealed)
+                const SizedBox(height: 46),
+              const SizedBox(width: 10),
+              Expanded(
+                child: compactPrompt
+                    ? Text(_stagePrompt(c), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700))
+                    : const SizedBox(),
+              ),
+              if (!revealed && !review)
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(color: Q.card, borderRadius: BorderRadius.circular(20)),
@@ -42,21 +56,35 @@ class ChallengeView extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(
-            showPhase ? 'Guarda bene! 👀' : c.prompt,
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: c.prompt.length > 70 ? 22 : 26, fontWeight: FontWeight.w700, height: 1.15),
-          ),
-          const SizedBox(height: 12),
-          Expanded(child: _body(c, revealed, showPhase)),
+          if (!compactPrompt) ...[
+            const SizedBox(height: 6),
+            Text(
+              showPhase ? 'Guarda bene! 👀' : _stagePrompt(c),
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: c.prompt.length > 70 ? 21 : 25, fontWeight: FontWeight.w700, height: 1.15),
+            ),
+          ],
+          const SizedBox(height: 10),
+          Expanded(child: review ? CategoriesReview(s: s, c: c) : _body(c, revealed, showPhase)),
           if (revealed) ...[
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             _RevealFooter(s: s, c: c),
           ],
         ],
       ),
     );
+  }
+
+  String _stagePrompt(Challenge c) {
+    if (s.stage == 1) {
+      return switch (c.kind) {
+        AnswerKind.bluff => c.prompt,
+        AnswerKind.wager => 'Su quale risposta scommetti?',
+        AnswerKind.impostor => 'Chi è l\'impostore?',
+        _ => c.prompt,
+      };
+    }
+    return c.prompt;
   }
 
   Widget _body(Challenge c, bool revealed, bool showPhase) {
@@ -65,6 +93,7 @@ class ChallengeView extends StatelessWidget {
       hidden: !showPhase && c.showMs > 0,
       progress: 1 - s.timeLeftFraction,
       revealed: revealed,
+      elapsedMs: s.elapsedMs,
     );
     switch (c.kind) {
       case AnswerKind.choice:
@@ -79,7 +108,7 @@ class ChallengeView extends StatelessWidget {
                 options: c.options,
                 selected: s.myAnswer as int?,
                 correct: revealed ? s.reveal!.answer as int? : null,
-                neutral: c.mode == GameMode.stroop,
+                neutral: false,
                 onPick: s.submit,
               ),
             if (!hasVisual) const Spacer(),
@@ -89,15 +118,62 @@ class ChallengeView extends StatelessWidget {
         return revealed ? _NumberResults(s: s, c: c) : _NumberInput(key: ValueKey(s.seq), s: s, unit: c.unit);
       case AnswerKind.order:
         return _OrderInput(key: ValueKey(s.seq), s: s, c: c, revealed: revealed);
-      case AnswerKind.reaction:
-        return revealed ? _ReactionResults(s: s) : _ReactionPad(s: s, c: c);
-      case AnswerKind.vote:
-        return _VoteAnswers(s: s, c: c, revealed: revealed);
-      case AnswerKind.players:
-        return _PlayerVote(s: s, c: c, revealed: revealed);
+      case AnswerKind.text:
+        if (revealed) return TextResults(s: s, c: c);
+        final anagram = c.mode == GameMode.anagram;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (!anagram) Expanded(child: visual),
+            const SizedBox(height: 10),
+            if (anagram)
+              Expanded(
+                child: Center(
+                  child: SingleChildScrollView(
+                    child: LetterComposer(key: ValueKey(s.seq), s: s, letters: c.visual?['text'] as String? ?? ''),
+                  ),
+                ),
+              )
+            else
+              TextAnswer(key: ValueKey(s.seq), s: s, hint: c.mode == GameMode.whoAmI ? 'Chi sono?' : 'Scrivi la risposta'),
+          ],
+        );
+      case AnswerKind.map:
+        return revealed ? MapReveal(s: s, c: c) : MapPicker(key: ValueKey(s.seq), s: s, c: c);
+      case AnswerKind.puzzle:
+        if (revealed) return PuzzleResults(s: s, c: c);
+        return c.visual?['type'] == 'wordle'
+            ? WordleGame(key: ValueKey(s.seq), s: s, c: c)
+            : ConnectionsGame(key: ValueKey(s.seq), s: s, c: c);
+      case AnswerKind.categories:
+        return revealed ? CategoriesResults(s: s, c: c) : CategoriesForm(key: ValueKey(s.seq), s: s, c: c);
+      case AnswerKind.bluff:
+        if (revealed) return BluffResults(s: s, c: c);
+        if (s.stage == 1) return StageVote(s: s, title: 'Qual è la risposta vera?', disabled: s.stageMine);
+        return Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text('Scrivi una risposta FALSA ma credibile: gli altri dovranno sceglierla al posto di quella vera.',
+                textAlign: TextAlign.center, style: TextStyle(color: Q.textDim)),
+            const SizedBox(height: 14),
+            TextAnswer(key: ValueKey('b${s.seq}'), s: s, hint: 'La tua bugia'),
+          ],
+        );
+      case AnswerKind.wager:
+        if (revealed) return WagerResults(s: s, c: c);
+        if (s.stage == 1) return StageVote(s: s, title: 'Chi ci è andato più vicino? Scommetti!');
+        return _NumberInput(key: ValueKey(s.seq), s: s, unit: c.unit);
+      case AnswerKind.impostor:
+        if (revealed) return ImpostorResults(s: s, c: c);
+        if (s.stage == 1) {
+          final myIdx = s.players.where((p) => p.connected).toList().indexWhere((p) => p.id == s.myId);
+          return StageVote(s: s, title: 'Vota chi secondo te ha la parola diversa', disabled: myIdx);
+        }
+        return SecretCard(s: s);
     }
   }
 }
+
 
 // ------------------------------------------------------------------ scelta multipla
 
@@ -226,7 +302,7 @@ class _NumberInputState extends State<_NumberInput> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Text('La tua risposta', style: TextStyle(color: Q.textDim, fontSize: 18)),
-            BigTitle(_fmt(sent as num), size: 56, color: Q.yellow),
+            BigTitle(fmtNum(sent as num), size: 56, color: Q.yellow),
             if (widget.unit != null) Text(widget.unit!, style: const TextStyle(fontSize: 20)),
             const SizedBox(height: 12),
             const Text('Aspettiamo gli altri…', style: TextStyle(color: Q.textDim)),
@@ -254,19 +330,6 @@ class _NumberInputState extends State<_NumberInput> {
   }
 }
 
-String _fmt(num v) {
-  if (v == v.roundToDouble()) {
-    final s = v.round().abs().toString();
-    final b = StringBuffer(v < 0 ? '-' : '');
-    for (var i = 0; i < s.length; i++) {
-      if (i > 0 && (s.length - i) % 3 == 0) b.write('.');
-      b.write(s[i]);
-    }
-    return b.toString();
-  }
-  return v.toString().replaceAll('.', ',');
-}
-
 class _NumberResults extends StatelessWidget {
   const _NumberResults({required this.s, required this.c});
 
@@ -282,42 +345,18 @@ class _NumberResults extends StatelessWidget {
     return Column(
       children: [
         const Text('Risposta esatta', style: TextStyle(color: Q.textDim, fontSize: 16)),
-        BigTitle('${_fmt(target)}${c.unit == null ? '' : ' ${c.unit}'}', size: 40, color: Q.yellow),
+        BigTitle('${fmtNum(target)}${c.unit == null ? '' : ' ${c.unit}'}', size: 40, color: Q.yellow),
         const SizedBox(height: 12),
         Expanded(
           child: ListView(
             children: [
-              for (final (i, e) in entries.indexed) _resultRow(s, e.key, i + 1, _fmt(e.value as num), rv.points[e.key] ?? 0),
+              for (final (i, e) in entries.indexed) resultRow(s, e.key, i + 1, fmtNum(e.value as num), rv.points[e.key] ?? 0),
             ],
           ),
         ),
       ],
     );
   }
-}
-
-/// Riga di classifica di una sfida: posizione, avatar, nome, valore, punti.
-Widget _resultRow(GameSession s, String id, int pos, String value, int points) {
-  final p = s.playerById(id);
-  if (p == null) return const SizedBox.shrink();
-  return Padding(
-    padding: const EdgeInsets.only(bottom: 6),
-    child: GlassCard(
-      color: id == s.myId ? Q.cardStrong : Q.card,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      child: Row(
-        children: [
-          SizedBox(width: 28, child: Text('$pos', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18))),
-          AvatarBubble(player: p, size: 34),
-          const SizedBox(width: 10),
-          Expanded(child: Text(p.name, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 17))),
-          Text(value, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17)),
-          const SizedBox(width: 12),
-          Text('+$points', style: TextStyle(fontWeight: FontWeight.w700, color: points > 0 ? Q.green : Q.textDim)),
-        ],
-      ),
-    ),
-  );
 }
 
 // ------------------------------------------------------------------ ordine
@@ -420,230 +459,6 @@ class _OrderInputState extends State<_OrderInput> {
   }
 }
 
-// ------------------------------------------------------------------ riflessi
-
-class _ReactionPad extends StatelessWidget {
-  const _ReactionPad({required this.s, required this.c});
-
-  final GameSession s;
-  final Challenge c;
-
-  @override
-  Widget build(BuildContext context) {
-    final delay = c.visual?['delayMs'] as int? ?? 3000;
-    final mine = s.myAnswer as int?;
-    final green = s.elapsedMs >= delay;
-    late Color color;
-    late String text;
-    if (mine != null) {
-      color = mine < 0 ? Q.red : Q.cyan;
-      text = mine < 0 ? 'Falsa partenza! 😬' : '$mine ms';
-    } else if (green) {
-      color = Q.green;
-      text = 'ORA!';
-    } else {
-      color = const Color(0xFFD7263D);
-      text = 'Aspetta il verde…';
-    }
-    return Listener(
-      // Listener reagisce al primo contatto, senza aspettare il rilascio del dito.
-      onPointerDown: mine != null
-          ? null
-          : (_) {
-              final t = s.elapsedMs - delay;
-              HapticFeedback.heavyImpact();
-              s.submit(t < 0 ? -1 : t);
-            },
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 60),
-        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(32)),
-        alignment: Alignment.center,
-        child: BigTitle(text, size: 44, shadow: Q.darker(color)),
-      ),
-    );
-  }
-}
-
-class _ReactionResults extends StatelessWidget {
-  const _ReactionResults({required this.s});
-
-  final GameSession s;
-
-  @override
-  Widget build(BuildContext context) {
-    final rv = s.reveal!;
-    final entries = rv.answers.entries.toList()
-      ..sort((a, b) {
-        final x = a.value as int, y = b.value as int;
-        if (x < 0) return 1;
-        if (y < 0) return -1;
-        return x.compareTo(y);
-      });
-    return ListView(
-      children: [
-        for (final (i, e) in entries.indexed)
-          _resultRow(s, e.key, i + 1, (e.value as int) < 0 ? 'falsa partenza' : '${e.value} ms', rv.points[e.key] ?? 0),
-      ],
-    );
-  }
-}
-
-// ------------------------------------------------------------------ voto
-
-class _VoteAnswers extends StatelessWidget {
-  const _VoteAnswers({required this.s, required this.c, required this.revealed});
-
-  final GameSession s;
-  final Challenge c;
-  final bool revealed;
-
-  @override
-  Widget build(BuildContext context) {
-    if (revealed) {
-      return _VoteBars(
-        labels: c.options,
-        counts: s.reveal!.counts ?? List.filled(c.options.length, 0),
-        mine: s.myAnswer as int?,
-        minority: c.mode == GameMode.minority,
-      );
-    }
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        _ChoiceAnswers(options: c.options, selected: s.myAnswer as int?, correct: null, neutral: false, onPick: s.submit),
-      ],
-    );
-  }
-}
-
-class _VoteBars extends StatelessWidget {
-  const _VoteBars({required this.labels, required this.counts, required this.mine, required this.minority, this.leading});
-
-  final List<String> labels;
-  final List<int> counts;
-  final int? mine;
-  final bool minority;
-  final List<Widget>? leading;
-
-  @override
-  Widget build(BuildContext context) {
-    final total = counts.fold<int>(0, (a, b) => a + b);
-    final chosen = counts.where((c) => c > 0).toList();
-    final target = chosen.isEmpty ? -1 : (minority ? chosen.reduce((a, b) => a < b ? a : b) : chosen.reduce((a, b) => a > b ? a : b));
-    return ListView(
-      children: [
-        for (var i = 0; i < labels.length; i++)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: _bar(i, total, counts[i] == target && counts[i] > 0),
-          ),
-      ],
-    );
-  }
-
-  Widget _bar(int i, int total, bool winner) {
-    final frac = total == 0 ? 0.0 : counts[i] / total;
-    final color = winner ? Q.yellow : Q.answerColor(i);
-    return Stack(
-      children: [
-        Container(height: 58, decoration: BoxDecoration(color: Q.card, borderRadius: BorderRadius.circular(18))),
-        TweenAnimationBuilder<double>(
-          tween: Tween(begin: 0, end: frac),
-          duration: const Duration(milliseconds: 700),
-          curve: Curves.easeOutCubic,
-          builder: (context, v, _) => FractionallySizedBox(
-            widthFactor: v.clamp(0.04, 1.0),
-            child: Container(height: 58, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(18))),
-          ),
-        ),
-        SizedBox(
-          height: 58,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            child: Row(
-              children: [
-                if (leading != null) leading![i],
-                if (leading != null) const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    labels[i] + (i == mine ? '  ← tu' : ''),
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      color: winner ? const Color(0xFF240046) : Colors.white,
-                    ),
-                  ),
-                ),
-                Text('${counts[i]}',
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: winner ? const Color(0xFF240046) : Colors.white)),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _PlayerVote extends StatelessWidget {
-  const _PlayerVote({required this.s, required this.c, required this.revealed});
-
-  final GameSession s;
-  final Challenge c;
-  final bool revealed;
-
-  @override
-  Widget build(BuildContext context) {
-    final ids = [for (final id in (c.visual?['ids'] as List? ?? const [])) id.toString()];
-    final players = [for (final id in ids) s.playerById(id)];
-    if (revealed) {
-      return _VoteBars(
-        labels: c.options,
-        counts: s.reveal!.counts ?? List.filled(c.options.length, 0),
-        mine: s.myAnswer as int?,
-        minority: false,
-        leading: [
-          for (final p in players) p == null ? const SizedBox(width: 30) : AvatarBubble(player: p, size: 34),
-        ],
-      );
-    }
-    final mine = s.myAnswer as int?;
-    return GridView.count(
-      crossAxisCount: 3,
-      mainAxisSpacing: 12,
-      crossAxisSpacing: 12,
-      childAspectRatio: 0.85,
-      children: [
-        for (var i = 0; i < c.options.length; i++)
-          GestureDetector(
-            onTap: mine == null
-                ? () {
-                    HapticFeedback.lightImpact();
-                    s.submit(i);
-                  }
-                : null,
-            child: AnimatedOpacity(
-              duration: const Duration(milliseconds: 200),
-              opacity: mine == null || mine == i ? 1 : 0.35,
-              child: GlassCard(
-                color: mine == i ? Q.yellow.withValues(alpha: 0.35) : Q.card,
-                padding: const EdgeInsets.all(8),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (players[i] != null) AvatarBubble(player: players[i]!, size: 56),
-                    const SizedBox(height: 6),
-                    Text(c.options[i], maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700)),
-                  ],
-                ),
-              ),
-            ),
-          ),
-      ],
-    );
-  }
-}
 
 // ------------------------------------------------------------------ rivelazione
 
@@ -657,10 +472,10 @@ class _RevealFooter extends StatelessWidget {
   Widget build(BuildContext context) {
     final rv = s.reveal!;
     final myId = s.myId;
-    final answeredMe = myId != null && rv.answers.containsKey(myId);
+    final played = myId != null && (rv.points.containsKey(myId) || rv.answers.containsKey(myId));
     final pts = myId == null ? 0 : (rv.points[myId] ?? 0);
     final note = rv.note;
-    final showNote = note != null && c.kind != AnswerKind.number;
+    final showNote = note != null && (c.kind == AnswerKind.choice || c.kind == AnswerKind.order);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -670,9 +485,9 @@ class _RevealFooter extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: Text(note, textAlign: TextAlign.center, style: const TextStyle(fontSize: 15)),
           ),
-        if (showNote) const SizedBox(height: 10),
+        if (showNote) const SizedBox(height: 8),
         Center(
-          child: answeredMe
+          child: played
               ? PointsPop(points: pts)
               : const Text('Tempo scaduto ⏰', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
         ),
